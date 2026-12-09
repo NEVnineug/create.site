@@ -85,7 +85,7 @@ window.WORKS = [
   },
   /* ---------- концепт-проєкти (компанії вигадані) ---------- */
   {
-    slug: "most-auto", name: "MOST Auto", cat: "auto", concept: true, url: "concepts/most-auto/",
+    slug: "most-auto", name: "MOST Auto", cat: "auto", concept: true, featured: true, url: "concepts/most-auto/",
     title: "Авто зі США та Європи під ключ",
     type: "Лендінг з калькулятором", city: "Київ / Львів", stack: "HTML · CSS · JS",
     task: "Ринок пригону авто переповнений схожими сайтами. Треба за перший екран пояснити вигоду (дешевше до 35%), зняти страх «кота в мішку» і довести людину до заявки на підбір.",
@@ -93,7 +93,7 @@ window.WORKS = [
     done: ["Калькулятор розмитнення й ціни під ключ", "Каталог лотів зі статусами доставки", "Карта маршруту США → Україна", "Порівняння «купити тут vs пригнати»", "Відгуки й форма підбору авто"]
   },
   {
-    slug: "noda-exchange", name: "NODA Exchange", cat: "fin", concept: true, url: "concepts/noda-exchange/",
+    slug: "noda-exchange", name: "NODA Exchange", cat: "fin", concept: true, featured: true, url: "concepts/noda-exchange/",
     title: "OTC-обмін криптовалюти на готівку в Києві",
     type: "Лендінг сервісу", city: "Київ", stack: "HTML · CSS · JS",
     task: "У крипто-обміні все вирішує довіра: людина віддає великі суми. Сайт має виглядати технологічно, але надійно, і показати курс та умови до першого дзвінка.",
@@ -117,7 +117,7 @@ window.WORKS = [
     done: ["Пошук об'єктів у першому екрані", "Каталог з фільтром купівля / оренда", "Форма безкоштовної оцінки", "Райони міста з цінами за м²", "Команда агентів і етапи угоди"]
   },
   {
-    slug: "sonce-energy", hidden: true, name: "Sonce Energy", cat: "energy", concept: true, url: "concepts/sonce-energy/",
+    slug: "sonce-energy", name: "Sonce Energy", cat: "energy", concept: true, url: "concepts/sonce-energy/",
     title: "Сонячні станції та резервне живлення",
     type: "Лендінг з калькулятором", city: "Україна", stack: "HTML · CSS · JS",
     task: "Попит на автономне живлення величезний, але клієнт боїться помилитися з потужністю і ціною. Сайт має швидко порахувати станцію й окупність.",
