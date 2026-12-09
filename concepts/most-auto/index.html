@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOST Auto — авто зі США, Канади та Європи під ключ</title>
+<meta name="description" content="Підбір, перевірка, викуп і доставка авто зі США, Канади та Європи під ключ. Економія до 30–40% від ринку України. Фіксована вартість послуг за договором.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d;
+  --bg2:#0f1114;
+  --panel:#14171b;
+  --panel2:#191c21;
+  --line:rgba(255,255,255,.08);
+  --line2:rgba(255,255,255,.14);
+  --text:#f3f1ec;
+  --muted:#9b9fa7;
+  --dim:#6b7078;
+  --acc:#ff4a1c;
+  --acc2:#ff8a1c;
+  --ok:#3ddc84;
+  --warn:#ffc21c;
+  --blue:#3d8bff;
+  --display:"Oswald","Arial Narrow",Impact,sans-serif;
+  --sans:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wrap:1280px;
+  --pad:clamp(18px,4vw,40px);
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+svg{display:block}
+img{max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.mono{font-family:var(--mono)}
+.acc{color:var(--acc)}
+
+/* grid backdrop */
+.gridbg{position:relative}
+.gridbg::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%);opacity:.55}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:4px;border:1px solid transparent;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px;transition:transform .2s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-acc{background:var(--acc);color:#fff;box-shadow:0 10px 30px -10px rgba(255,74,28,.7),inset 0 1px 0 rgba(255,255,255,.25);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.btn-acc:hover{background:#ff5f35;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.btn-sm{height:44px;padding:0 18px;font-size:15px}
+
+/* ===== header ===== */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(10,11,13,.78);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-mark{width:42px;height:42px}
+.logo-txt{display:flex;flex-direction:column;line-height:1}
+.logo-txt b{font-family:var(--display);font-weight:700;font-size:25px;letter-spacing:.04em}
+.logo-txt small{font-family:var(--mono);font-size:9.5px;letter-spacing:.32em;color:var(--muted);margin-top:4px;text-transform:uppercase}
+.nav{display:flex;gap:4px;margin-left:12px}
+.nav a{padding:8px 12px;font-size:14.5px;font-weight:500;color:#c9ccd2;border-radius:4px;transition:color .2s,background .2s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:18px}
+.hdr-phone{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.hdr-phone b{font-family:var(--display);font-weight:500;font-size:18px;letter-spacing:.03em}
+.hdr-phone small{font-size:11.5px;color:var(--muted)}
+.hdr-phone small i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 0 3px rgba(61,220,132,.18);font-style:normal;vertical-align:1px}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line2);background:transparent;border-radius:4px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:#fff;transition:transform .25s,opacity .25s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:29px}
+.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:none}
+
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;padding:40px 0 0;border-bottom:1px solid var(--line)}
+.hero::after{content:"";position:absolute;right:-10%;top:-20%;width:70%;height:120%;background:radial-gradient(closest-side,rgba(255,74,28,.20),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#c9ccd2}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--acc)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.hero-flags{display:flex;gap:8px;flex-wrap:wrap}
+.flag{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;padding:6px 10px;border:1px solid var(--line2);border-radius:3px;color:#d6d8dc;background:rgba(255,255,255,.02)}
+.flag b{color:var(--acc);font-weight:700;margin-right:6px}
+h1.hero-h{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(42px,7.3vw,104px);line-height:.93;letter-spacing:-.005em;margin:22px 0 0;max-width:1200px}
+.hero-h .out{color:transparent;-webkit-text-stroke:2px var(--text)}
+.hero-h .hl{color:var(--acc);position:relative;white-space:nowrap}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;margin-top:-30px}
+.hero-copy{padding-bottom:30px}
+.hero-copy p{font-size:18.5px;color:#c9ccd2;max-width:470px;margin:0 0 30px}
+.hero-copy p b{color:#fff;font-weight:600}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13.5px;color:var(--muted)}
+.hero-note svg{width:18px;height:18px;color:var(--ok);flex-shrink:0}
+.stage{position:relative;margin-right:calc(-1 * var(--pad));aspect-ratio:800/440}
+.stage svg.st{width:100%;height:100%;overflow:visible}
+.callout{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(14,16,19,.82);border:1px solid var(--line2);border-radius:4px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:#e9eaec;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
+.callout i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);flex-shrink:0}
+.callout.c1{left:20%;top:8%}
+.callout.c2{right:4%;top:22%}
+.callout.c2 i{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.callout.c3{left:4%;bottom:12%}
+.callout b{color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:10px;position:relative;z-index:2}
+.stat{padding:26px 24px 30px;border-right:1px solid var(--line);position:relative}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(34px,4vw,54px);line-height:1;letter-spacing:.01em}
+.stat b em{font-style:normal;color:var(--acc)}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+
+/* speed stripes animation */
+@keyframes speed{from{transform:translateX(0)}to{transform:translateX(-260px)}}
+.spd{animation:speed 1.6s linear infinite}
+.spd.s2{animation-duration:2.3s}
+.spd.s3{animation-duration:1.1s}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.glowp{animation:pulse 3s ease-in-out infinite}
+
+/* ticker */
+.ticker{border-bottom:1px solid var(--line);background:#0d0f12;overflow:hidden;position:relative}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 48s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tk{display:flex;align-items:center;gap:12px;padding:15px 28px;font-family:var(--mono);font-size:12.5px;color:#b9bcc3;white-space:nowrap;border-right:1px solid var(--line)}
+.tk b{color:#fff;font-weight:500}
+.tk .up{color:var(--ok)}
+.tk .lbl{color:var(--acc);font-weight:700;letter-spacing:.08em}
+
+/* ===== sections ===== */
+section{position:relative}
+.sec{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:end;margin-bottom:44px}
+.sec-idx{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:18px}
+.sec-idx b{color:var(--acc);font-weight:700}
+.sec-idx::after{content:"";height:1px;width:60px;background:var(--line2)}
+h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,4.5vw,64px);line-height:.96;margin:0;letter-spacing:.005em}
+h2 .acc{color:var(--acc)}
+h2 .out{color:transparent;-webkit-text-stroke:1.5px var(--text)}
+.sec-head p{margin:0;color:#b4b8bf;font-size:17px}
+h3{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.02em;margin:0}
+
+/* ===== calculator ===== */
+.calc{background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 100%)}
+.calc-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.calc-in{padding:40px;border-right:1px solid var(--line)}
+.calc-out{padding:40px;background:linear-gradient(160deg,#181b20,#111317);position:relative}
+.calc-out::before{content:"";position:absolute;top:0;right:0;width:160px;height:160px;background:repeating-linear-gradient(135deg,rgba(255,74,28,.18) 0 10px,transparent 10px 20px);mask-image:linear-gradient(225deg,#000,transparent 60%);-webkit-mask-image:linear-gradient(225deg,#000,transparent 60%);pointer-events:none}
+.fld{margin-bottom:26px}
+.fld-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.fld label,.fld .lab{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fld output{font-family:var(--display);font-size:26px;font-weight:600;letter-spacing:.02em}
+.num-in{display:flex;align-items:center;border:1px solid var(--line2);border-radius:6px;background:#0e1013;height:60px;padding:0 18px;margin-bottom:14px}
+.num-in span{font-family:var(--display);font-size:26px;color:var(--acc);margin-right:8px}
+.num-in input{border:0;background:transparent;outline:none;font-family:var(--display);font-size:28px;font-weight:600;width:100%;letter-spacing:.02em}
+.num-in:focus-within{border-color:var(--acc)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer;--p:30%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--p),#2a2e35 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#fff;border:5px solid var(--acc);box-shadow:0 0 0 6px rgba(255,74,28,.18)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#2a2e35}
+input[type=range]::-moz-range-progress{height:4px;background:var(--acc)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--acc)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0e1013;border:1px solid var(--line2);border-radius:6px;padding:5px}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:4px;font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:#c9ccd2;cursor:pointer;transition:background .2s,color .2s;text-align:center}
+.seg label:hover{background:rgba(255,255,255,.04)}
+.seg input:checked+label{background:var(--acc);color:#fff}
+.seg input:focus-visible+label{outline:2px solid #fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sel{position:relative}
+.sel select{width:100%;height:52px;border:1px solid var(--line2);border-radius:6px;background:#0e1013;padding:0 40px 0 16px;font-size:16px;font-weight:500;-webkit-appearance:none;appearance:none;cursor:pointer}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.calc-out h3{font-size:15px;font-family:var(--mono);font-weight:500;letter-spacing:.16em;color:var(--muted);margin-bottom:18px}
+.bd{list-style:none;margin:0;padding:0}
+.bd li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:15px;color:#c9ccd2}
+.bd li b{font-family:var(--mono);font-weight:500;color:#fff;white-space:nowrap}
+.bd li.sub{padding-left:16px;font-size:14px;color:var(--muted)}
+.bd li.sub b{color:#c9ccd2}
+.totals{margin-top:24px;display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:8px;border:1px solid var(--line2);background:#0e1013}
+.tot span{font-size:14px;color:var(--muted);line-height:1.3}
+.tot span b{display:block;color:#fff;font-size:16px;font-weight:600}
+.tot strong{font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:.01em;white-space:nowrap}
+.tot.key{border-color:var(--acc);background:linear-gradient(90deg,rgba(255,74,28,.16),rgba(255,74,28,.02))}
+.tot.key strong{color:#fff}
+.tot.mkt strong{color:#8f949c;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,74,28,.7)}
+.save{margin-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.save-badge{font-family:var(--display);font-size:22px;font-weight:600;padding:8px 14px;background:var(--ok);color:#06210f;border-radius:4px;letter-spacing:.02em}
+.save small{color:var(--muted);font-size:13px;max-width:300px}
+.bars{margin-top:22px;display:grid;gap:8px}
+.bar{height:10px;border-radius:5px;background:#22262c;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:5px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar.a i{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.bar.b i{background:#5b616a}
+.bars-lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+.calc-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.disclaimer{font-size:12.5px;color:var(--dim);margin-top:18px;line-height:1.5}
+
+/* ===== catalog ===== */
+.cat-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:9px 14px;border:1px solid var(--line2);border-radius:40px;color:#c9ccd2;background:transparent;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:rgba(255,255,255,.35);color:#fff}
+.chip.on{background:#fff;color:#0b0c0e;border-color:#fff}
+.chip i{font-style:normal;opacity:.55;margin-left:6px}
+.cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.car{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
+.car:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.car.hide{display:none}
+.car-stage{position:relative;aspect-ratio:16/10;background:
+  radial-gradient(ellipse 70% 55% at 50% 38%,var(--glow,rgba(255,255,255,.12)),transparent 70%),
+  linear-gradient(180deg,#1d2026 0%,#15171b 62%,#0f1013 62.2%,#0b0c0e 100%);overflow:hidden}
+.car-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 100%;mask-image:linear-gradient(180deg,#000 0,transparent 62%);-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 62%)}
+.car-stage svg{position:absolute;left:3%;right:3%;bottom:4%;width:94%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.car:hover .car-stage svg{transform:translateX(8px)}
+.badge{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:3px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:rgba(10,11,13,.8);border:1px solid var(--line2);z-index:2}
+.badge i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.badge.road{color:var(--warn)}
+.badge.port{color:var(--blue)}
+.badge.ready{color:var(--ok)}
+.lot{position:absolute;right:14px;top:16px;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.08em;z-index:2}
+.car-body{padding:22px 22px 22px;display:flex;flex-direction:column;flex:1}
+.car-name{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.car-name h3{font-size:24px;line-height:1.1}
+.car-name span{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:16px 0 18px}
+.specs div{background:#111317;padding:10px 12px}
+.specs small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.specs b{font-size:14px;font-weight:600}
+.price{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:auto}
+.price small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.price strong{font-family:var(--display);font-size:32px;font-weight:600;line-height:1;letter-spacing:.01em}
+.price .mkt{text-align:right}
+.price .mkt s{font-family:var(--display);font-size:19px;color:#8a8f97;text-decoration-color:rgba(255,74,28,.8);text-decoration-thickness:2px}
+.price .mkt em{display:block;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--ok);margin-top:4px}
+.progress{margin-top:16px;display:flex;gap:4px}
+.progress i{flex:1;height:3px;border-radius:2px;background:#2a2e35}
+.progress i.f{background:var(--acc)}
+.cat-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:36px;padding:26px 28px;border:1px dashed var(--line2);border-radius:var(--r);flex-wrap:wrap}
+.cat-foot p{margin:0;color:#c9ccd2;max-width:640px}
+.cat-foot p b{color:#fff}
+
+/* ===== steps ===== */
+.how{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+.step{padding:34px 32px 36px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);position:relative;transition:background .3s;min-height:250px;display:flex;flex-direction:column}
+.step:hover{background:rgba(255,74,28,.05)}
+.step-n{font-family:var(--display);font-size:78px;font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);position:absolute;right:26px;top:30px}
+.step:hover .step-n{-webkit-text-stroke-color:var(--acc)}
+.step-ic{width:58px;height:58px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;background:linear-gradient(160deg,#1b1e23,#111316);margin-bottom:24px}
+.step-ic svg{width:28px;height:28px;color:var(--acc)}
+.step h3{font-size:24px;margin-bottom:10px}
+.step p{margin:0;color:#aeb2b9;font-size:15.5px}
+.step .dur{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.step .dur b{color:#fff;font-weight:500}
+
+/* ===== route ===== */
+.route-box{border:1px solid var(--line2);border-radius:var(--r);background:radial-gradient(ellipse at 50% 40%,#12161c,#0a0b0d 75%);overflow:hidden;position:relative}
+.route-box svg.map{width:100%;height:auto}
+@keyframes dash{to{stroke-dashoffset:-48}}
+.flow{animation:dash 1.4s linear infinite}
+.route-legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line2)}
+.rl{padding:22px 22px 24px;border-right:1px solid var(--line)}
+.rl:last-child{border-right:0}
+.rl small{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--acc)}
+.rl b{display:block;font-family:var(--display);font-size:21px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;margin:6px 0 4px}
+.rl span{font-size:14px;color:var(--muted)}
+.ports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.port{padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.port h3{font-size:20px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.port h3 i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,74,28,.2)}
+.port p{margin:0;color:#aeb2b9;font-size:15px}
+.port .mono{display:block;margin-top:12px;font-size:12px;color:var(--muted)}
+
+/* ===== why ===== */
+.why-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:20px}
+.why{padding:32px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);position:relative;overflow:hidden}
+.why .ic{width:48px;height:48px;color:var(--acc);margin-bottom:26px}
+.why h3{font-size:25px;margin-bottom:10px}
+.why p{margin:0;color:#aeb2b9;font-size:15.5px}
+.why.big{grid-row:span 2;background:linear-gradient(165deg,#ff4a1c 0%,#d9300c 100%);border:0;display:flex;flex-direction:column;color:#fff}
+.why.big::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(0,0,0,.09) 0 2px,transparent 2px 22px)}
+.why.big>*{position:relative}
+.why.big .ic{color:#fff}
+.why.big h3{font-size:clamp(34px,3.4vw,46px);line-height:.98;margin-bottom:16px}
+.why.big p{color:rgba(255,255,255,.88);font-size:17px}
+.contract{margin-top:auto;padding-top:26px}
+.contract-doc{background:#fff;color:#111;border-radius:8px;padding:20px 22px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);transform:rotate(-1.5deg)}
+.contract-doc .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#777;text-transform:uppercase}
+.contract-doc .r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #ddd;font-size:14px}
+.contract-doc .r b{font-family:var(--mono);font-weight:700}
+.contract-doc .sign{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-family:var(--mono);font-size:11px;color:#777}
+.stamp{width:62px;height:62px;border:2.5px solid #d9300c;border-radius:50%;display:grid;place-items:center;color:#d9300c;font-family:var(--display);font-weight:700;font-size:11px;text-align:center;line-height:1.05;transform:rotate(-14deg);letter-spacing:.04em}
+.vin{margin-top:22px;font-family:var(--mono);font-size:12px;background:#0e1013;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.vin div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:#aeb2b9}
+.vin div b{font-weight:500}
+.vin .okk{color:var(--ok)}
+
+/* ===== compare ===== */
+.cmp{border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.cmp-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);border-bottom:1px solid var(--line)}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row>div{padding:20px 24px;font-size:15.5px;color:#c9ccd2;display:flex;align-items:flex-start;gap:12px}
+.cmp-row>div:first-child{font-family:var(--display);font-size:18px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.cmp-row>div:nth-child(2){background:rgba(255,255,255,.015)}
+.cmp-row>div:nth-child(3){background:rgba(255,74,28,.06);color:#fff;border-left:1px solid rgba(255,74,28,.35)}
+.cmp-row.head>div{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:18px 24px}
+.cmp-row.head>div:nth-child(3){color:#fff;background:var(--acc);border-left-color:var(--acc);font-weight:700}
+.cmp svg{width:20px;height:20px;flex-shrink:0;margin-top:2px}
+.x{color:#7d828a}.v{color:var(--acc)}
+
+/* ===== reviews ===== */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);display:flex;flex-direction:column}
+.rev-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.ava{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:.04em;flex-shrink:0}
+.rev-top b{display:block;font-size:16px}
+.rev-top small{color:var(--muted);font-size:13px}
+.stars{margin-left:auto;color:var(--warn);font-size:14px;letter-spacing:2px}
+.rev p{margin:0 0 20px;color:#c9ccd2;font-size:15.5px}
+.rev-car{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.rev-car span{font-family:var(--mono);font-size:12px;color:#d6d8dc}
+.rev-car em{font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700;color:#06210f;background:var(--ok);padding:5px 9px;border-radius:3px;white-space:nowrap}
+.rating{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.rating b{font-family:var(--display);font-size:64px;line-height:1;font-weight:600}
+.rating small{color:var(--muted);font-size:14px;line-height:1.4}
+
+/* ===== faq ===== */
+.faq-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:60px}
+.faq-side p{color:#b4b8bf;margin:22px 0 26px}
+.faq-card{padding:24px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel)}
+.faq-card b{display:block;font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.faq-card span{color:var(--muted);font-size:14.5px;display:block;margin-bottom:16px}
+details{border-bottom:1px solid var(--line2)}
+details:first-child{border-top:1px solid var(--line2)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-family:var(--display);font-size:clamp(19px,2vw,23px);font-weight:500;text-transform:uppercase;letter-spacing:.02em}
+summary::-webkit-details-marker{display:none}
+summary i{width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;flex-shrink:0;position:relative;transition:background .2s,transform .3s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:#fff;transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+details[open] summary i{background:var(--acc);border-color:var(--acc)}
+details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+summary:hover{color:#fff}
+details .ans{padding:0 60px 26px 0;color:#b4b8bf;font-size:16px}
+details .ans p{margin:0 0 10px}
+
+/* ===== cta ===== */
+.cta{padding:0 0 96px}
+.cta-box{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#16191e,#0f1114);border:1px solid var(--line2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cta-l{padding:56px;position:relative;overflow:hidden}
+.cta-l::after{content:"";position:absolute;left:-10%;bottom:-30%;width:90%;height:80%;background:radial-gradient(closest-side,rgba(255,74,28,.25),transparent);pointer-events:none}
+.cta-l>*{position:relative;z-index:1}
+.cta-l h2{font-size:clamp(36px,4.4vw,60px)}
+.cta-l p{color:#c3c6cc;font-size:17px;margin:20px 0 28px;max-width:460px}
+.cta-list{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px}
+.cta-list li{display:flex;gap:12px;align-items:center;color:#e3e4e7;font-size:15.5px}
+.cta-list li svg{width:20px;height:20px;color:var(--acc);flex-shrink:0}
+.cta-car{width:110%;max-width:620px;margin-left:-6%;margin-top:10px}
+.cta-r{padding:56px;background:#0d0f12;border-left:1px solid var(--line)}
+.form{display:grid;gap:16px}
+.form .f{display:grid;gap:8px}
+.form label{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.form input,.form select,.form textarea{height:56px;border:1px solid var(--line2);border-radius:6px;background:#14171b;padding:0 18px;font-size:16px;outline:none;transition:border-color .2s;width:100%;-webkit-appearance:none;appearance:none}
+.form textarea{height:96px;padding:14px 18px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--acc)}
+.form .r2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .btn{width:100%;height:60px;font-size:18px;margin-top:6px}
+.form-note{font-size:12.5px;color:var(--dim);text-align:center}
+.ok-msg{display:none;padding:18px;border:1px solid var(--ok);border-radius:8px;background:rgba(61,220,132,.08);color:#c9f5dc;font-size:15px}
+.form.sent .ok-msg{display:block}
+.alt{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.alt a{flex:1;min-width:150px;display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--line2);border-radius:6px;font-size:14.5px;transition:border-color .2s}
+.alt a:hover{border-color:rgba(255,255,255,.35)}
+.alt a svg{width:22px;height:22px;flex-shrink:0}
+.alt small{display:block;color:var(--muted);font-size:11.5px;line-height:1.2}
+
+/* ===== footer ===== */
+.ftr{border-top:1px solid var(--line);background:#08090b;padding:70px 0 34px;position:relative;overflow:hidden}
+.ftr-big{font-family:var(--display);font-weight:700;font-size:clamp(80px,17vw,250px);line-height:.8;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);white-space:nowrap;margin-top:40px;text-transform:uppercase;user-select:none}
+.ftr-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+.ftr p{color:var(--muted);font-size:14.5px;margin:18px 0 0;max-width:320px}
+.ftr h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 16px;font-weight:500}
+.ftr ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ftr li{font-size:15px;color:#c9ccd2}
+.ftr li a:hover{color:#fff}
+.ftr-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.ftr-bot .concept{color:#9ba0a8}
+
+/* ===== responsive ===== */
+@media (max-width:1180px){
+  .nav a{padding:8px 8px;font-size:14px}
+  .hdr-phone{display:none}
+}
+@media (max-width:1024px){
+  .nav,.hdr-right .btn{display:none}
+  .burger{display:block}
+  .hdr-right{gap:10px}
+  .mnav{display:block;position:fixed;left:0;right:0;top:76px;bottom:0;background:rgba(10,11,13,.98);z-index:49;padding:30px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;overflow-y:auto}
+  .menu-open .mnav{opacity:1;visibility:visible;transform:none}
+  .mnav a.l{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-size:30px;text-transform:uppercase;font-weight:600}
+  .mnav a.l span{font-family:var(--mono);font-size:12px;color:var(--acc)}
+  .mnav .btn{width:100%;margin-top:28px}
+  .mnav .ph{display:block;margin-top:24px;font-family:var(--display);font-size:24px}
+  .mnav .ph small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted)}
+  .hero-grid{grid-template-columns:1fr;gap:10px;margin-top:26px}
+  .hero-copy{padding-bottom:0}
+  .stage{margin-right:0;margin-left:0}
+  .sec-head{grid-template-columns:1fr;gap:20px}
+  .calc-box{grid-template-columns:1fr}
+  .calc-in{border-right:0;border-bottom:1px solid var(--line)}
+  .cars{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .why.big{grid-row:auto;grid-column:span 2}
+  .revs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faq-grid{grid-template-columns:1fr;gap:30px}
+  .cta-box{grid-template-columns:1fr}
+  .cta-r{border-left:0;border-top:1px solid var(--line)}
+  .ftr-grid{grid-template-columns:1fr 1fr}
+  .route-legend{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rl{border-bottom:1px solid var(--line)}
+  .ports{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:15.5px}
+  .hdr-in{height:66px;gap:12px}
+  .mnav{top:66px}
+  .logo-mark{width:36px;height:36px}
+  .logo-txt b{font-size:22px}
+  .hero{padding-top:34px}
+  .hero-flags{display:none}
+  .hero-h .out{-webkit-text-stroke-width:1.5px}
+  .hero-copy p{font-size:16.5px}
+  .hero-ctas .btn{flex:1 1 100%}
+  .stage{margin:0 -8px}
+  .callout{font-size:10px;padding:6px 8px}
+  .callout.c1{left:6%;top:2%}
+  .callout.c3{display:none}
+  .callout.c2{right:2%;top:16%}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .stat{padding:20px 14px 22px;border-bottom:1px solid var(--line)}
+  .stat:first-child{padding-left:0}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3){padding-left:0}
+  .sec{padding:80px 0}
+  .sec-head{margin-bottom:36px}
+  .calc-in,.calc-out{padding:24px 18px}
+  .seg{grid-template-columns:repeat(2,1fr)}
+  .row2{grid-template-columns:1fr}
+  .tot{padding:14px 16px}
+  .tot strong{font-size:27px}
+  .cars{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step{min-height:0;padding:28px 22px}
+  .why-grid{grid-template-columns:1fr}
+  .why.big{grid-column:auto}
+  .why{padding:26px 22px}
+  .cmp-row{grid-template-columns:1fr 1fr}
+  .cmp-row>div:first-child{grid-column:1/-1;padding:16px 16px 4px;font-size:16px;border-bottom:0}
+  .cmp-row>div{padding:12px 14px 16px;font-size:14px}
+  .cmp-row.head>div:first-child{display:none}
+  .cmp-row.head>div{padding:14px;font-size:10.5px}
+  .revs{grid-template-columns:1fr}
+  .route-legend{grid-template-columns:1fr 1fr}
+  .rl{padding:16px}
+  .rl b{font-size:18px}
+  .route-mob-hide{display:none}
+  details .ans{padding-right:0}
+  .cta-l,.cta-r{padding:30px 20px}
+  .form .r2{grid-template-columns:1fr}
+  .ftr-grid{grid-template-columns:1fr}
+  .tk{padding:12px 20px;font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SPRITE: car bodies, wheels, gradients ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".42"/>
+      <stop offset=".22" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".56" stop-color="#000" stop-opacity=".05"/>
+      <stop offset=".72" stop-color="#000" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".62"/>
+    </linearGradient>
+    <linearGradient id="gSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".45"/>
+      <stop offset=".12" stop-color="#000" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset=".88" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a6676"/>
+      <stop offset=".45" stop-color="#1e252e"/>
+      <stop offset="1" stop-color="#07090c"/>
+    </linearGradient>
+    <linearGradient id="gGlassRefl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gRim" cx=".4" cy=".35" r=".75">
+      <stop offset="0" stop-color="#f1f3f6"/>
+      <stop offset=".5" stop-color="#a9afb8"/>
+      <stop offset="1" stop-color="#4a4f57"/>
+    </radialGradient>
+    <radialGradient id="gTire" cx=".5" cy=".5" r=".5">
+      <stop offset=".7" stop-color="#1a1b1e"/>
+      <stop offset=".93" stop-color="#0b0b0d"/>
+      <stop offset="1" stop-color="#2a2b30"/>
+    </radialGradient>
+    <linearGradient id="gHead" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#cfe6ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="gTail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3030"/>
+      <stop offset="1" stop-color="#8a0505"/>
+    </linearGradient>
+    <radialGradient id="gShadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".85"/>
+      <stop offset=".6" stop-color="#000" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gLampGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset=".35" stop-color="#d8ecff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#d8ecff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gTailGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff2a1a" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gFadeV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="mRefl" maskUnits="userSpaceOnUse" x="0" y="246" width="640" height="80">
+      <rect x="0" y="246" width="640" height="70" fill="url(#gFadeV)"/>
+    </mask>
+
+    <!-- car body outlines -->
+    <path id="b-sedan" d="M34 170 C26 170 22 164 22 156 L20 134 C19 124 24 117 36 113 L62 106 C96 100 136 95 170 92 C202 76 232 62 272 56 C314 50 360 50 394 56 C424 62 450 78 476 96 C522 101 566 105 596 112 C612 116 622 126 623 140 L621 160 C620 167 614 170 604 170 L542 170 A46 46 0 0 0 450 170 L198 170 A46 46 0 0 0 106 170 Z"/>
+    <path id="b-suv" d="M60 162 C52 162 48 158 48 152 L46 120 C45 96 48 72 56 56 C62 42 72 32 92 28 L150 22 C250 16 350 16 400 20 C428 24 456 46 486 74 C528 80 570 86 592 94 C604 98 610 110 610 124 L609 150 C608 158 602 162 594 162 L544 162 A54 54 0 0 0 436 162 L216 162 A54 54 0 0 0 108 162 Z"/>
+    <path id="b-cross" d="M60 164 C52 164 48 160 48 154 L46 124 C45 104 50 88 62 76 C76 58 94 42 122 34 C180 24 320 22 392 26 C424 30 454 52 482 76 C528 82 570 88 592 96 C604 100 610 112 610 126 L608 152 C607 160 601 164 593 164 L542 164 A52 52 0 0 0 438 164 L212 164 A52 52 0 0 0 108 164 Z"/>
+    <path id="b-pick" d="M32 164 C24 164 20 160 20 154 L18 98 C18 90 22 86 30 86 L252 86 L258 38 C260 26 268 20 284 20 L384 20 C408 22 430 44 456 74 C524 80 578 86 606 96 C620 101 627 114 627 130 L625 156 C624 162 617 164 609 164 L558 164 A54 54 0 0 0 450 164 L208 164 A54 54 0 0 0 100 164 Z"/>
+
+    <!-- wheel, centered at 0,0, tire r=37 -->
+    <g id="wheel">
+      <circle r="37" fill="url(#gTire)"/>
+      <circle r="31.5" fill="none" stroke="#24262b" stroke-width="2"/>
+      <circle r="27" fill="#1a1c20"/>
+      <circle r="21" fill="#3a3e45" opacity=".9"/>
+      <circle r="26" fill="url(#gRim)"/>
+      <g fill="#15171a">
+        <path d="M0 -9 L-8 -23.5 A25 25 0 0 1 8 -23.5 Z" transform="rotate(36)"/>
+        <path d="M0 -9 L-8 -23.5 A25 25 0 0 1 8 -23.5 Z" transform="rotate(108)"/>
+        <path d="M0 -9 L-8 -23.5 A25 25 0 0 1 8 -23.5 Z" transform="rotate(180)"/>
+        <path d="M0 -9 L-8 -23.5 A25 25 0 0 1 8 -23.5 Z" transform="rotate(252)"/>
+        <path d="M0 -9 L-8 -23.5 A25 25 0 0 1 8 -23.5 Z" transform="rotate(324)"/>
+      </g>
+      <path d="M-14 -12 A18 18 0 0 1 4 -17.5" fill="none" stroke="#c24a2a" stroke-width="5" opacity=".0"/>
+      <circle r="26" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+      <circle r="8" fill="#c7ccd3"/>
+      <circle r="8" fill="none" stroke="#5a5f67" stroke-width="1.5"/>
+      <circle r="3" fill="#2b2e33"/>
+      <path d="M-30 -14 A33 33 0 0 1 -8 -32" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+    </g>
+
+    <!-- ===== SEDAN ===== -->
+    <symbol id="car-sedan" viewBox="0 0 640 220">
+      <ellipse cx="322" cy="205" rx="300" ry="11" fill="url(#gShadow)"/>
+      <path d="M106 171 A46 46 0 0 1 198 171Z M450 171 A46 46 0 0 1 542 171Z" fill="#040405"/>
+      <use href="#b-sedan" style="fill:var(--paint,#b5121b)"/>
+      <use href="#b-sedan" style="fill:url(#gShade)"/>
+      <use href="#b-sedan" style="fill:url(#gSide)"/>
+      <!-- glass -->
+      <path d="M186 98 C214 82 242 70 276 64 C314 58 356 58 388 63 C412 69 436 84 456 99 Z" fill="url(#gGlass)"/>
+      <path d="M232 96 L278 64 L300 62 L254 96 Z M262 96 L306 62 L316 62 L272 96Z" fill="url(#gGlassRefl)" opacity=".8"/>
+      <path d="M186 98 C214 82 242 70 276 64 C314 58 356 58 388 63 C412 69 436 84 456 99 Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M334 58 L334 100" style="stroke:var(--paint,#b5121b)" stroke-width="9"/>
+      <path d="M334 58 L334 100" stroke="#000" stroke-opacity=".35" stroke-width="9"/>
+      <!-- lines -->
+      <path d="M40 112 C170 98 420 96 596 114" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.4"/>
+      <path d="M200 136 C300 133 420 134 560 140" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.6"/>
+      <path d="M200 134 C300 131 420 132 560 138" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>
+      <path d="M216 101 L212 160 M336 101 L336 164 M450 101 C454 110 456 118 454 128" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.4"/>
+      <rect x="290" y="112" width="22" height="4" rx="2" fill="#000" opacity=".45"/>
+      <rect x="410" y="112" width="22" height="4" rx="2" fill="#000" opacity=".45"/>
+      <path d="M198 162 L450 162 L450 170 L198 170 Z" fill="#000" opacity=".35"/>
+      <!-- mirror -->
+      <path d="M452 98 C458 90 472 90 478 96 L478 104 L460 106 Z" style="fill:var(--paint,#b5121b)"/>
+      <path d="M452 98 C458 90 472 90 478 96 L478 104 L460 106 Z" fill="#000" opacity=".25"/>
+      <!-- head / tail lights -->
+      <ellipse cx="612" cy="124" rx="34" ry="10" fill="url(#gLampGlow)" class="glowp"/>
+      <path d="M584 114 C598 116 612 120 619 127 L606 129 C596 126 588 121 584 114 Z" fill="url(#gHead)"/>
+      <path d="M600 150 L621 150 L620 162 L600 164 Z" fill="#000" opacity=".55"/>
+      <ellipse cx="28" cy="122" rx="16" ry="8" fill="url(#gTailGlow)"/>
+      <path d="M22 122 L40 113 L60 108 L56 116 L26 128 Z" fill="url(#gTail)"/>
+      <use href="#wheel" transform="translate(152 169)"/>
+      <use href="#wheel" transform="translate(496 169)"/>
+    </symbol>
+
+    <!-- ===== SUV ===== -->
+    <symbol id="car-suv" viewBox="0 0 640 220">
+      <ellipse cx="330" cy="205" rx="292" ry="11" fill="url(#gShadow)"/>
+      <path d="M108 163 A54 54 0 0 1 216 163Z M436 163 A54 54 0 0 1 544 163Z" fill="#040405"/>
+      <use href="#b-suv" style="fill:var(--paint,#1f3c78)"/>
+      <use href="#b-suv" style="fill:url(#gShade)"/>
+      <use href="#b-suv" style="fill:url(#gSide)"/>
+      <path d="M150 15 L392 13" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M150 15 L392 13" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>
+      <path d="M150 14 L150 20 M392 12 L392 18" stroke="#111" stroke-width="4"/>
+      <path d="M84 80 C86 62 92 46 104 39 C116 34 130 32 150 31 L396 29 C420 31 446 52 470 80 Z" fill="url(#gGlass)"/>
+      <path d="M232 78 L268 30 L292 30 L256 78 Z M264 78 L300 30 L311 30 L275 78Z" fill="url(#gGlassRefl)" opacity=".8"/>
+      <path d="M84 80 C86 62 92 46 104 39 C116 34 130 32 150 31 L396 29 C420 31 446 52 470 80 Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M134 32 L140 80 M216 30 L216 80 M320 29 L320 80" style="stroke:var(--paint,#1f3c78)" stroke-width="11"/>
+      <path d="M134 32 L140 80 M216 30 L216 80 M320 29 L320 80" stroke="#000" stroke-opacity=".4" stroke-width="11"/>
+      <path d="M52 86 C200 80 440 78 592 98" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.4"/>
+      <path d="M218 122 C320 119 440 120 582 126" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.6"/>
+      <path d="M218 120 C320 117 440 118 582 124" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>
+      <path d="M220 82 L218 152 M322 82 L322 158 M466 82 C470 94 470 106 468 116" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.4"/>
+      <rect x="282" y="94" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
+      <rect x="428" y="94" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
+      <path d="M216 152 L436 152 L436 163 L216 163 Z" fill="#000" opacity=".45"/>
+      <path d="M102 163 A60 60 0 0 1 222 163 M430 163 A60 60 0 0 1 550 163" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="9"/>
+      <path d="M462 78 C468 70 484 70 490 76 L490 86 L470 88 Z" style="fill:var(--paint,#1f3c78)"/>
+      <path d="M462 78 C468 70 484 70 490 76 L490 86 L470 88 Z" fill="#000" opacity=".25"/>
+      <ellipse cx="600" cy="106" rx="34" ry="11" fill="url(#gLampGlow)" class="glowp"/>
+      <path d="M578 96 C592 98 603 104 608 112 L591 115 C584 109 580 103 578 96 Z" fill="url(#gHead)"/>
+      <path d="M593 120 L611 123 L610 148 L593 146 Z" fill="#141518"/>
+      <path d="M595 128 L610 129 M595 135 L610 136 M595 142 L610 143" stroke="#4a4d53" stroke-width="1.5"/>
+      <ellipse cx="54" cy="98" rx="14" ry="16" fill="url(#gTailGlow)"/>
+      <path d="M48 92 L60 82 L66 84 L64 112 L50 116 Z" fill="url(#gTail)"/>
+      <use href="#wheel" transform="translate(162 164) scale(1.14)"/>
+      <use href="#wheel" transform="translate(490 164) scale(1.14)"/>
+    </symbol>
+
+    <!-- ===== CROSSOVER ===== -->
+    <symbol id="car-cross" viewBox="0 0 640 220">
+      <ellipse cx="330" cy="205" rx="292" ry="11" fill="url(#gShadow)"/>
+      <path d="M108 165 A52 52 0 0 1 212 165Z M438 165 A52 52 0 0 1 542 165Z" fill="#040405"/>
+      <use href="#b-cross" style="fill:var(--paint,#e7e5df)"/>
+      <use href="#b-cross" style="fill:url(#gShade)"/>
+      <use href="#b-cross" style="fill:url(#gSide)"/>
+      <path d="M92 82 C104 64 122 50 146 44 C200 36 320 34 388 38 C412 42 440 60 464 82 Z" fill="url(#gGlass)"/>
+      <path d="M232 80 L268 37 L290 37 L254 80 Z M262 80 L298 37 L308 37 L272 80Z" fill="url(#gGlassRefl)" opacity=".8"/>
+      <path d="M92 82 C104 64 122 50 146 44 C200 36 320 34 388 38 C412 42 440 60 464 82 Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M150 42 L166 83 M318 35 L318 83" style="stroke:var(--paint,#e7e5df)" stroke-width="11"/>
+      <path d="M150 42 L166 83 M318 35 L318 83" stroke="#000" stroke-opacity=".4" stroke-width="11"/>
+      <path d="M52 90 C200 82 440 82 592 100" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.4"/>
+      <path d="M214 124 C320 121 440 122 582 128" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.6"/>
+      <path d="M214 122 C320 119 440 120 582 126" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>
+      <path d="M214 86 L212 156 M320 84 L320 160 M460 86 C464 98 464 108 462 118" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.4"/>
+      <rect x="278" y="98" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
+      <rect x="424" y="98" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
+      <path d="M212 155 L438 155 L438 165 L212 165 Z" fill="#000" opacity=".42"/>
+      <path d="M102 165 A58 58 0 0 1 218 165 M432 165 A58 58 0 0 1 548 165" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="8"/>
+      <path d="M456 82 C462 74 478 74 484 80 L484 90 L464 92 Z" style="fill:var(--paint,#e7e5df)"/>
+      <path d="M456 82 C462 74 478 74 484 80 L484 90 L464 92 Z" fill="#000" opacity=".25"/>
+      <ellipse cx="598" cy="108" rx="34" ry="10" fill="url(#gLampGlow)" class="glowp"/>
+      <path d="M576 98 C590 100 601 106 606 114 L589 117 C582 111 578 105 576 98 Z" fill="url(#gHead)"/>
+      <path d="M593 122 L609 126 L608 150 L593 148 Z" fill="#000" opacity=".55"/>
+      <ellipse cx="58" cy="94" rx="16" ry="12" fill="url(#gTailGlow)"/>
+      <path d="M48 104 L60 86 L84 74 L76 90 L50 112 Z" fill="url(#gTail)"/>
+      <use href="#wheel" transform="translate(160 166) scale(1.1)"/>
+      <use href="#wheel" transform="translate(490 166) scale(1.1)"/>
+    </symbol>
+
+    <!-- ===== PICKUP ===== -->
+    <symbol id="car-pickup" viewBox="0 0 640 220">
+      <ellipse cx="322" cy="205" rx="304" ry="11" fill="url(#gShadow)"/>
+      <path d="M100 165 A54 54 0 0 1 208 165Z M450 165 A54 54 0 0 1 558 165Z" fill="#040405"/>
+      <use href="#b-pick" style="fill:var(--paint,#9aa3ab)"/>
+      <use href="#b-pick" style="fill:url(#gShade)"/>
+      <use href="#b-pick" style="fill:url(#gSide)"/>
+      <path d="M20 86 L252 86" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>
+      <path d="M270 78 L276 36 C278 30 282 27 290 27 L380 27 C400 29 420 50 442 78 Z" fill="url(#gGlass)"/>
+      <path d="M296 76 L322 27 L342 27 L316 76 Z" fill="url(#gGlassRefl)" opacity=".8"/>
+      <path d="M270 78 L276 36 C278 30 282 27 290 27 L380 27 C400 29 420 50 442 78 Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M350 26 L350 79" style="stroke:var(--paint,#9aa3ab)" stroke-width="10"/>
+      <path d="M350 26 L350 79" stroke="#000" stroke-opacity=".38" stroke-width="10"/>
+      <path d="M255 86 L255 158 M352 82 L352 160 M446 82 C450 94 452 104 450 116" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.6"/>
+      <path d="M262 90 C340 88 470 86 606 98" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.2"/>
+      <path d="M22 124 L252 124 M260 124 C330 122 460 122 572 128" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.6"/>
+      <path d="M22 122 L252 122 M260 122 C330 120 460 120 572 126" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1"/>
+      <rect x="316" y="94" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
+      <rect x="414" y="94" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
+      <path d="M208 154 L450 154 L450 165 L208 165 Z" fill="#000" opacity=".45"/>
+      <path d="M94 165 A60 60 0 0 1 214 165 M444 165 A60 60 0 0 1 564 165" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="9"/>
+      <path d="M440 78 C446 68 464 68 470 74 L470 86 L448 88 Z" style="fill:var(--paint,#9aa3ab)"/>
+      <path d="M440 78 C446 68 464 68 470 74 L470 86 L448 88 Z" fill="#000" opacity=".3"/>
+      <ellipse cx="614" cy="108" rx="34" ry="12" fill="url(#gLampGlow)" class="glowp"/>
+      <path d="M592 97 C606 100 618 105 624 113 L606 117 C598 111 594 105 592 97 Z" fill="url(#gHead)"/>
+      <path d="M604 120 L626 122 L625 152 L604 152 Z" fill="#141518"/>
+      <path d="M606 128 L624 129 M606 136 L624 137 M606 144 L624 145" stroke="#55585e" stroke-width="1.6"/>
+      <ellipse cx="22" cy="106" rx="10" ry="16" fill="url(#gTailGlow)"/>
+      <path d="M17 92 L28 92 L28 122 L17 122 Z" fill="url(#gTail)"/>
+      <use href="#wheel" transform="translate(154 163) scale(1.18)"/>
+      <use href="#wheel" transform="translate(504 163) scale(1.18)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="top">
+  <div class="wrap hdr-in">
+    <a href="#top" class="logo" aria-label="MOST Auto — на головну">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3c"/><stop offset="1" stop-color="#e2330d"/></linearGradient></defs>
+        <path d="M4 4 H44 V36 L36 44 H4 Z" fill="url(#lg1)"/>
+        <path d="M10 33 V19 C10 12 22 12 22 19 V33 M22 19 C22 12 34 12 34 19 V33" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M7 26 H40" stroke="#fff" stroke-width="2.2"/>
+        <path d="M8 38 H20" stroke="#0a0b0d" stroke-width="2.5" opacity=".55"/>
+      </svg>
+      <span class="logo-txt"><b>MOST</b><small>Auto · USA → UA</small></span>
+    </a>
+    <nav class="nav" aria-label="Головне меню">
+      <a href="#catalog">Каталог</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#how">Як це працює</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="hdr-right">
+      <a class="hdr-phone" href="tel:+380670000000"><b>+38 (067) 000-00-00</b><small><i></i>Київ · Львів, 9:00–20:00</small></a>
+      <a href="#contacts" class="btn btn-acc btn-sm">Підібрати авто</a>
+      <button class="burger" aria-label="Відкрити меню" aria-expanded="false" id="burger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Мобільне меню">
+  <a class="l" href="#catalog">Каталог <span>01</span></a>
+  <a class="l" href="#calc">Калькулятор <span>02</span></a>
+  <a class="l" href="#how">Як це працює <span>03</span></a>
+  <a class="l" href="#reviews">Відгуки <span>04</span></a>
+  <a class="l" href="#contacts">Контакти <span>05</span></a>
+  <a href="#contacts" class="btn btn-acc">Підібрати авто</a>
+  <a class="ph" href="tel:+380670000000">+38 (067) 000-00-00<small>Telegram: @most_auto_demo</small></a>
+</nav>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero gridbg">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="eyebrow">Авто з США, Канади та Європи · під ключ</span>
+      <div class="hero-flags"><span class="flag"><b>US</b>Аукціони США</span><span class="flag"><b>CA</b>Канада</span><span class="flag"><b>EU</b>Європа</span><span class="flag"><b>UA</b>Київ · Львів</span></div>
+    </div>
+    <h1 class="hero-h">Авто зі США<br><span class="hl">дешевше на 35%</span><br><span class="out">під ключ</span> і з гарантією</h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p>Підбираємо авто на <b>аукціонах США</b>, у Канаді та Європі, перевіряємо історію за VIN, викуповуємо, веземо морем до Одеси чи Клайпеди, розмитнюємо й ставимо на облік. <b>Вартість послуг фіксуємо в договорі</b> — без «раптових» доплат.</p>
+        <div class="hero-ctas">
+          <a href="#contacts" class="btn btn-acc">Підібрати авто <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a href="#calc" class="btn btn-ghost">Розрахувати вартість</a>
+        </div>
+        <div class="hero-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Безкоштовна консультація та підбір 3–5 лотів під ваш бюджет за 24 години</div>
+      </div>
+
+      <div class="stage">
+        <svg class="st" viewBox="0 0 800 440" aria-label="Червоний седан у студійному світлі">
+          <defs>
+            <radialGradient id="hSpot" cx=".52" cy=".42" r=".55">
+              <stop offset="0" stop-color="#ff5a2a" stop-opacity=".28"/>
+              <stop offset=".45" stop-color="#ff4a1c" stop-opacity=".08"/>
+              <stop offset="1" stop-color="#ff4a1c" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hFloor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1a1d22" stop-opacity="0"/>
+              <stop offset=".25" stop-color="#16181c" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#0a0b0d" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="hBeam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#fff6d8" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="hStripe" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ff4a1c" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#ff4a1c" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#ff4a1c" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="hStripeW" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="hLine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <mask id="hRefl" maskUnits="userSpaceOnUse" x="0" y="350" width="800" height="100">
+              <rect x="0" y="352" width="800" height="80" fill="url(#gFadeV)"/>
+            </mask>
+            <clipPath id="hFloorClip"><rect x="0" y="352" width="800" height="90"/></clipPath>
+          </defs>
+          <ellipse cx="420" cy="230" rx="430" ry="230" fill="url(#hSpot)"/>
+          <!-- big outlined number -->
+          <text x="790" y="150" text-anchor="end" font-family="Oswald, Arial Narrow, sans-serif" font-weight="700" font-size="190" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.5">−35%</text>
+          <!-- tech lines -->
+          <g stroke="rgba(255,255,255,.12)" stroke-width="1" fill="none">
+            <path d="M60 352 V100 M760 352 V100" stroke-dasharray="3 6"/>
+            <path d="M60 92 H760" />
+            <path d="M60 86 V98 M760 86 V98"/>
+          </g>
+          <text x="410" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="rgba(255,255,255,.45)" letter-spacing="2">4 720 MM · LONG RANGE · 2022</text>
+          <!-- speed stripes -->
+          <g opacity=".9">
+            <g class="spd"><rect x="-40" y="196" width="300" height="3" fill="url(#hStripe)"/><rect x="300" y="196" width="220" height="3" fill="url(#hStripe)"/><rect x="560" y="196" width="300" height="3" fill="url(#hStripe)"/></g>
+            <g class="spd s2"><rect x="0" y="232" width="200" height="1.5" fill="url(#hStripeW)"/><rect x="260" y="232" width="260" height="1.5" fill="url(#hStripeW)"/><rect x="600" y="232" width="240" height="1.5" fill="url(#hStripeW)"/></g>
+            <g class="spd s3"><rect x="-20" y="270" width="160" height="6" fill="url(#hStripe)" opacity=".7"/><rect x="240" y="270" width="200" height="6" fill="url(#hStripe)" opacity=".7"/><rect x="520" y="270" width="260" height="6" fill="url(#hStripe)" opacity=".7"/></g>
+            <g class="spd s2"><rect x="40" y="312" width="240" height="1.5" fill="url(#hStripeW)"/><rect x="420" y="312" width="320" height="1.5" fill="url(#hStripeW)"/></g>
+          </g>
+          <!-- floor -->
+          <rect x="0" y="352" width="800" height="88" fill="url(#hFloor)"/>
+          <g clip-path="url(#hFloorClip)" stroke="rgba(255,255,255,.07)" stroke-width="1">
+            <path d="M400 330 L-400 440 M400 330 L-200 440 M400 330 L0 440 M400 330 L200 440 M400 330 L400 440 M400 330 L600 440 M400 330 L800 440 M400 330 L1000 440 M400 330 L1200 440"/>
+            <path d="M0 362 H800 M0 378 H800 M0 400 H800 M0 430 H800"/>
+          </g>
+          <rect x="0" y="351.5" width="800" height="1" fill="url(#hLine)"/>
+          <!-- beam -->
+          <path d="M735 255 L800 218 L800 312 Z" fill="url(#hBeam)" opacity=".55"/>
+          <!-- reflection -->
+          <g mask="url(#hRefl)" opacity=".32">
+            <use href="#car-sedan" x="40" y="120" width="720" height="247.5" transform="translate(0 703.5) scale(1 -1)" style="--paint:#c3121b"/>
+          </g>
+          <!-- car -->
+          <use href="#car-sedan" x="40" y="120" width="720" height="247.5" style="--paint:#c3121b"/>
+          <!-- dimension marks -->
+          <g stroke="rgba(255,255,255,.25)" fill="none">
+            <path d="M211 396 V410 M598 396 V410 M211 403 H598" stroke-dasharray="2 4"/>
+          </g>
+          <text x="404" y="424" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="rgba(255,255,255,.45)" letter-spacing="1.5">КОЛІСНА БАЗА 2 875 MM</text>
+        </svg>
+        <div class="callout c1"><i></i>VIN перевірено · <b>чиста історія</b></div>
+        <div class="callout c2"><i></i>Tesla Model 3 · <b>$25 300</b> під ключ</div>
+        <div class="callout c3"><i></i>Лот #48 213 · доставка <b>47 днів</b></div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><b>1 450<em>+</em></b><span>доставлених авто з 2017 року</span></div>
+      <div class="stat"><b>45–60</b><span>днів від торгів до ключів</span></div>
+      <div class="stat"><b>9<em> р.</em></b><span>досвіду на аукціонах США</span></div>
+      <div class="stat"><b>до 40<em>%</em></b><span>економії від ринку України</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ticker -->
+<div class="ticker" aria-label="Останні викуплені лоти">
+  <div class="ticker-track">
+    <span class="tk"><span class="lbl">LIVE</span> Toyota RAV4 2021 · <b>викуплено $13 900</b> <span class="up">−34%</span></span>
+    <span class="tk">BMW X5 2020 · <b>викуплено $24 600</b> <span class="up">−29%</span></span>
+    <span class="tk">Ford Escape 2020 · <b>викуплено $8 700</b> <span class="up">−38%</span></span>
+    <span class="tk">Tesla Model Y 2022 · <b>викуплено $21 400</b> <span class="up">−31%</span></span>
+    <span class="tk">Honda CR-V 2021 · <b>викуплено $14 200</b> <span class="up">−33%</span></span>
+    <span class="tk">Audi Q7 2019 · <b>викуплено $19 800</b> <span class="up">−36%</span></span>
+    <span class="tk">Jeep Grand Cherokee 2020 · <b>викуплено $15 300</b> <span class="up">−35%</span></span>
+    <span class="tk"><span class="lbl">LIVE</span> Toyota RAV4 2021 · <b>викуплено $13 900</b> <span class="up">−34%</span></span>
+    <span class="tk">BMW X5 2020 · <b>викуплено $24 600</b> <span class="up">−29%</span></span>
+    <span class="tk">Ford Escape 2020 · <b>викуплено $8 700</b> <span class="up">−38%</span></span>
+    <span class="tk">Tesla Model Y 2022 · <b>викуплено $21 400</b> <span class="up">−31%</span></span>
+    <span class="tk">Honda CR-V 2021 · <b>викуплено $14 200</b> <span class="up">−33%</span></span>
+    <span class="tk">Audi Q7 2019 · <b>викуплено $19 800</b> <span class="up">−36%</span></span>
+    <span class="tk">Jeep Grand Cherokee 2020 · <b>викуплено $15 300</b> <span class="up">−35%</span></span>
+  </div>
+</div>
+
+<!-- ============ CALCULATOR ============ -->
+<section class="sec calc" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-idx"><b>02</b> Калькулятор</div>
+        <h2>Порахуйте ціну<br><span class="acc">під ключ</span> за 30 секунд</h2>
+      </div>
+      <p>Введіть ціну лоту і параметри авто — калькулятор покаже доставку, мито, акциз, ПДВ і наші послуги окремими рядками. Порівняйте з ціною такого ж авто на ринку України.</p>
+    </div>
+
+    <div class="calc-box">
+      <form class="calc-in" id="calcForm" onsubmit="return false">
+        <div class="fld">
+          <div class="fld-top"><label for="cPrice">Ціна лоту на аукціоні</label><span class="mono" style="font-size:12px;color:var(--dim)">$2 000 – $60 000</span></div>
+          <div class="num-in"><span>$</span><input id="cPrice" type="text" inputmode="numeric" value="14 500" aria-label="Ціна лоту в доларах"></div>
+          <input type="range" id="cPriceR" min="2000" max="60000" step="100" value="14500" aria-label="Ціна лоту, повзунок">
+        </div>
+        <div class="fld">
+          <div class="fld-top"><span class="lab">Тип пального</span></div>
+          <div class="seg" role="radiogroup" aria-label="Тип пального">
+            <input type="radio" name="fuel" id="f1" value="petrol" checked><label for="f1">Бензин</label>
+            <input type="radio" name="fuel" id="f2" value="diesel"><label for="f2">Дизель</label>
+            <input type="radio" name="fuel" id="f3" value="hybrid"><label for="f3">Гібрид</label>
+            <input type="radio" name="fuel" id="f4" value="ev"><label for="f4">Електро</label>
+          </div>
+        </div>
+        <div class="fld">
+          <div class="fld-top"><label for="cEng" id="engLab">Об'єм двигуна</label><output id="engOut">2.5 л</output></div>
+          <input type="range" id="cEng" min="1" max="5" step="0.1" value="2.5">
+        </div>
+        <div class="row2">
+          <div class="fld">
+            <div class="fld-top"><label for="cYear">Рік випуску</label></div>
+            <div class="sel"><select id="cYear">
+              <option>2025</option><option>2024</option><option>2023</option><option>2022</option><option selected>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option>
+            </select></div>
+          </div>
+          <div class="fld">
+            <div class="fld-top"><span class="lab">Порт прибуття</span></div>
+            <div class="seg two" role="radiogroup" aria-label="Порт">
+              <input type="radio" name="port" id="p1" value="odesa" checked><label for="p1">Одеса</label>
+              <input type="radio" name="port" id="p2" value="klaipeda"><label for="p2">Клайпеда</label>
+            </div>
+          </div>
+        </div>
+        <p class="disclaimer" style="margin-top:0">Орієнтовний розрахунок. Точна сума митних платежів залежить від митної вартості, курсу НБУ на дату оформлення та чинного законодавства — менеджер перерахує її під конкретний лот.</p>
+      </form>
+
+      <div class="calc-out" aria-live="polite">
+        <h3>Орієнтовний розрахунок</h3>
+        <ul class="bd">
+          <li><span>Ціна лоту</span><b id="rLot">$14 500</b></li>
+          <li><span>Аукціонний збір і оплата лоту</span><b id="rAuc">$1 218</b></li>
+          <li><span id="rDelLab">Доставка: США → порт Одеса → Київ</span><b id="rDel">$2 350</b></li>
+          <li><span>Розмитнення, разом</span><b id="rCus">$6 480</b></li>
+          <li class="sub"><span>Мито 10%</span><b id="rDuty">$1 772</b></li>
+          <li class="sub"><span>Акциз</span><b id="rExc">$675</b></li>
+          <li class="sub"><span>ПДВ 20%</span><b id="rVat">$4 033</b></li>
+          <li><span>Брокер, термінал, сертифікація, облік</span><b id="rCert">$620</b></li>
+          <li><span>Послуги MOST Auto — фіксовано</span><b id="rSrv">$690</b></li>
+        </ul>
+        <div class="totals">
+          <div class="tot key"><span><b>Ціна під ключ в Україні</b>з номерами і документами</span><strong id="rKey">$25 858</strong></div>
+          <div class="tot mkt"><span><b>Ціна на ринку України</b>середня за аналог</span><strong id="rMkt">$38 700</strong></div>
+        </div>
+        <div class="bars">
+          <div class="bars-lab"><span>MOST Auto</span><span id="bPctA">67%</span></div>
+          <div class="bar a"><i id="barA" style="width:67%"></i></div>
+          <div class="bars-lab"><span>Ринок України</span><span>100%</span></div>
+          <div class="bar b"><i style="width:100%"></i></div>
+        </div>
+        <div class="save">
+          <span class="save-badge" id="rSave">−$12 842</span>
+          <small>Ваша економія <b id="rSavePct" style="color:#fff">33%</b> порівняно з купівлею такого ж авто в Україні</small>
+        </div>
+        <div class="calc-cta">
+          <a href="#contacts" class="btn btn-acc">Отримати точний розрахунок</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOG ============ -->
+<section class="sec" id="catalog" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-idx"><b>03</b> Авто в дорозі</div>
+        <h2>Каталог: <span class="out">вже</span><br>їдуть до клієнтів</h2>
+      </div>
+      <p>Реальні угоди цього місяця: авто, які ми викупили для клієнтів, і ті, що можна забронювати. Ціна під ключ — це сума, яку ви сплачуєте за авто з номерами.</p>
+    </div>
+
+    <div class="cat-tools" role="tablist" aria-label="Фільтр каталогу">
+      <button class="chip on" data-f="all">Усі<i>6</i></button>
+      <button class="chip" data-f="road">В дорозі<i>2</i></button>
+      <button class="chip" data-f="port">В Одесі<i>2</i></button>
+      <button class="chip" data-f="ready">Готові<i>2</i></button>
+    </div>
+
+    <div class="cars">
+      <article class="car" data-s="road" style="--glow:rgba(230,228,222,.16)">
+        <div class="car-stage">
+          <span class="badge road"><i></i>В дорозі</span><span class="lot">LOT 48 213</span>
+          <svg viewBox="0 0 640 300" aria-label="Toyota RAV4 2021, білий кросовер"><g mask="url(#mRefl)" opacity=".3"><use href="#car-cross" x="0" y="40" width="640" height="220" transform="translate(0 492) scale(1 -1)" style="--paint:#e9e7e1"/></g><use href="#car-cross" x="0" y="40" width="640" height="220" style="--paint:#e9e7e1"/></svg>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><h3>Toyota RAV4 Hybrid</h3><span>2021 · XLE</span></div>
+          <div class="specs"><div><small>Пробіг</small><b>38 400 км</b></div><div><small>Двигун</small><b>2.5 гібрид</b></div><div><small>Привід</small><b>AWD</b></div></div>
+          <div class="price"><div><small>Під ключ</small><strong>$24 900</strong></div><div class="mkt"><s>$33 500</s><em>економія $8 600</em></div></div>
+          <div class="progress" aria-label="Етап 3 з 5"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div>
+        </div>
+      </article>
+
+      <article class="car" data-s="port" style="--glow:rgba(70,120,230,.28)">
+        <div class="car-stage">
+          <span class="badge port"><i></i>В Одесі</span><span class="lot">LOT 47 988</span>
+          <svg viewBox="0 0 640 300" aria-label="BMW X5 2020, синій позашляховик"><g mask="url(#mRefl)" opacity=".3"><use href="#car-suv" x="0" y="40" width="640" height="220" transform="translate(0 492) scale(1 -1)" style="--paint:#1f4396"/></g><use href="#car-suv" x="0" y="40" width="640" height="220" style="--paint:#1f4396"/></svg>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><h3>BMW X5 xDrive40i</h3><span>2020 · M Sport</span></div>
+          <div class="specs"><div><small>Пробіг</small><b>52 100 км</b></div><div><small>Двигун</small><b>3.0 бензин</b></div><div><small>Привід</small><b>AWD</b></div></div>
+          <div class="price"><div><small>Під ключ</small><strong>$41 700</strong></div><div class="mkt"><s>$58 900</s><em>економія $17 200</em></div></div>
+          <div class="progress" aria-label="Етап 4 з 5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+        </div>
+      </article>
+
+      <article class="car" data-s="ready" style="--glow:rgba(255,60,40,.26)">
+        <div class="car-stage">
+          <span class="badge ready"><i></i>Готове</span><span class="lot">LOT 47 502</span>
+          <svg viewBox="0 0 640 300" aria-label="Tesla Model 3 2022, червоний седан"><g mask="url(#mRefl)" opacity=".3"><use href="#car-sedan" x="0" y="40" width="640" height="220" transform="translate(0 492) scale(1 -1)" style="--paint:#c3121b"/></g><use href="#car-sedan" x="0" y="40" width="640" height="220" style="--paint:#c3121b"/></svg>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><h3>Tesla Model 3 LR</h3><span>2022 · AWD</span></div>
+          <div class="specs"><div><small>Пробіг</small><b>29 800 км</b></div><div><small>Батарея</small><b>82 кВт·год</b></div><div><small>Запас</small><b>560 км</b></div></div>
+          <div class="price"><div><small>Під ключ</small><strong>$25 300</strong></div><div class="mkt"><s>$34 800</s><em>економія $9 500</em></div></div>
+          <div class="progress" aria-label="Етап 5 з 5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
+        </div>
+      </article>
+
+      <article class="car" data-s="road" style="--glow:rgba(180,190,200,.2)">
+        <div class="car-stage">
+          <span class="badge road"><i></i>В дорозі</span><span class="lot">LOT 48 077</span>
+          <svg viewBox="0 0 640 300" aria-label="Ford F-150 2020, сріблястий пікап"><g mask="url(#mRefl)" opacity=".3"><use href="#car-pickup" x="0" y="40" width="640" height="220" transform="translate(0 492) scale(1 -1)" style="--paint:#9da6ae"/></g><use href="#car-pickup" x="0" y="40" width="640" height="220" style="--paint:#9da6ae"/></svg>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><h3>Ford F-150 Lariat</h3><span>2020 · SuperCrew</span></div>
+          <div class="specs"><div><small>Пробіг</small><b>61 000 км</b></div><div><small>Двигун</small><b>3.5 бензин</b></div><div><small>Привід</small><b>4×4</b></div></div>
+          <div class="price"><div><small>Під ключ</small><strong>$33 900</strong></div><div class="mkt"><s>$46 500</s><em>економія $12 600</em></div></div>
+          <div class="progress" aria-label="Етап 2 з 5"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+        </div>
+      </article>
+
+      <article class="car" data-s="port" style="--glow:rgba(60,170,120,.22)">
+        <div class="car-stage">
+          <span class="badge port"><i></i>В Одесі</span><span class="lot">LOT 47 861</span>
+          <svg viewBox="0 0 640 300" aria-label="Audi Q5 2021, зелений кросовер"><g mask="url(#mRefl)" opacity=".3"><use href="#car-cross" x="0" y="40" width="640" height="220" transform="translate(0 492) scale(1 -1)" style="--paint:#2f5a46"/></g><use href="#car-cross" x="0" y="40" width="640" height="220" style="--paint:#2f5a46"/></svg>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><h3>Audi Q5 45 TFSI</h3><span>2021 · Premium+</span></div>
+          <div class="specs"><div><small>Пробіг</small><b>44 700 км</b></div><div><small>Двигун</small><b>2.0 бензин</b></div><div><small>Привід</small><b>quattro</b></div></div>
+          <div class="price"><div><small>Під ключ</small><strong>$31 200</strong></div><div class="mkt"><s>$43 900</s><em>економія $12 700</em></div></div>
+          <div class="progress" aria-label="Етап 4 з 5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+        </div>
+      </article>
+
+      <article class="car" data-s="ready" style="--glow:rgba(255,190,40,.22)">
+        <div class="car-stage">
+          <span class="badge ready"><i></i>Готове</span><span class="lot">LOT 47 310</span>
+          <svg viewBox="0 0 640 300" aria-label="Toyota Camry 2022, жовтий седан"><g mask="url(#mRefl)" opacity=".3"><use href="#car-sedan" x="0" y="40" width="640" height="220" transform="translate(0 492) scale(1 -1)" style="--paint:#e0a21a"/></g><use href="#car-sedan" x="0" y="40" width="640" height="220" style="--paint:#e0a21a"/></svg>
+        </div>
+        <div class="car-body">
+          <div class="car-name"><h3>Toyota Camry XSE</h3><span>2022 · 2.5</span></div>
+          <div class="specs"><div><small>Пробіг</small><b>33 200 км</b></div><div><small>Двигун</small><b>2.5 бензин</b></div><div><small>Привід</small><b>FWD</b></div></div>
+          <div class="price"><div><small>Під ключ</small><strong>$21 800</strong></div><div class="mkt"><s>$29 600</s><em>економія $7 800</em></div></div>
+          <div class="progress" aria-label="Етап 5 з 5"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="cat-foot">
+      <p><b>Не знайшли свою модель?</b> Щодня на аукціонах США виставляють понад 30 000 лотів. Назвіть бюджет і бажану модель — підберемо 3–5 варіантів з перевіреною історією за добу.</p>
+      <a href="#contacts" class="btn btn-ghost">Замовити підбір</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-idx"><b>04</b> Як це працює</div>
+        <h2>6 кроків від заявки<br>до <span class="acc">ключів у руках</span></h2>
+      </div>
+      <p>Кожен етап — з фото- і відеозвітом у Telegram. Ви бачите, де ваше авто, на будь-якому кроці: від торгів до сервісу у Львові чи Києві.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step-n">01</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>Заявка і бюджет</h3><p>Обговорюємо модель, рік, бюджет і терміни. Фіксуємо вартість послуг у договорі ще до першої ставки.</p>
+        <div class="dur">Тривалість: <b>1 день</b></div></div>
+      <div class="step"><span class="step-n">02</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5M8 10.5l2 2 3.5-4"/></svg></div>
+        <h3>Підбір і перевірка VIN</h3><p>Шукаємо лоти на аукціонах США, у Канаді та Європі. Перевіряємо історію, ДТП, пробіг і кошторис ремонту.</p>
+        <div class="dur">Тривалість: <b>1–5 днів</b></div></div>
+      <div class="step"><span class="step-n">03</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6M11 7l6 6M13 5l-8 8 3 3 8-8M4 20h9"/></svg></div>
+        <h3>Торги і викуп</h3><p>Ставимо за погодженим лімітом, не дорожче. Після перемоги оплачуємо лот і організовуємо вивіз з майданчика.</p>
+        <div class="dur">Тривалість: <b>2–7 днів</b></div></div>
+      <div class="step"><span class="step-n">04</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2 4h14l2-4z"/><path d="M6 15V9h12v6M9 9V5h6v4"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/></svg></div>
+        <h3>Доставка морем</h3><p>Контейнер до Одеси або Клайпеди зі страхуванням вантажу. Трек-номер і фото завантаження — у вашому чаті.</p>
+        <div class="dur">Тривалість: <b>30–40 днів</b></div></div>
+      <div class="step"><span class="step-n">05</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div>
+        <h3>Розмитнення</h3><p>Митний брокер оформлює авто за прозорою схемою: мито, акциз, ПДВ — без «сірих» схем і заниження вартості.</p>
+        <div class="dur">Тривалість: <b>2–4 дні</b></div></div>
+      <div class="step"><span class="step-n">06</span>
+        <div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></svg></div>
+        <h3>Ремонт, сертифікація, облік</h3><p>Відновлення на партнерських СТО, сертифікація та реєстрація в ТСЦ. Передаємо авто з номерами й повним пакетом документів.</p>
+        <div class="dur">Тривалість: <b>7–14 днів</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROUTE ============ -->
+<section class="sec" id="route">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-idx"><b>05</b> Маршрут доставки</div>
+        <h2>США → океан → <span class="acc">Україна</span></h2>
+      </div>
+      <p>Відправляємо з портів східного узбережжя США та Канади. Авто їде в контейнері з кріпленням і страховкою — до Одеси напряму або через Клайпеду автовозом.</p>
+    </div>
+
+    <div class="route-box">
+      <svg class="map" viewBox="0 0 1200 560" aria-label="Карта маршруту доставки зі США в Україну">
+        <defs>
+          <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#3a404a"/></pattern>
+          <pattern id="dotsA" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#ff4a1c"/></pattern>
+          <linearGradient id="rGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a1c"/><stop offset="1" stop-color="#ff4a1c"/></linearGradient>
+          <radialGradient id="pGlow"><stop offset="0" stop-color="#ff4a1c" stop-opacity=".6"/><stop offset="1" stop-color="#ff4a1c" stop-opacity="0"/></radialGradient>
+          <path id="routeA" d="M408 236 C520 160 660 110 800 118 C870 122 910 140 948 162"/>
+          <path id="routeB" d="M392 300 C520 360 660 420 790 400 C880 386 970 350 1036 300"/>
+        </defs>
+        <!-- grid -->
+        <g stroke="rgba(255,255,255,.05)">
+          <path d="M0 80 H1200 M0 160 H1200 M0 240 H1200 M0 320 H1200 M0 400 H1200 M0 480 H1200"/>
+          <path d="M100 0 V560 M200 0 V560 M300 0 V560 M400 0 V560 M500 0 V560 M600 0 V560 M700 0 V560 M800 0 V560 M900 0 V560 M1000 0 V560 M1100 0 V560"/>
+        </g>
+        <!-- North America -->
+        <path d="M70 120 C110 78 190 52 270 50 C330 50 380 66 418 92 C440 108 446 132 430 150 C420 162 428 176 436 190 C446 210 432 234 414 248 C400 260 404 280 396 300 C388 320 364 334 340 348 C318 362 300 382 286 404 C276 420 262 432 248 436 C240 420 232 404 216 394 C190 378 160 372 140 350 C118 326 108 296 96 266 C82 230 66 196 60 160 C58 144 62 130 70 120 Z" fill="url(#dots)" stroke="rgba(255,255,255,.12)"/>
+        <!-- Florida -->
+        <path d="M352 340 C360 352 366 370 362 388 C356 392 350 380 346 366 C342 354 344 344 352 340Z" fill="url(#dots)"/>
+        <!-- Greenland -->
+        <path d="M470 40 C500 30 540 34 556 50 C566 64 548 84 524 92 C500 96 478 84 470 66 C466 56 466 46 470 40Z" fill="url(#dots)" opacity=".6"/>
+        <!-- South America hint -->
+        <path d="M300 470 C330 456 370 466 392 490 C404 506 404 530 396 560 L318 560 C312 530 300 500 300 470 Z" fill="url(#dots)" opacity=".5"/>
+        <!-- Europe -->
+        <path d="M770 170 C786 140 812 118 846 106 C870 98 890 112 910 106 C930 98 948 84 972 82 C1010 80 1060 88 1100 100 C1140 112 1170 136 1180 170 L1180 330 C1150 336 1110 334 1080 338 C1060 342 1040 330 1020 334 C1000 340 990 360 970 370 C952 378 940 360 928 350 C912 338 900 352 880 360 C860 368 842 360 828 344 C814 330 812 312 800 300 C788 290 772 286 766 270 C760 254 772 240 770 224 C768 206 762 188 770 170 Z" fill="url(#dots)" stroke="rgba(255,255,255,.12)"/>
+        <!-- UK -->
+        <path d="M800 140 C810 128 826 130 828 146 C830 162 820 180 808 182 C798 178 794 154 800 140Z" fill="url(#dots)"/>
+        <!-- Scandinavia -->
+        <path d="M900 104 C904 70 924 40 956 30 C980 24 996 40 990 58 C982 76 960 82 948 100 C940 112 920 118 900 104Z" fill="url(#dots)" opacity=".8"/>
+        <!-- Ukraine highlight -->
+        <path d="M990 212 C1010 200 1040 196 1070 198 C1100 200 1130 206 1150 222 C1160 236 1150 254 1132 262 C1110 270 1090 272 1068 282 C1050 292 1040 300 1024 296 C1010 290 1004 276 994 262 C984 248 978 226 990 212 Z" fill="url(#dotsA)" opacity=".9"/>
+        <path d="M990 212 C1010 200 1040 196 1070 198 C1100 200 1130 206 1150 222 C1160 236 1150 254 1132 262 C1110 270 1090 272 1068 282 C1050 292 1040 300 1024 296 C1010 290 1004 276 994 262 C984 248 978 226 990 212 Z" fill="none" stroke="#ff4a1c" stroke-width="1.5"/>
+
+        <text x="600" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="rgba(255,255,255,.28)" letter-spacing="6">АТЛАНТИЧНИЙ ОКЕАН</text>
+        <text x="230" y="200" text-anchor="middle" font-family="Oswald, sans-serif" font-size="34" font-weight="700" fill="rgba(255,255,255,.18)" letter-spacing="4">USA · CANADA</text>
+        <text x="900" y="250" text-anchor="middle" font-family="Oswald, sans-serif" font-size="26" font-weight="700" fill="rgba(255,255,255,.16)" letter-spacing="4">EUROPE</text>
+
+        <!-- routes -->
+        <use href="#routeA" fill="none" stroke="rgba(255,138,28,.25)" stroke-width="8"/>
+        <use href="#routeA" fill="none" stroke="url(#rGrad)" stroke-width="2.5" stroke-dasharray="10 14" class="flow"/>
+        <use href="#routeB" fill="none" stroke="rgba(255,74,28,.25)" stroke-width="8"/>
+        <use href="#routeB" fill="none" stroke="#ff4a1c" stroke-width="2.5" stroke-dasharray="10 14" class="flow"/>
+        <!-- overland -->
+        <path d="M948 162 C970 190 990 214 1004 236" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.8" stroke-dasharray="3 6"/>
+        <path d="M1004 236 C1030 230 1050 226 1074 230" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.8" stroke-dasharray="3 6"/>
+        <path d="M1036 300 C1050 280 1062 254 1074 230" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.8" stroke-dasharray="3 6"/>
+        <!-- canada branch -->
+        <path d="M360 180 C380 200 396 216 408 236" fill="none" stroke="#ff8a1c" stroke-opacity=".7" stroke-width="1.8" stroke-dasharray="4 6"/>
+        <path d="M332 372 C350 340 372 316 392 300" fill="none" stroke="#ff8a1c" stroke-opacity=".7" stroke-width="1.8" stroke-dasharray="4 6"/>
+
+        <!-- ships -->
+        <g>
+          <g><path d="M-12 -4 L12 -4 L8 5 L-9 5 Z" fill="#fff"/><rect x="-6" y="-10" width="9" height="6" fill="#ff4a1c"/>
+          <animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#routeA"/></animateMotion></g>
+          <g><path d="M-12 -4 L12 -4 L8 5 L-9 5 Z" fill="#fff"/><rect x="-6" y="-10" width="9" height="6" fill="#ff8a1c"/>
+          <animateMotion dur="11s" repeatCount="indefinite" rotate="auto" begin="-4s"><mpath href="#routeB"/></animateMotion></g>
+        </g>
+
+        <!-- points -->
+        <g font-family="JetBrains Mono, monospace" font-size="12.5" fill="#e9eaec">
+          <circle cx="408" cy="236" r="22" fill="url(#pGlow)"/><circle cx="408" cy="236" r="6" fill="#fff" stroke="#ff4a1c" stroke-width="3"/>
+          <text x="420" y="226">Нью-Джерсі</text>
+          <circle cx="392" cy="300" r="6" fill="#fff" stroke="#ff4a1c" stroke-width="3"/>
+          <text x="404" y="318">Саванна</text>
+          <circle cx="360" cy="180" r="5" fill="#fff" stroke="#ff8a1c" stroke-width="2.5"/>
+          <text x="300" y="168">Торонто</text>
+          <circle cx="332" cy="372" r="5" fill="#fff" stroke="#ff8a1c" stroke-width="2.5"/>
+          <text x="256" y="392">Х'юстон</text>
+          <circle cx="948" cy="162" r="22" fill="url(#pGlow)"/><circle cx="948" cy="162" r="6" fill="#fff" stroke="#ff4a1c" stroke-width="3"/>
+          <text x="960" y="152">Клайпеда</text>
+          <circle cx="1036" cy="300" r="22" fill="url(#pGlow)"/><circle cx="1036" cy="300" r="6" fill="#fff" stroke="#ff4a1c" stroke-width="3"/>
+          <text x="1050" y="322">Одеса</text>
+          <circle cx="1004" cy="236" r="5" fill="#ff4a1c"/>
+          <text x="944" y="256" font-size="12">Львів</text>
+          <circle cx="1074" cy="230" r="7" fill="#ff4a1c" stroke="#fff" stroke-width="2"/>
+          <text x="1086" y="226" font-size="14" font-weight="700">Київ</text>
+        </g>
+
+        <!-- route labels -->
+        <g font-family="JetBrains Mono, monospace" font-size="11.5">
+          <rect x="590" y="96" width="186" height="30" rx="3" fill="#0e1013" stroke="rgba(255,138,28,.6)"/>
+          <text x="603" y="116" fill="#fff">Північний маршрут · 28 днів</text>
+          <rect x="590" y="412" width="196" height="30" rx="3" fill="#0e1013" stroke="rgba(255,74,28,.6)"/>
+          <text x="603" y="432" fill="#fff">Через Босфор до Одеси · 35 днів</text>
+        </g>
+        <g class="route-mob-hide" font-family="JetBrains Mono, monospace" font-size="11" fill="rgba(255,255,255,.4)">
+          <text x="40" y="530">ПОРТИ ВІДПРАВКИ: NJ · GA · TX · ON</text>
+          <text x="1160" y="530" text-anchor="end">ПОРТИ ПРИБУТТЯ: ОДЕСА · КЛАЙПЕДА</text>
+        </g>
+      </svg>
+      <div class="route-legend">
+        <div class="rl"><small>ДНІ 1–7</small><b>Торги і викуп</b><span>Перемога на аукціоні, оплата лоту</span></div>
+        <div class="rl"><small>ДНІ 7–14</small><b>Порт США</b><span>Евакуатор з майданчика, завантаження</span></div>
+        <div class="rl"><small>ДНІ 14–45</small><b>Океан</b><span>Контейнер, страхування, трекінг</span></div>
+        <div class="rl"><small>ДНІ 45–50</small><b>Митниця</b><span>Брокер, мито, акциз, ПДВ</span></div>
+        <div class="rl"><small>ДНІ 50–60</small><b>Ключі</b><span>Ремонт, сертифікація, номери</span></div>
+      </div>
+    </div>
+    <div class="ports">
+      <div class="port"><h3><i></i>Порт Одеса</h3><p>Прямий контейнерний маршрут через Середземне і Чорне море. Оптимально для клієнтів з Києва, Одеси, Дніпра.</p><span class="mono">≈ 35 днів у морі · $1 450 від NJ</span></div>
+      <div class="port"><h3><i></i>Порт Клайпеда</h3><p>Найшвидший маршрут через Балтику, далі автовозом до кордону з Польщею. Зручно для Львова й заходу України.</p><span class="mono">≈ 28 днів у морі · $1 150 від NJ</span></div>
+      <div class="port"><h3><i></i>Канада і Європа</h3><p>Авто з Канади — через Торонто і Монреаль. З Європи — автовозом з Німеччини, Польщі чи Литви за 5–10 днів.</p><span class="mono">ON · QC · DE · PL · LT</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-idx"><b>06</b> Гарантії</div>
+        <h2>Чому нам довіряють<br><span class="acc">гроші й авто</span></h2>
+      </div>
+      <p>Ми заробляємо фіксовану суму за послуги, а не відсоток від ціни авто. Тому нам вигідно купити для вас дешевше, а не дорожче.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why big">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 6h18l8 8v28H12z"/><path d="M29 6v9h9M18 24h14M18 31h10"/></svg>
+        <h3>Фіксована ціна<br>в договорі</h3>
+        <p>Вартість послуг, ліміт ставки і всі статті витрат прописані в договорі до початку торгів. Якщо ми помилилися в кошторисі — різницю покриваємо ми.</p>
+        <div class="contract">
+          <div class="contract-doc">
+            <div class="t">Договір № MA-2026/1184 · додаток 1</div>
+            <div class="r"><span>Ліміт ставки</span><b>$15 000</b></div>
+            <div class="r"><span>Послуги MOST Auto</span><b>$690 фікс.</b></div>
+            <div class="r"><span>Доставка до Одеси</span><b>$1 800</b></div>
+            <div class="r"><span>Страхування вантажу</span><b>включено</b></div>
+            <div class="sign"><span>Підпис клієнта ____________</span><span class="stamp">MOST<br>AUTO<br>✓</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="why">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="21" cy="21" r="13"/><path d="M31 31l10 10M15 21l4 4 8-8"/></svg>
+        <h3>Перевірка історії VIN</h3>
+        <p>Звіти за VIN, історія ДТП і страхових виплат, фото з аукціону, перевірка пробігу. Відсіюємо «утоплеників» і авто після пожежі.</p>
+        <div class="vin">
+          <div><span>VIN</span><b>5YJ3E1EB*NF******</b></div>
+          <div><span>Пробіг</span><b class="okk">✓ без скруток</b></div>
+          <div><span>Затоплення</span><b class="okk">✓ не виявлено</b></div>
+          <div><span>Подушки</span><b class="okk">✓ цілі</b></div>
+        </div>
+      </div>
+      <div class="why">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M24 4l16 6v12c0 10-7 17-16 20C15 39 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></svg>
+        <h3>Страхування доставки</h3>
+        <p>Кожне авто застраховане на повну вартість на час морського перевезення. Пошкодження в дорозі — компенсація за полісом.</p>
+      </div>
+      <div class="why">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="12" width="28" height="24" rx="3"/><path d="M33 20l10-6v20l-10-6"/><circle cx="19" cy="24" r="5"/></svg>
+        <h3>Фото і відео звіти</h3>
+        <p>Фото з майданчика, завантаження в контейнер, розвантаження в порту і процес ремонту — усе в особистому Telegram-чаті.</p>
+      </div>
+      <div class="why">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 36l8-14 8 6 8-14 12 22"/><path d="M6 42h36"/></svg>
+        <h3>Ремонт за кошторисом</h3>
+        <p>Оцінюємо ремонт до ставки. Відновлюємо на партнерських СТО в Києві та Львові з оригінальними або якісними запчастинами.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-idx"><b>07</b> Порівняння</div>
+        <h2>Купити в Україні<br><span class="out">чи</span> <span class="acc">пригнати з нами</span></h2>
+      </div>
+      <p>Те саме авто, але різний шлях. Порівняли ключові параметри на прикладі Toyota RAV4 2021 з пробігом до 40 000 км.</p>
+    </div>
+    <div class="cmp">
+      <div class="cmp-row head"><div>Параметр</div><div>Купити в Україні</div><div>Пригнати з MOST Auto</div></div>
+      <div class="cmp-row"><div>Ціна</div>
+        <div><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>$33 000 – $36 000 за аналог</div>
+        <div><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>≈ $24 900 під ключ, економія до 30–40%</div></div>
+      <div class="cmp-row"><div>Історія авто</div>
+        <div><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>Часто невідома, «один власник, не бита»</div>
+        <div><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Повний звіт за VIN і фото з аукціону</div></div>
+      <div class="cmp-row"><div>Пробіг</div>
+        <div><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>Ризик скрученого одометра</div>
+        <div><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Звіряємо з сервісною історією</div></div>
+      <div class="cmp-row"><div>Комплектація</div>
+        <div><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>Що є на ринку в цей момент</div>
+        <div><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Будь-який колір, мотор і опції</div></div>
+      <div class="cmp-row"><div>Гарантії</div>
+        <div><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>Угода «як є», без відповідальності продавця</div>
+        <div><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Договір, фіксована ціна, страховка</div></div>
+      <div class="cmp-row"><div>Терміни</div>
+        <div><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" style="color:#9ba0a8"><path d="M4 12l5 5L20 6"/></svg>Одразу, якщо пощастить знайти</div>
+        <div><svg class="v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>45–60 днів до ключів</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="sec how" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-idx"><b>08</b> Відгуки</div>
+        <h2>Клієнти рахують<br><span class="acc">економію в доларах</span></h2>
+      </div>
+      <div class="rating"><b>4.9</b><small><span style="color:var(--warn);letter-spacing:2px">★★★★★</span><br>312 відгуків у Google<br>та Telegram-каналі</small></div>
+    </div>
+    <div class="revs">
+      <article class="rev"><div class="rev-top"><span class="ava" style="background:#ff4a1c">ОК</span><div><b>Олександр К.</b><small>Київ · IT-інженер</small></div><span class="stars">★★★★★</span></div>
+        <p>Хотів RAV4 гібрид у конкретному кольорі — в Україні такого не було взагалі. Хлопці знайшли за тиждень, на кожному етапі скидали фото. Отримав авто на 52-й день, вже з номерами.</p>
+        <div class="rev-car"><span>Toyota RAV4 2021</span><em>−$8 300</em></div></article>
+      <article class="rev"><div class="rev-top"><span class="ava" style="background:#3d8bff">МД</span><div><b>Марина Д.</b><small>Львів · власниця кав'ярні</small></div><span class="stars">★★★★★</span></div>
+        <p>Найбільше боялася прихованих доплат. У договорі все було розписано до долара, і фінальна сума збіглася з розрахунком. Ремонт робили у Львові, я сама їздила дивитися.</p>
+        <div class="rev-car"><span>Audi Q5 2021</span><em>−$11 900</em></div></article>
+      <article class="rev"><div class="rev-top"><span class="ava" style="background:#3ddc84;color:#06210f">АП</span><div><b>Андрій П.</b><small>Одеса · підприємець</small></div><span class="stars">★★★★★</span></div>
+        <p>Брав F-150 для роботи. Менеджер чесно відмовив мене від двох лотів через підозру на затоплення — за це окрема подяка. Третій варіант виявився ідеальним.</p>
+        <div class="rev-car"><span>Ford F-150 2020</span><em>−$12 400</em></div></article>
+      <article class="rev"><div class="rev-top"><span class="ava" style="background:#ffc21c;color:#2a1d00">ІС</span><div><b>Ігор С.</b><small>Дніпро · лікар</small></div><span class="stars">★★★★★</span></div>
+        <p>Друга машина через MOST Auto. Перша була Camry для дружини, тепер Model 3 для себе. Швидко, прозоро, з відеозвітами. Вже порадив трьом колегам.</p>
+        <div class="rev-car"><span>Tesla Model 3 2022</span><em>−$9 100</em></div></article>
+      <article class="rev"><div class="rev-top"><span class="ava" style="background:#a35cff">ТВ</span><div><b>Тетяна В.</b><small>Вінниця · бухгалтерка</small></div><span class="stars">★★★★★</span></div>
+        <p>Перевірила кожну цифру в калькуляторі — збіглося з точністю до $150. Окремо сподобалося, що не тиснули і дали тиждень подумати над лотами.</p>
+        <div class="rev-car"><span>Honda CR-V 2021</span><em>−$7 600</em></div></article>
+      <article class="rev"><div class="rev-top"><span class="ava" style="background:#e8e6e1;color:#111">РГ</span><div><b>Роман Г.</b><small>Тернопіль · будівельник</small></div><span class="stars">★★★★★</span></div>
+        <p>X5 у такому стані в Україні коштував би на 17 тисяч більше. Доставка через Клайпеду, забирав у Львові. Єдине — чекав на 5 днів довше через чергу в порту, але попередили заздалегідь.</p>
+        <div class="rev-car"><span>BMW X5 2020</span><em>−$17 200</em></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <div class="sec-idx"><b>09</b> Питання</div>
+      <h2>Часті<br><span class="acc">питання</span></h2>
+      <p>Не знайшли відповідь? Напишіть нам у Telegram — менеджер відповість протягом 15 хвилин у робочий час.</p>
+      <div class="faq-card"><b>@most_auto_demo</b><span>Telegram · щодня 9:00–20:00</span><a href="#contacts" class="btn btn-ghost btn-sm" style="width:100%">Поставити питання</a></div>
+    </div>
+    <div>
+      <details open><summary>Скільки коштують ваші послуги?<i></i></summary><div class="ans"><p>Фіксовано: від $690 за повний супровід — підбір, торги, логістика, контроль розмитнення і сертифікації. Сума не залежить від ціни авто і прописується в договорі до першої ставки.</p></div></details>
+      <details><summary>Чи можна купити авто без пошкоджень?<i></i></summary><div class="ans"><p>Так. Окрім страхових аукціонів, працюємо з дилерськими торгами в США та Канаді і з перевіреними продавцями в Європі. Такі авто дорожчі, але не потребують ремонту.</p></div></details>
+      <details><summary>Як ви перевіряєте історію авто?<i></i></summary><div class="ans"><p>Звіти за VIN з кількох баз, історія ДТП і страхових виплат, фото з аукціону в високій роздільності. За потреби — огляд інспектором на майданчику до торгів.</p></div></details>
+      <details><summary>Що, якщо авто пошкодять у дорозі?<i></i></summary><div class="ans"><p>Кожне авто застраховане на час морського перевезення. Ми фіксуємо стан фото й відео при завантаженні та розвантаженні і самі ведемо страховий випадок.</p></div></details>
+      <details><summary>Як відбувається оплата?<i></i></summary><div class="ans"><p>Поетапно: депозит для участі в торгах, оплата лоту після перемоги, доставка — після завантаження, митні платежі — перед розмитненням. Усі платежі офіційні, з підтвердженням.</p></div></details>
+      <details><summary>Можна купити авто, якщо я не в Києві чи Львові?<i></i></summary><div class="ans"><p>Так, договір підписуємо дистанційно через «Дію» або кур'єром. Готове авто доставимо автовозом у будь-яке місто України.</p></div></details>
+      <details><summary>Чи можна розстрочку або лізинг?<i></i></summary><div class="ans"><p>Працюємо з партнерськими банками: кредит на готове авто після постановки на облік або лізинг для ФОП і юросіб. Менеджер підбере умови під ваш бюджет.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contacts">
+  <div class="wrap">
+    <div class="cta-box">
+      <div class="cta-l">
+        <div class="sec-idx"><b>10</b> Заявка</div>
+        <h2>Підберемо авто<br><span class="acc">за 24 години</span></h2>
+        <p>Залиште заявку — менеджер зателефонує, уточнить побажання і надішле 3–5 перевірених лотів з розрахунком ціни під ключ.</p>
+        <ul class="cta-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Безкоштовна консультація і підбір</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Розрахунок під ключ з усіма платежами</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>Без передоплати до підписання договору</li>
+        </ul>
+        <svg class="cta-car" viewBox="0 0 640 260" aria-hidden="true"><g mask="url(#mRefl)" opacity=".3"><use href="#car-suv" x="0" y="40" width="640" height="220" transform="translate(0 492) scale(1 -1)" style="--paint:#ff4a1c"/></g><use href="#car-suv" x="0" y="40" width="640" height="220" style="--paint:#ff4a1c"/></svg>
+      </div>
+      <div class="cta-r">
+        <form class="form" id="leadForm" novalidate>
+          <div class="r2">
+            <div class="f"><label for="nm">Ім'я</label><input id="nm" name="name" placeholder="Олександр" autocomplete="name" required></div>
+            <div class="f"><label for="ph">Телефон</label><input id="ph" name="phone" type="tel" placeholder="+38 (0__) ___-__-__" autocomplete="tel" required></div>
+          </div>
+          <div class="f"><label for="bd">Бюджет під ключ</label>
+            <div class="sel"><select id="bd" name="budget"><option>до $15 000</option><option selected>$15 000 – $25 000</option><option>$25 000 – $40 000</option><option>$40 000 – $60 000</option><option>понад $60 000</option></select></div></div>
+          <div class="f"><label for="md">Бажана модель</label><input id="md" name="model" placeholder="Наприклад, Toyota RAV4 2020–2022"></div>
+          <div class="f"><label for="cm">Коментар</label><textarea id="cm" name="comment" placeholder="Колір, комплектація, терміни — що важливо для вас"></textarea></div>
+          <button class="btn btn-acc" type="submit">Підібрати авто <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          <div class="ok-msg" role="status">Дякуємо! Це демо-форма концепт-проєкту — заявка нікуди не надсилається. На реальному сайті менеджер зателефонував би вам протягом 15 хвилин.</div>
+          <p class="form-note">Натискаючи кнопку, ви погоджуєтеся на обробку персональних даних</p>
+        </form>
+        <div class="alt">
+          <a href="tel:+380670000000"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4a1c" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span>+38 (067) 000-00-00<small>Дзвінок безкоштовний</small></span></a>
+          <a href="#contacts"><svg viewBox="0 0 24 24" fill="#2aa3e0"><path d="M21.5 4.3L2.9 11.5c-1.3.5-1.2 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.7.4.9.9.9s.7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.5-1.5zM8.8 14.2l9.7-6.1c.5-.3.9-.1.5.2l-8 7.3-.3 3.4z"/></svg><span>@most_auto_demo<small>Telegram</small></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a href="#top" class="logo" aria-label="MOST Auto">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 4 H44 V36 L36 44 H4 Z" fill="url(#lg1)"/><path d="M10 33 V19 C10 12 22 12 22 19 V33 M22 19 C22 12 34 12 34 19 V33" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M7 26 H40" stroke="#fff" stroke-width="2.2"/></svg>
+          <span class="logo-txt"><b>MOST</b><small>Auto · USA → UA</small></span>
+        </a>
+        <p>Авто зі США, Канади та Європи під ключ. Підбір, перевірка, викуп, доставка, розмитнення, ремонт і постановка на облік.</p>
+      </div>
+      <div><h4>Навігація</h4><ul><li><a href="#catalog">Каталог</a></li><li><a href="#calc">Калькулятор</a></li><li><a href="#how">Як це працює</a></li><li><a href="#reviews">Відгуки</a></li><li><a href="#faq">Питання</a></li></ul></div>
+      <div><h4>Офіси</h4><ul><li>Київ, вул. Вигадана, 12</li><li>Львів, вул. Умовна, 7</li><li>Пн–Сб 9:00–20:00</li></ul></div>
+      <div><h4>Контакти</h4><ul><li><a href="tel:+380670000000">+38 (067) 000-00-00</a></li><li><a href="#contacts">Telegram @most_auto_demo</a></li><li><a href="#contacts">Залишити заявку</a></li></ul></div>
+    </div>
+    <div class="ftr-big" aria-hidden="true">MOST Auto</div>
+    <div class="ftr-bot">
+      <span>© 2026 MOST Auto. Усі ціни орієнтовні.</span>
+      <span class="concept">Концепт-проєкт студії create.site. Компанія та лоти вигадані.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* burger */
+  var b=document.getElementById('burger'),root=document.documentElement;
+  function setMenu(open){root.classList.toggle('menu-open',open);b.setAttribute('aria-expanded',open?'true':'false');b.setAttribute('aria-label',open?'Закрити меню':'Відкрити меню');document.body.style.overflow=open?'hidden':''}
+  b.addEventListener('click',function(){setMenu(!root.classList.contains('menu-open'))});
+  document.querySelectorAll('#mnav a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  window.addEventListener('resize',function(){if(window.innerWidth>1024)setMenu(false)});
+
+  /* catalog filter */
+  var chips=document.querySelectorAll('.chip');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.classList.remove('on')});c.classList.add('on');
+    var f=c.getAttribute('data-f');
+    document.querySelectorAll('.car').forEach(function(card){card.classList.toggle('hide',f!=='all'&&card.getAttribute('data-s')!==f)});
+  })});
+
+  /* calculator */
+  var $=function(id){return document.getElementById(id)};
+  var price=$('cPrice'),priceR=$('cPriceR'),eng=$('cEng'),engOut=$('engOut'),engLab=$('engLab'),year=$('cYear');
+  var EUR=1.08, NOW=2026;
+  function fmt(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  function parse(v){var n=parseInt(String(v).replace(/[^\d]/g,''),10);return isNaN(n)?0:n}
+  function fuel(){return document.querySelector('input[name=fuel]:checked').value}
+  function port(){return document.querySelector('input[name=port]:checked').value}
+  function fill(r){var p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--p',p+'%')}
+  var lastFuel='petrol';
+  function syncEng(){
+    var f=fuel();
+    if(f==='ev'&&lastFuel!=='ev'){eng.min=40;eng.max=100;eng.step=1;eng.value=75}
+    else if(f!=='ev'&&lastFuel==='ev'){eng.min=1;eng.max=5;eng.step=.1;eng.value=2.5}
+    lastFuel=f;
+    engLab.textContent=f==='ev'?'Ємність батареї':'Об’єм двигуна';
+    engOut.textContent=f==='ev'?(eng.value+' кВт·год'):(parseFloat(eng.value).toFixed(1)+' л');
+  }
+  function calc(){
+    syncEng();
+    var P=Math.max(0,parse(price.value)), f=fuel(), pt=port(), v=parseFloat(eng.value), y=parseInt(year.value,10);
+    var auc=P>0?P*0.055+420:0;
+    var usIn=550, ocean=pt==='odesa'?1450:1150, euIn=pt==='odesa'?350:950;
+    var del=usIn+ocean+euIn;
+    var base=P+auc+usIn+ocean;
+    var age=Math.max(1,Math.min(15,NOW-y));
+    var exE;
+    if(f==='ev') exE=v*1;
+    else if(f==='hybrid') exE=100;
+    else if(f==='diesel') exE=(v<=3.5?75:150)*v*age;
+    else exE=(v<=3?50:100)*v*age;
+    var exc=exE*EUR;
+    var duty=f==='ev'?0:base*0.10;
+    var vat=(base+duty+exc)*0.20;
+    var cus=duty+exc+vat;
+    var cert=620, srv=690;
+    var key=P+auc+del+cus+cert+srv;
+    var s=Math.min(.40,Math.max(.26,.26+(y-2015)*.012));
+    if(f==='ev') s=Math.min(.40,s+.02);
+    var mkt=Math.round(key/(1-s)/100)*100;
+    var save=mkt-key;
+    $('rLot').textContent=fmt(P);
+    $('rAuc').textContent=fmt(auc);
+    $('rDel').textContent=fmt(del);
+    $('rDelLab').textContent=pt==='odesa'?'Доставка: США → порт Одеса → Київ':'Доставка: США → Клайпеда → кордон';
+    $('rCus').textContent=fmt(cus);
+    $('rDuty').textContent=fmt(duty);
+    $('rExc').textContent=fmt(exc);
+    $('rVat').textContent=fmt(vat);
+    $('rCert').textContent=fmt(cert);
+    $('rSrv').textContent=fmt(srv);
+    $('rKey').textContent=fmt(key);
+    $('rMkt').textContent=fmt(mkt);
+    $('rSave').textContent='−'+fmt(save);
+    var pct=Math.round(save/mkt*100);
+    $('rSavePct').textContent=pct+'%';
+    var a=Math.round(key/mkt*100);
+    $('barA').style.width=a+'%';$('bPctA').textContent=a+'%';
+    fill(priceR);fill(eng);
+  }
+  price.addEventListener('input',function(){var n=parse(price.value);price.value=n?n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' '):'';priceR.value=Math.min(60000,Math.max(2000,n));calc()});
+  priceR.addEventListener('input',function(){price.value=parseInt(priceR.value,10).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');calc()});
+  [eng,year].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+  document.querySelectorAll('input[name=fuel],input[name=port]').forEach(function(el){el.addEventListener('change',calc)});
+  calc();
+
+  /* lead form (demo) */
+  var lf=$('leadForm');
+  lf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    ['nm','ph'].forEach(function(id){var el=$(id);if(!el.value.trim()){el.style.borderColor='#ff4a1c';ok=false}else{el.style.borderColor=''}});
+    if(ok){lf.classList.add('sent');lf.reset()}
+  });
+})();
+</script>
+</body>
+</html>

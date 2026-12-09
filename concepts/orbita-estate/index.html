@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbita Estate — агентство нерухомості у Львові</title>
+<meta name="description" content="Orbita Estate — продаж і оренда квартир, будинків та комерційної нерухомості у Львові. Новобудови від перевірених забудовників, юридична перевірка, супровід угоди під ключ, оцінка квартири за 1 день.">
+<meta name="theme-color" content="#22382E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F2E9;--paper:#FCFAF5;--sand:#EFE6D6;--sand2:#E5D8C3;--sand3:#D8C6A8;
+  --line:rgba(35,34,31,.13);--line2:rgba(35,34,31,.22);
+  --ink:#23221F;--ink2:#3D3A35;--muted:#726B61;
+  --green:#22382E;--green2:#2E4A3C;--green3:#4C6B58;
+  --terra:#B4603C;--terra2:#CD8762;--gold:#C9A46B;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shadow:0 30px 60px -30px rgba(60,42,25,.28),0 2px 6px rgba(60,42,25,.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+svg{display:block}
+img{max-width:100%}
+.wrap{max-width:1304px;margin:0 auto;padding:0 32px}
+.serif{font-family:var(--serif)}
+em{font-style:italic}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- type ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.4vw,62px);line-height:1.02;letter-spacing:-.01em;margin-top:18px}
+.h2 em{color:var(--terra);font-weight:400}
+.lead{font-size:17px;line-height:1.7;color:var(--muted);max-width:470px}
+.sec{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:56px}
+.sec-head .lead{justify-self:end}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.01em;transition:background .25s,color .25s,transform .25s,box-shadow .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+.btn--green{background:var(--green);color:#F7F2E9}
+.btn--green:hover{background:var(--green2);box-shadow:0 14px 30px -14px rgba(34,56,46,.7)}
+.btn--terra{background:var(--terra);color:#fff}
+.btn--terra:hover{background:#A2532F;box-shadow:0 14px 30px -14px rgba(180,96,60,.8)}
+.btn--ghost{border:1px solid var(--line2);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--ink);background:rgba(35,34,31,.03)}
+.btn--light{background:#F7F2E9;color:var(--green)}
+.btn--light:hover{background:#fff}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--green);border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(247,242,233,.86);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:32px;height:84px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--green);flex-shrink:0}
+.logo svg{width:44px;height:44px}
+.logo-t{display:flex;flex-direction:column;line-height:1}
+.logo-t b{font-family:var(--serif);font-weight:600;font-size:27px;letter-spacing:.01em;color:var(--ink)}
+.logo-t span{font-size:9.5px;font-weight:700;letter-spacing:.42em;color:var(--terra);margin-top:4px;padding-left:2px}
+.nav{display:flex;gap:30px;margin-left:auto}
+.nav a{font-size:14.5px;font-weight:500;color:var(--ink2);position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--terra);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.hdr-r{display:flex;align-items:center;gap:22px}
+.hdr-phone{display:flex;flex-direction:column;line-height:1.2;text-align:right}
+.hdr-phone b{font-size:15px;font-weight:700;letter-spacing:.01em}
+.hdr-phone span{font-size:11.5px;color:var(--muted)}
+.hdr .btn{height:46px;padding:0 22px;font-size:14px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);align-items:center;justify-content:center;margin-left:auto}
+.burger i{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;transition:background .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--ink);transition:transform .3s}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.menu-open .burger i{background:transparent}
+.menu-open .burger i::before{transform:translateY(6px) rotate(45deg)}
+.menu-open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
+.mnav{display:none}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 0;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:64px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border:1px solid var(--line2);border-radius:999px;font-size:13px;font-weight:500;color:var(--ink2);background:rgba(255,255,255,.45)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5E8C64;box-shadow:0 0 0 4px rgba(94,140,100,.18)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(50px,6.6vw,96px);line-height:.98;letter-spacing:-.018em;margin:28px 0 28px}
+.hero h1 em{font-weight:400;color:var(--terra)}
+.hero-sub{font-size:18px;line-height:1.7;color:var(--muted);max-width:520px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.proof{display:flex;align-items:center;gap:16px;margin-top:42px}
+.faces{display:flex}
+.faces span{width:40px;height:40px;border-radius:50%;border:2px solid var(--cream);margin-left:-10px;display:grid;place-items:center;font:600 13px var(--sans);color:#fff}
+.faces span:first-child{margin-left:0}
+.proof p{font-size:13.5px;line-height:1.45;color:var(--muted)}
+.proof b{color:var(--ink);font-size:15px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:13px}
+
+.hero-art{position:relative;padding:18px 0 0 18px}
+.arch{position:relative;border-radius:300px 300px 26px 26px;overflow:hidden;aspect-ratio:560/660;background:var(--sand);box-shadow:var(--shadow);isolation:isolate}
+.arch svg,.art svg{width:100%;height:100%}
+.hero-art::before{content:"";position:absolute;left:0;top:0;right:18px;bottom:18px;border:1px solid var(--terra2);border-radius:300px 300px 26px 26px;opacity:.55}
+.badge-rot{position:absolute;left:-26px;top:120px;width:128px;height:128px;border-radius:50%;background:var(--green);color:#F2E8D6;display:grid;place-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);z-index:2}
+.badge-rot svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+.badge-rot b{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1;text-align:center}
+.badge-rot b small{display:block;font:600 9px var(--sans);letter-spacing:.2em;margin-top:4px;color:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{position:absolute;right:-22px;bottom:150px;z-index:2;background:rgba(252,250,245,.94);backdrop-filter:blur(10px);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;max-width:260px}
+.float-ic{width:44px;height:44px;border-radius:12px;background:var(--sand);display:grid;place-items:center;color:var(--green);flex-shrink:0}
+.float-ic svg{width:22px;height:22px}
+.float small{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.float b{display:block;font-size:14.5px;line-height:1.3;margin-top:2px}
+.float b span{color:var(--terra)}
+
+/* search */
+.search{position:relative;z-index:5;margin-top:-64px;background:var(--paper);border-radius:26px;box-shadow:0 40px 80px -40px rgba(60,42,25,.35),0 0 0 1px var(--line);padding:22px 22px 22px 30px}
+.search-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--sand);border-radius:999px;padding:4px}
+.seg button{height:38px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);transition:all .25s}
+.seg button.on{background:var(--green);color:#F7F2E9}
+.search-note{font-size:13px;color:var(--muted)}
+.search-note b{color:var(--ink)}
+.search-row{display:grid;grid-template-columns:1.1fr 1.1fr .8fr 1.1fr auto;align-items:center}
+.fld{padding:8px 22px 8px 0;margin-right:22px;border-right:1px solid var(--line);min-width:0}
+.fld:nth-child(4){border-right:0}
+.fld label{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;width:100%;border:0;background:transparent;font-size:16px;font-weight:600;padding:4px 24px 4px 0;cursor:pointer;outline:none;color:var(--ink)}
+.sel::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--ink2);border-bottom:1.5px solid var(--ink2);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.search .btn{height:64px;padding:0 36px;font-size:16px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:34px 28px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(40px,4.2vw,58px);line-height:1;color:var(--green)}
+.stat b sup{font-size:.5em;color:var(--terra);vertical-align:top;position:relative;top:.2em;margin-left:2px}
+.stat span{display:block;font-size:14px;color:var(--muted);margin-top:10px;max-width:200px;line-height:1.5}
+
+/* ---------- categories ---------- */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cat{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:14px 14px 24px;transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.cat:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.cat .art{border-radius:160px 160px 14px 14px;overflow:hidden;aspect-ratio:240/250;background:var(--sand)}
+.cat-b{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:22px 10px 0}
+.cat h3{font-family:var(--serif);font-weight:500;font-size:31px;line-height:1}
+.cat p{font-size:13.5px;color:var(--muted);margin-top:8px}
+.cat p b{color:var(--ink);font-weight:700}
+.circ{width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;flex-shrink:0;transition:all .3s}
+.circ svg{width:18px;height:18px}
+.cat:hover .circ{background:var(--green);border-color:var(--green);color:#fff;transform:rotate(-45deg)}
+
+/* ---------- listings ---------- */
+.listings{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:inline-flex;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:5px;justify-self:end}
+.tabs button{height:44px;padding:0 24px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:8px;transition:all .25s}
+.tabs button span{font-size:12px;background:var(--sand);color:var(--ink2);border-radius:99px;padding:1px 8px}
+.tabs button.on{background:var(--green);color:#F7F2E9}
+.tabs button.on span{background:rgba(255,255,255,.16);color:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s;animation:fadeUp .5s both}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+@keyframes fadeUp{from{transform:translateY(10px)}to{transform:none}}
+.card-media{position:relative;aspect-ratio:400/280;overflow:hidden;background:var(--sand);margin:10px 10px 0;border-radius:16px}
+.card-media .art{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-media .art{transform:scale(1.05)}
+.badges{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.bdg{font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:6px 11px;border-radius:99px;background:rgba(252,250,245,.94);color:var(--ink)}
+.bdg--g{background:var(--green);color:#F2EADB}
+.bdg--t{background:var(--terra);color:#fff}
+.bdg--o{background:rgba(252,250,245,.94);color:var(--terra)}
+.fav{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:rgba(252,250,245,.94);display:grid;place-items:center;z-index:2;transition:transform .2s}
+.fav svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.6;transition:fill .2s,stroke .2s}
+.fav:hover{transform:scale(1.08)}
+.fav.on svg{fill:var(--terra);stroke:var(--terra)}
+.card-id{position:absolute;right:14px;bottom:12px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.08em;color:#fff;background:rgba(30,30,28,.35);backdrop-filter:blur(6px);padding:4px 9px;border-radius:99px}
+.card-body{padding:22px 24px 22px;display:flex;flex-direction:column;flex:1}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.price b{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1;color:var(--ink);letter-spacing:-.005em}
+.price span{font-size:13px;color:var(--muted);white-space:nowrap}
+.card h3{font-size:16.5px;font-weight:600;line-height:1.4;margin-top:12px}
+.addr{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin-top:6px}
+.addr svg{width:15px;height:15px;flex-shrink:0;stroke:var(--terra);fill:none;stroke-width:1.6}
+.specs{display:flex;gap:18px;list-style:none;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);margin-top:20px;font-size:13.5px;font-weight:600;color:var(--ink2);flex-wrap:wrap}
+.specs li{display:flex;align-items:center;gap:7px}
+.specs svg{width:17px;height:17px;stroke:var(--green3);fill:none;stroke-width:1.5}
+.list-more{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:56px;flex-wrap:wrap}
+.list-more p{color:var(--muted);font-size:14.5px}
+
+/* ---------- sell ---------- */
+.sell{background:var(--green);color:#EFE6D6;position:relative;overflow:hidden}
+.sell-deco{position:absolute;right:-120px;top:-160px;width:620px;height:620px;opacity:.1;pointer-events:none}
+.sell-grid{display:grid;grid-template-columns:1fr 520px;gap:80px;align-items:start;position:relative}
+.sell .eyebrow{color:var(--gold)}
+.sell .h2{color:#F7F2E9}
+.sell .h2 em{color:var(--terra2)}
+.sell .lead{color:rgba(239,230,214,.72);margin-top:22px}
+.sell-list{list-style:none;margin-top:38px;display:grid;gap:0;border-top:1px solid rgba(239,230,214,.16)}
+.sell-list li{display:grid;grid-template-columns:54px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid rgba(239,230,214,.16)}
+.sell-list i{font-style:normal;font-family:var(--serif);font-size:28px;color:var(--gold);line-height:1}
+.sell-list b{display:block;font-size:16.5px;font-weight:600;color:#F7F2E9}
+.sell-list span{font-size:14.5px;color:rgba(239,230,214,.66)}
+.sell-art{position:relative;margin-top:44px;border-radius:20px;overflow:hidden;aspect-ratio:520/250}
+.report{position:absolute;left:22px;bottom:22px;background:rgba(252,250,245,.95);color:var(--ink);border-radius:16px;padding:14px 18px;display:flex;gap:16px;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.report small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.report b{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.1}
+.report em{font-style:normal;font-size:12px;font-weight:700;color:#3F7A50;background:#E2EEDF;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.form-card{background:var(--paper);color:var(--ink);border-radius:28px;padding:40px;box-shadow:0 50px 90px -40px rgba(0,0,0,.55)}
+.form-card h3{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.05}
+.form-card > p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.fgrid .full{grid-column:1/-1}
+.inp{display:block;position:relative}
+.inp span{display:block;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.inp input,.inp select,.inp textarea{width:100%;height:52px;border:1px solid var(--line2);border-radius:14px;background:#fff;padding:0 16px;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+.inp textarea{height:96px;padding:14px 16px;resize:vertical}
+.inp input:focus,.inp select:focus,.inp textarea:focus{border-color:var(--green3);box-shadow:0 0 0 4px rgba(76,107,88,.14)}
+.inp.sel::after{top:auto;bottom:22px;right:18px;transform:rotate(45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label span{display:inline-block;padding:10px 16px;border:1px solid var(--line2);border-radius:99px;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink2);margin:0;transition:all .2s}
+.chips input:checked + span{background:var(--green);border-color:var(--green);color:#fff}
+.form-card .btn{width:100%;margin-top:22px;height:58px}
+.fnote{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center}
+.sent .btn{background:#3F7A50}
+
+/* ---------- services ---------- */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2)}
+.svc-i{padding:40px 30px 44px;border-right:1px solid var(--line);position:relative;transition:background .3s}
+.svc-i:first-child{padding-left:0}
+.svc-i:last-child{border-right:0}
+.svc-i:hover{background:linear-gradient(180deg,rgba(239,230,214,.6),transparent)}
+.svc-n{font-family:var(--serif);font-size:18px;color:var(--terra);font-style:italic}
+.svc-ic{width:66px;height:66px;border-radius:40px 40px 10px 10px;background:var(--sand);display:grid;place-items:center;color:var(--green);margin:26px 0 28px}
+.svc-ic svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.svc-i h3{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.05}
+.svc-i p{font-size:14.5px;color:var(--muted);margin-top:14px;line-height:1.65}
+.svc-i ul{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:13.5px;color:var(--ink2)}
+.svc-i li{display:flex;gap:10px;align-items:flex-start}
+.svc-i li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--terra);margin-top:8px;flex-shrink:0}
+.svc-price{margin-top:24px;font-size:13px;color:var(--muted)}
+.svc-price b{display:block;font-size:17px;color:var(--ink);font-weight:700}
+
+/* ---------- districts ---------- */
+.dist{background:var(--sand);position:relative}
+.dist-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.map-card{background:var(--paper);border-radius:28px;padding:28px;box-shadow:var(--shadow);position:relative}
+.map-card svg{width:100%;height:auto}
+.map-card .d{fill:#EDE2CF;stroke:var(--paper);stroke-width:3;transition:fill .3s;cursor:pointer}
+.map-card .d.on{fill:var(--green2)}
+.map-card .d:hover{fill:#DCCBAE}
+.map-card .d.on:hover{fill:var(--green2)}
+.map-card .lbl{font:600 11.5px var(--sans);fill:var(--ink2);pointer-events:none;letter-spacing:.04em;transition:fill .3s}
+.map-card .lbl.on{fill:#F4ECDD}
+.map-card .pr{font:600 17px var(--serif);fill:var(--terra);pointer-events:none}
+.map-card .pr.on{fill:var(--gold)}
+.map-legend{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;color:var(--muted);gap:12px;flex-wrap:wrap}
+.map-legend span{display:inline-flex;align-items:center;gap:8px}
+.map-legend i{width:30px;height:6px;border-radius:9px;background:linear-gradient(90deg,#EDE2CF,var(--green2))}
+.dlist{list-style:none;border-top:1px solid var(--line2);margin-top:36px}
+.dlist li{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center;padding:18px 14px;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .25s,padding .25s;border-radius:2px}
+.dlist li:hover,.dlist li.on{background:rgba(252,250,245,.7)}
+.dlist li.on{box-shadow:inset 3px 0 0 var(--terra)}
+.dlist h4{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.1}
+.dlist p{font-size:13px;color:var(--muted);margin-top:2px}
+.dlist .v{text-align:right}
+.dlist .v b{display:block;font-size:17px;font-weight:700}
+.dlist .v span{font-size:12px;color:var(--muted)}
+.trend{font-size:12px;font-weight:700;color:#3F7A50;background:#E2EEDF;padding:4px 9px;border-radius:99px;white-space:nowrap}
+
+/* ---------- team ---------- */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.agent{text-align:left}
+.ava{aspect-ratio:1/1.12;border-radius:200px 200px 18px 18px;position:relative;overflow:hidden;display:grid;place-items:center}
+.ava b{font-family:var(--serif);font-weight:500;font-size:84px;line-height:1;color:rgba(255,255,255,.95);position:relative;z-index:1;letter-spacing:.02em}
+.ava::before{content:"";position:absolute;inset:16px 16px 0;border:1px solid rgba(255,255,255,.35);border-bottom:0;border-radius:200px 200px 0 0}
+.ava svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%;opacity:.22}
+.ava .tag{position:absolute;left:14px;bottom:14px;z-index:2;font-size:11.5px;font-weight:700;background:rgba(252,250,245,.92);color:var(--ink);padding:6px 10px;border-radius:99px}
+.agent h3{font-family:var(--serif);font-weight:600;font-size:26px;margin-top:20px;line-height:1.1}
+.agent .role{font-size:14px;color:var(--terra);font-weight:600;margin-top:4px}
+.agent p{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.6}
+.agent .meta{display:flex;gap:18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.agent .meta b{display:block;color:var(--ink);font-size:16px}
+
+/* ---------- steps ---------- */
+.steps-sec{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;position:relative;list-style:none}
+.steps::before{content:"";position:absolute;left:36px;right:36px;top:36px;height:1px;background:repeating-linear-gradient(90deg,var(--terra2) 0 6px,transparent 6px 12px)}
+.step{position:relative}
+.step-n{width:72px;height:72px;border-radius:50%;background:var(--cream);border:1px solid var(--terra2);display:grid;place-items:center;font-family:var(--serif);font-size:30px;font-weight:500;color:var(--terra);position:relative;z-index:1;transition:all .3s}
+.step:hover .step-n{background:var(--terra);color:#fff;border-color:var(--terra)}
+.step small{display:block;margin-top:26px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green3)}
+.step h3{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.1;margin-top:8px}
+.step p{font-size:14.5px;color:var(--muted);margin-top:12px;line-height:1.65}
+.guarantee{margin-top:64px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:26px 32px}
+.guarantee .g-ic{width:58px;height:58px;border-radius:50%;background:var(--green);color:var(--gold);display:grid;place-items:center}
+.guarantee .g-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.5}
+.guarantee b{font-family:var(--serif);font-size:25px;font-weight:600;display:block;line-height:1.15}
+.guarantee span{font-size:14.5px;color:var(--muted)}
+
+/* ---------- faq ---------- */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+.faq-aside{position:sticky;top:120px}
+.ask{margin-top:36px;background:var(--sand);border-radius:22px;padding:26px;display:flex;gap:18px;align-items:center}
+.ask .ini{width:62px;height:62px;border-radius:50%;background:linear-gradient(140deg,#C98762,#8E4C31);display:grid;place-items:center;color:#fff;font:500 24px var(--serif);flex-shrink:0}
+.ask b{display:block;font-size:15.5px}
+.ask p{font-size:13.5px;color:var(--muted);margin-top:2px}
+.ask a{display:inline-block;margin-top:8px;font-weight:700;color:var(--green);font-size:15px}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq details:first-child{border-top:1px solid var(--line2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.2}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);flex-shrink:0;position:relative;transition:all .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .3s}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{background:var(--green);border-color:var(--green)}
+.faq details[open] summary i::before,.faq details[open] summary i::after{background:#fff}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details p{padding:0 70px 28px 0;color:var(--muted);font-size:15.5px;line-height:1.75}
+
+/* ---------- cta ---------- */
+.cta{padding:0 0 120px}
+.cta-card{background:var(--sand);border-radius:36px;overflow:hidden;position:relative}
+.cta-in{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding:80px 72px 40px;position:relative;z-index:1}
+.cta .lead{margin-top:20px}
+.contacts{list-style:none;margin-top:36px;display:grid;gap:18px}
+.contacts li{display:flex;gap:16px;align-items:center}
+.contacts .ci{width:48px;height:48px;border-radius:50%;background:var(--paper);display:grid;place-items:center;color:var(--terra);flex-shrink:0}
+.contacts .ci svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.contacts small{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.contacts b{font-size:17px;font-weight:600}
+.cta form{background:var(--paper);border-radius:26px;padding:36px;box-shadow:var(--shadow)}
+.cta form h3{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.05}
+.cta form>p{font-size:14px;color:var(--muted);margin-top:8px}
+.cta form .btn{width:100%;margin-top:20px;height:58px}
+.pano{height:230px;margin-top:-10px;position:relative}
+.pano .art{position:absolute;inset:0}
+
+/* ---------- footer ---------- */
+.ftr{background:var(--green);color:rgba(239,230,214,.72);padding:80px 0 34px;font-size:14.5px}
+.ftr-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:40px}
+.ftr .logo{color:#EFE6D6}
+.ftr .logo-t b{color:#F7F2E9}
+.ftr .logo-t span{color:var(--gold)}
+.ftr p.about{margin-top:22px;line-height:1.7;max-width:300px}
+.ftr h4{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.ftr ul{list-style:none;display:grid;gap:10px}
+.ftr a:hover{color:#fff}
+.sub{display:flex;margin-top:6px;border-bottom:1px solid rgba(239,230,214,.3)}
+.sub input{flex:1;min-width:0;background:transparent;border:0;outline:none;height:46px;color:#fff;font-size:14.5px}
+.sub input::placeholder{color:rgba(239,230,214,.5)}
+.sub button{color:var(--gold);font-weight:700;font-size:14px}
+.ftr-b{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:64px;padding-top:26px;border-top:1px solid rgba(239,230,214,.14);font-size:13px}
+.concept{color:var(--gold)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .nav{gap:20px}
+  .hdr-phone{display:none}
+  .sell-grid{grid-template-columns:1fr 460px;gap:48px}
+  .ftr-grid{grid-template-columns:1fr 1fr 1fr}
+  .ftr-grid > div:first-child{grid-column:1/-1}
+}
+@media (max-width:1020px){
+  .nav,.hdr-r{display:none}
+  .burger{display:flex}
+  .mnav{display:block;position:fixed;left:0;right:0;top:72px;bottom:0;background:var(--cream);z-index:49;padding:28px 24px 40px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:all .3s;overflow-y:auto}
+  .menu-open .mnav{transform:none;opacity:1;visibility:visible}
+  .mnav a.ml{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:34px;font-weight:500;padding:12px 0;border-bottom:1px solid var(--line)}
+  .mnav a.ml::after{content:"→";font-family:var(--sans);font-size:18px;color:var(--terra)}
+  .mnav .btn{width:100%;margin-top:28px}
+  .mnav .mph{display:block;text-align:center;margin-top:18px;font-weight:700;font-size:18px}
+  .mnav .mph small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+  .menu-open{overflow:hidden}
+  .hdr .wrap{height:72px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero-art{max-width:560px;margin:0 auto;width:100%}
+  .search{margin-top:40px}
+  .search-row{grid-template-columns:1fr 1fr}
+  .fld{border-right:0;margin-right:0;padding:12px 0;border-bottom:1px solid var(--line)}
+  .fld:nth-child(odd){margin-right:18px}
+  .search .btn{grid-column:1/-1;margin-top:16px;width:100%}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .sec-head{grid-template-columns:1fr;gap:20px}
+  .sec-head .lead,.tabs{justify-self:start}
+  .cats{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .sell-grid{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr 1fr}
+  .svc-i:nth-child(2){border-right:0}
+  .svc-i:nth-child(3){padding-left:0}
+  .svc-i:nth-child(n+3){border-top:1px solid var(--line)}
+  .dist-grid{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps::before{left:28px;right:auto;top:28px;bottom:28px;width:1px;height:auto;background:repeating-linear-gradient(180deg,var(--terra2) 0 6px,transparent 6px 12px)}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:0 22px;padding-bottom:34px}
+  .step-n{width:56px;height:56px;font-size:24px;grid-row:span 3}
+  .step small{margin-top:4px}
+  .faq-grid{grid-template-columns:1fr;gap:40px}
+  .faq-aside{position:static}
+  .cta-in{grid-template-columns:1fr;padding:56px 40px 32px;gap:40px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .sec{padding:84px 0}
+  .logo svg{width:38px;height:38px}
+  .logo-t b{font-size:24px}
+  .hero{padding-top:36px}
+  .hero h1{font-size:clamp(44px,12.4vw,60px);margin:22px 0}
+  .hero-sub{font-size:16px}
+  .hero-cta .btn{flex:1 1 100%}
+  .proof{margin-top:30px}
+  .hero-art{padding:12px 0 0 12px}
+  .hero-art::before{right:12px;bottom:12px}
+  .badge-rot{width:96px;height:96px;left:-6px;top:64px}
+  .badge-rot b{font-size:22px}
+  .float{right:-4px;bottom:24px;max-width:230px;padding:12px 14px}
+  .search{padding:20px;border-radius:22px}
+  .search-top{flex-direction:column;align-items:flex-start}
+  .seg{width:100%}
+  .seg button{flex:1}
+  .search-row{grid-template-columns:1fr}
+  .fld:nth-child(odd){margin-right:0}
+  .stats{margin-top:48px}
+  .stat{padding:24px 16px}
+  .stat:nth-child(odd){padding-left:0}
+  .stat span{font-size:13px}
+  .sec-head{margin-bottom:36px}
+  .cats{grid-template-columns:1fr 1fr;gap:12px}
+  .cat{padding:8px 8px 16px;border-radius:18px}
+  .cat-b{padding:14px 6px 0}
+  .cat h3{font-size:23px}
+  .cat p{font-size:12.5px;margin-top:4px}
+  .cat .circ{display:none}
+  .grid3{grid-template-columns:1fr;gap:20px}
+  .tabs button{padding:0 16px}
+  .list-more{flex-direction:column;gap:14px}
+  .form-card{padding:26px 20px;border-radius:22px}
+  .fgrid{grid-template-columns:1fr}
+  .report{left:12px;bottom:12px;padding:10px 12px;gap:10px}
+  .report b{font-size:22px}
+  .svc{grid-template-columns:1fr}
+  .svc-i{border-right:0;padding:32px 0!important;border-top:1px solid var(--line)}
+  .svc-i:first-child{border-top:0}
+  .map-card{padding:14px;border-radius:20px}
+  .dlist li{grid-template-columns:1fr auto;gap:10px;padding:16px 8px}
+  .dlist .trend{display:none}
+  .team{grid-template-columns:1fr 1fr;gap:28px 14px}
+  .ava b{font-size:54px}
+  .ava .tag{display:none}
+  .agent h3{font-size:21px}
+  .agent p{display:none}
+  .agent .meta{gap:12px;font-size:12px}
+  .guarantee{grid-template-columns:1fr;padding:24px;gap:16px}
+  .faq summary{font-size:21px;padding:22px 0}
+  .faq details p{padding-right:0}
+  .cta{padding-bottom:84px}
+  .cta-card{border-radius:26px}
+  .cta-in{padding:40px 20px 24px}
+  .cta form{padding:24px 18px}
+  .pano{height:170px}
+  .ftr-grid{grid-template-columns:1fr 1fr;gap:34px 20px}
+  .ftr-grid > div:last-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Orbita Estate — на головну">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <g transform="rotate(-20 24 26)"><ellipse cx="24" cy="26" rx="21.5" ry="8" fill="none" stroke="#B4603C" stroke-width="1.3"/></g>
+        <path d="M14 40V21.5a10 10 0 0 1 20 0V40Z" fill="#F7F2E9" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M19.5 40v-9.5a4.5 4.5 0 0 1 9 0V40" fill="currentColor"/>
+        <path d="M24 13.5v4" stroke="currentColor" stroke-width="1.4"/>
+        <g transform="rotate(-20 24 26)"><path d="M2.5 26A21.5 8 0 0 0 45.5 26" fill="none" stroke="#B4603C" stroke-width="1.3"/><circle cx="41.2" cy="20.8" r="2.6" fill="#B4603C"/></g>
+        <path d="M9 40h30" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-t"><b>Orbita</b><span>ESTATE</span></span>
+    </a>
+    <nav class="nav" aria-label="Головне меню">
+      <a href="#listings" data-tab="buy">Купити</a>
+      <a href="#listings" data-tab="rent">Орендувати</a>
+      <a href="#categories">Новобудови</a>
+      <a href="#sell">Продати</a>
+      <a href="#team">Про нас</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+    <div class="hdr-r">
+      <a class="hdr-phone" href="tel:+380320000000"><b>+38 (032) 000-00-00</b><span>щодня 9:00 — 20:00</span></a>
+      <a href="#contact" class="btn btn--green">Підібрати житло</a>
+    </div>
+    <button class="burger" aria-label="Відкрити меню" aria-expanded="false"><i></i></button>
+  </div>
+</header>
+
+<div class="mnav" aria-label="Мобільне меню">
+  <a class="ml" href="#listings" data-tab="buy">Купити</a>
+  <a class="ml" href="#listings" data-tab="rent">Орендувати</a>
+  <a class="ml" href="#categories">Новобудови</a>
+  <a class="ml" href="#sell">Продати</a>
+  <a class="ml" href="#team">Про нас</a>
+  <a class="ml" href="#contact">Контакти</a>
+  <a href="#contact" class="btn btn--green">Підібрати житло</a>
+  <a class="mph" href="tel:+380320000000">+38 (032) 000-00-00<small>щодня 9:00 — 20:00</small></a>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><i></i>312 перевірених об’єктів у Львові та передмісті</span>
+        <h1>Дім, у який хочеться <em>повертатися</em></h1>
+        <p class="hero-sub">Купуємо, продаємо та здаємо в оренду нерухомість у Львові з 2012 року. Кожен об’єкт проходить юридичну перевірку, а угоду ми ведемо від першого перегляду до передачі ключів.</p>
+        <div class="hero-cta">
+          <a href="#listings" class="btn btn--green">Дивитися об’єкти <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a href="#sell" class="btn btn--ghost">Оцінити мою квартиру</a>
+        </div>
+        <div class="proof">
+          <div class="faces"><span style="background:#B4603C">ОК</span><span style="background:#4C6B58">МТ</span><span style="background:#C9A46B">ЮЛ</span><span style="background:#3D3A35">+</span></div>
+          <p><span class="stars">★★★★★</span> <b>4,9</b><br>640 відгуків від клієнтів за останні 3 роки</p>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="arch art" data-scene="hero"></div>
+        <div class="badge-rot" aria-hidden="true">
+          <svg viewBox="0 0 128 128"><defs><path id="circ" d="M64 64m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs><text font-family="Manrope" font-size="9.6" font-weight="700" letter-spacing="3.1" fill="#C9A46B"><textPath href="#circ">ORBITA ESTATE · ЛЬВІВ · ВІД 2012 · </textPath></text></svg>
+          <b>14<small>РОКІВ</small></b>
+        </div>
+        <div class="float">
+          <div class="float-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M2 21h20"/></svg></div>
+          <div><small>Щойно в продажу</small><b>ЖК «Липовий Двір» — від <span>$1 150/м²</span></b></div>
+        </div>
+      </div>
+    </div>
+
+    <form class="search" id="search" onsubmit="return false">
+      <div class="search-top">
+        <div class="seg" role="tablist" aria-label="Тип угоди">
+          <button type="button" class="on" data-deal="buy">Купити</button>
+          <button type="button" data-deal="rent">Орендувати</button>
+        </div>
+        <p class="search-note">Нові об’єкти сьогодні: <b>+14</b> · оновлено 20 хв тому</p>
+      </div>
+      <div class="search-row">
+        <div class="fld"><label for="f-type">Тип нерухомості</label><div class="sel"><select id="f-type"><option>Квартира</option><option>Будинок</option><option>Новобудова</option><option>Комерційна</option></select></div></div>
+        <div class="fld"><label for="f-dist">Район</label><div class="sel"><select id="f-dist"><option>Усі райони Львова</option><option>Галицький (центр)</option><option>Личаківський</option><option>Франківський</option><option>Сихівський</option><option>Шевченківський</option><option>Залізничний</option><option>Передмістя</option></select></div></div>
+        <div class="fld"><label for="f-rooms">Кімнат</label><div class="sel"><select id="f-rooms"><option>Будь-яка</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div></div>
+        <div class="fld"><label for="f-budget">Бюджет</label><div class="sel"><select id="f-budget"></select></div></div>
+        <button class="btn btn--terra" type="submit" id="find">Знайти <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      </div>
+    </form>
+
+    <div class="stats">
+      <div class="stat"><b>1 200<sup>+</sup></b><span>успішних угод купівлі, продажу та оренди</span></div>
+      <div class="stat"><b>14</b><span>років на ринку нерухомості Львова</span></div>
+      <div class="stat"><b>100<sup>%</sup></b><span>об’єктів проходять юридичну перевірку</span></div>
+      <div class="stat"><b>1 день</b><span>на професійну оцінку вашої квартири</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="sec" id="categories">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Каталог</span><h2 class="h2">Що ви шукаєте <em>сьогодні?</em></h2></div>
+      <p class="lead">Від затишної студії біля Ринку до будинку з садом у передмісті — у базі лише об’єкти, які ми особисто оглянули й перевірили.</p>
+    </div>
+    <div class="cats">
+      <a href="#listings" class="cat"><div class="art" data-scene="c1"></div><div class="cat-b"><div><h3>Квартири</h3><p><b>486</b> об’єктів</p></div><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="#listings" class="cat"><div class="art" data-scene="c2"></div><div class="cat-b"><div><h3>Будинки</h3><p><b>132</b> об’єкти</p></div><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="#listings" class="cat"><div class="art" data-scene="c3"></div><div class="cat-b"><div><h3>Новобудови</h3><p><b>58</b> житлових комплексів</p></div><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a href="#listings" class="cat"><div class="art" data-scene="c4"></div><div class="cat-b"><div><h3>Комерція</h3><p><b>94</b> приміщення</p></div><span class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LISTINGS ============ -->
+<section class="sec listings" id="listings">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Добірка тижня</span><h2 class="h2">Об’єкти, які <em>варто побачити</em></h2></div>
+      <div class="tabs" role="tablist" aria-label="Фільтр об’єктів">
+        <button class="on" data-filter="buy" role="tab" aria-selected="true">Купити <span>6</span></button>
+        <button data-filter="rent" role="tab" aria-selected="false">Оренда <span>6</span></button>
+      </div>
+    </div>
+    <div class="grid3" id="cards"></div>
+    <div class="list-more">
+      <a href="#contact" class="btn btn--green">Усі 312 об’єктів <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p>або залиште запит — надішлемо закриті пропозиції, яких немає на сайтах</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELL ============ -->
+<section class="sec sell" id="sell">
+  <svg class="sell-deco" viewBox="0 0 600 600" fill="none" stroke="#EFE6D6" stroke-width="1"><path d="M100 600V300a200 200 0 0 1 400 0v300"/><path d="M150 600V300a150 150 0 0 1 300 0v300"/><path d="M200 600V300a100 100 0 0 1 200 0v300"/><path d="M250 600V300a50 50 0 0 1 100 0v300"/><ellipse cx="300" cy="320" rx="290" ry="90" transform="rotate(-18 300 320)"/></svg>
+  <div class="wrap sell-grid">
+    <div>
+      <span class="eyebrow">Продаж з Orbita</span>
+      <h2 class="h2">Продаєте нерухомість? <em>Оцінимо за 1 день</em> — безкоштовно</h2>
+      <p class="lead">Ринкова ціна, а не «хотілки» з оголошень. Порівняємо ваш об’єкт з реальними угодами в районі, підкажемо, що підняти в ціні, і продамо в середньому за 37 днів.</p>
+      <ul class="sell-list">
+        <li><i>01</i><div><b>Звіт про ринкову вартість</b><span>Аналіз 40+ закритих угод поруч, а не цін з оголошень.</span></div></li>
+        <li><i>02</i><div><b>Фото, 3D-тур і home staging</b><span>Готуємо квартиру до показів — продається на 6–9% дорожче.</span></div></li>
+        <li><i>03</i><div><b>3 800 покупців у нашій базі</b><span>Перші перегляди — вже за тиждень після підписання договору.</span></div></li>
+      </ul>
+      <div class="sell-art art" data-scene="val">
+      </div>
+    </div>
+    <form class="form-card" id="valForm">
+      <h3>Безкоштовна оцінка вашої нерухомості</h3>
+      <p>Заповніть 5 полів — експерт зателефонує протягом 15 хвилин і назве орієнтовну ціну.</p>
+      <div class="fgrid">
+        <div class="inp full"><span>Тип об’єкта</span>
+          <div class="chips">
+            <label><input type="radio" name="vt" checked><span>Квартира</span></label>
+            <label><input type="radio" name="vt"><span>Будинок</span></label>
+            <label><input type="radio" name="vt"><span>Комерція</span></label>
+            <label><input type="radio" name="vt"><span>Ділянка</span></label>
+          </div>
+        </div>
+        <label class="inp sel"><span>Район</span><select><option>Галицький</option><option>Личаківський</option><option>Франківський</option><option>Сихівський</option><option>Шевченківський</option><option>Залізничний</option><option>Передмістя</option></select></label>
+        <label class="inp"><span>Площа, м²</span><input type="text" inputmode="numeric" placeholder="напр., 64"></label>
+        <label class="inp sel"><span>Кімнат</span><select><option>1</option><option selected>2</option><option>3</option><option>4+</option></select></label>
+        <label class="inp sel"><span>Стан</span><select><option>З ремонтом</option><option>Житловий стан</option><option>Після будівельників</option></select></label>
+        <label class="inp"><span>Ваше ім’я</span><input type="text" placeholder="Олена"></label>
+        <label class="inp"><span>Телефон</span><input type="tel" placeholder="+38 (0__) ___-__-__"></label>
+      </div>
+      <button class="btn btn--terra" type="submit">Отримати оцінку за 1 день</button>
+      <p class="fnote">Без зобов’язань. Ваші дані не передаємо третім особам.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Послуги</span><h2 class="h2">Угода під ключ — <em>без сюрпризів</em></h2></div>
+      <p class="lead">Беремо на себе все, що зазвичай забирає місяці й нерви: документи, банки, нотаріусів і переговори.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-i">
+        <span class="svc-n">01</span>
+        <div class="svc-ic"><svg viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7Z"/><path d="m11 16 3.5 3.5L21 13"/></svg></div>
+        <h3>Юридична перевірка</h3>
+        <p>Перевіряємо історію об’єкта за 12 реєстрами, власників, обтяження та дозвільні документи забудовника.</p>
+        <ul><li>Аналіз правовстановлюючих документів</li><li>Перевірка на арешти та борги</li><li>Письмовий висновок юриста</li></ul>
+        <div class="svc-price">Вартість<b>від 3 500 грн</b></div>
+      </div>
+      <div class="svc-i">
+        <span class="svc-n">02</span>
+        <div class="svc-ic"><svg viewBox="0 0 32 32"><path d="M4 14 16 5l12 9"/><path d="M7 12v15h18V12"/><circle cx="13" cy="17" r="1.6"/><circle cx="19" cy="23" r="1.6"/><path d="m19.5 16.5-7 7"/></svg></div>
+        <h3>Іпотека</h3>
+        <p>Порівняємо пропозиції шести банків-партнерів, зберемо пакет документів і супроводимо до видачі кредиту.</p>
+        <ul><li>Підбір програми під ваш дохід</li><li>Попереднє схвалення за 3 дні</li><li>Державні програми підтримки</li></ul>
+        <div class="svc-price">Вартість<b>безкоштовно для клієнтів</b></div>
+      </div>
+      <div class="svc-i">
+        <span class="svc-n">03</span>
+        <div class="svc-ic"><svg viewBox="0 0 32 32"><circle cx="10" cy="20" r="5"/><path d="m13.5 16.5 12-12M21 9l3 3M18 12l2.5 2.5"/></svg></div>
+        <h3>Супровід угоди</h3>
+        <p>Ведемо переговори про ціну, організовуємо безпечні розрахунки й готуємо все до візиту до нотаріуса.</p>
+        <ul><li>Попередній договір і завдаток</li><li>Розрахунки через банківську комірку</li><li>Передача ключів і показників</li></ul>
+        <div class="svc-price">Вартість<b>2% від суми угоди</b></div>
+      </div>
+      <div class="svc-i">
+        <span class="svc-n">04</span>
+        <div class="svc-ic"><svg viewBox="0 0 32 32"><path d="M6 19v-4a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v4"/><path d="M4 19h24v5H4z"/><path d="M7 24v3M25 24v3"/><path d="M16 4v4M13 8h6"/></svg></div>
+        <h3>Home staging</h3>
+        <p>Дизайнерка готує вашу квартиру до фотосесії та показів: світло, текстиль, акценти — без капітального ремонту.</p>
+        <ul><li>Концепція за 2 дні</li><li>Професійна фото- та відеозйомка</li><li>3D-тур для покупців з інших міст</li></ul>
+        <div class="svc-price">Вартість<b>від 9 000 грн</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DISTRICTS ============ -->
+<section class="sec dist" id="districts">
+  <div class="wrap dist-grid">
+    <div class="map-card">
+      <svg viewBox="0 0 520 470" id="map" role="img" aria-label="Схематична мапа районів Львова із середніми цінами">
+        <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#D8C6A8"/></pattern></defs>
+        <rect width="520" height="470" rx="18" fill="url(#dots)" opacity=".7"/>
+        <g transform="translate(10 6)">
+          <polygon class="d" data-d="shev" points="110,60 250,30 370,60 392,140 290,160 210,170 150,160 100,120"/>
+          <polygon class="d" data-d="lych" points="392,140 470,170 482,282 420,322 340,292 290,265 320,210 290,160"/>
+          <polygon class="d" data-d="sykh" points="290,265 340,292 420,322 432,402 330,442 250,410 260,320"/>
+          <polygon class="d" data-d="fran" points="220,260 290,265 260,320 250,410 160,402 110,322"/>
+          <polygon class="d" data-d="zal" points="100,120 150,160 210,170 190,215 220,260 110,322 38,282 28,172"/>
+          <polygon class="d on" data-d="gal" points="210,170 290,160 320,210 290,265 220,260 190,215"/>
+          <ellipse cx="255" cy="215" rx="230" ry="70" transform="rotate(-18 255 215)" fill="none" stroke="#B4603C" stroke-width="1" stroke-dasharray="3 6" opacity=".55" pointer-events="none"/>
+          <circle cx="470" cy="143" r="6" fill="#B4603C" pointer-events="none"/>
+          <text class="lbl" data-d="shev" x="245" y="92" text-anchor="middle">ШЕВЧЕНКІВСЬКИЙ</text><text class="pr" data-d="shev" x="245" y="116" text-anchor="middle">$1 180</text>
+          <text class="lbl" data-d="lych" x="400" y="220" text-anchor="middle">ЛИЧАКІВСЬКИЙ</text><text class="pr" data-d="lych" x="400" y="244" text-anchor="middle">$1 520</text>
+          <text class="lbl" data-d="sykh" x="345" y="360" text-anchor="middle">СИХІВСЬКИЙ</text><text class="pr" data-d="sykh" x="345" y="384" text-anchor="middle">$1 090</text>
+          <text class="lbl" data-d="fran" x="200" y="342" text-anchor="middle">ФРАНКІВСЬКИЙ</text><text class="pr" data-d="fran" x="200" y="366" text-anchor="middle">$1 340</text>
+          <text class="lbl" data-d="zal" x="112" y="222" text-anchor="middle">ЗАЛІЗНИЧНИЙ</text><text class="pr" data-d="zal" x="112" y="246" text-anchor="middle">$1 020</text>
+          <text class="lbl on" data-d="gal" x="255" y="208" text-anchor="middle">ГАЛИЦЬКИЙ</text><text class="pr on" data-d="gal" x="255" y="232" text-anchor="middle">$1 850</text>
+        </g>
+        <g transform="translate(470 420)" fill="none" stroke="#726B61" stroke-width="1"><circle r="18"/><path d="M0-14 4 0 0 14-4 0Z" fill="#726B61" stroke="none" opacity=".5"/><path d="M0-14 4 0h-8Z" fill="#B4603C" stroke="none"/></g>
+        <text x="470" y="395" text-anchor="middle" font-family="Manrope" font-size="10" font-weight="700" fill="#726B61">N</text>
+      </svg>
+      <div class="map-legend"><span><i></i>Середня ціна продажу, $/м²</span><span>Дані Orbita Estate, IV квартал</span></div>
+    </div>
+    <div>
+      <span class="eyebrow">Райони Львова</span>
+      <h2 class="h2">Знаємо кожен <em>квартал</em> — і ціну кожного метра</h2>
+      <p class="lead" style="margin-top:20px">Наведіть на район, щоб побачити середні ціни. Підкажемо, де краще купувати для життя, а де — під здачу в оренду.</p>
+      <ul class="dlist" id="dlist">
+        <li data-d="gal" class="on"><div><h4>Галицький</h4><p>Ринок, австрійські кам’яниці, ресторани</p></div><span class="trend">+6,2%</span><div class="v"><b>$1 850/м²</b><span>оренда від 18 000 грн</span></div></li>
+        <li data-d="lych"><div><h4>Личаківський</h4><p>Тиша, парки, віденські вілли</p></div><span class="trend">+4,8%</span><div class="v"><b>$1 520/м²</b><span>оренда від 15 000 грн</span></div></li>
+        <li data-d="fran"><div><h4>Франківський</h4><p>Зелені вулиці й нові клубні будинки</p></div><span class="trend">+5,1%</span><div class="v"><b>$1 340/м²</b><span>оренда від 13 500 грн</span></div></li>
+        <li data-d="shev"><div><h4>Шевченківський</h4><p>Великі ЖК, доступні ціни, Збоїща</p></div><span class="trend">+3,9%</span><div class="v"><b>$1 180/м²</b><span>оренда від 11 000 грн</span></div></li>
+        <li data-d="sykh"><div><h4>Сихівський</h4><p>Інфраструктура, школи, сімейні квартали</p></div><span class="trend">+4,1%</span><div class="v"><b>$1 090/м²</b><span>оренда від 11 500 грн</span></div></li>
+        <li data-d="zal"><div><h4>Залізничний</h4><p>Новобудови з найкращою ціною за метр</p></div><span class="trend">+3,4%</span><div class="v"><b>$1 020/м²</b><span>оренда від 10 000 грн</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Про нас</span><h2 class="h2">Люди, яким <em>довіряють ключі</em></h2></div>
+      <p class="lead">27 агентів, 3 юристи та власна іпотечна брокерка. Кожен спеціалізується на своєму сегменті ринку — тож ви говорите з експертом, а не з «менеджером».</p>
+    </div>
+    <div class="team">
+      <div class="agent"><div class="ava" style="background:linear-gradient(160deg,#C98B67,#8F4D33)"><b>ОК</b><svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M0 80V50h20V30h18v20h14V20h22v30h16V36h20v14h18V26h24v24h14V40h20v40Z" fill="#fff"/></svg><span class="tag">Топ-агентка 2025</span></div><h3>Олена Ковальчук</h3><div class="role">Керівниця відділу продажу</div><p>Спеціалізується на квартирах в історичному центрі та австрійських кам’яницях.</p><div class="meta"><span><b>214</b>угод</span><span><b>11</b>років досвіду</span></div></div>
+      <div class="agent"><div class="ava" style="background:linear-gradient(160deg,#5E7E69,#22382E)"><b>АМ</b><svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M0 80V40h26V10h30v30h20V24h26v26h22V16h30v34h20V44h26v36Z" fill="#fff"/></svg><span class="tag">Новобудови</span></div><h3>Андрій Мельник</h3><div class="role">Експерт з новобудов</div><p>Знає графіки будівництва 58 ЖК і допомагає купити на старті продажів.</p><div class="meta"><span><b>176</b>угод</span><span><b>8</b>років досвіду</span></div></div>
+      <div class="agent"><div class="ava" style="background:linear-gradient(160deg,#D8B783,#A37B45)"><b>ІС</b><svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M0 80V52h30V36l14-12 14 12v16h24V30h30v22h18V40l12-10 12 10v12h46v28Z" fill="#fff"/></svg><span class="tag">Оренда</span></div><h3>Ірина Савчук</h3><div class="role">Керівниця відділу оренди</div><p>Підбирає житло для сімей, студентів і релокованих команд IT-компаній.</p><div class="meta"><span><b>390</b>угод</span><span><b>7</b>років досвіду</span></div></div>
+      <div class="agent"><div class="ava" style="background:linear-gradient(160deg,#5D5A55,#2A2926)"><b>ТГ</b><svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M0 80V30h40V8h34v22h18V44h28V20h36v24h44v36Z" fill="#fff"/></svg><span class="tag">Комерція</span></div><h3>Тарас Гнатюк</h3><div class="role">Комерційна нерухомість</div><p>Офіси, стрітрітейл та інвестиційні об’єкти з орендарями та прибутковістю 9–11%.</p><div class="meta"><span><b>128</b>угод</span><span><b>12</b>років досвіду</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="sec steps-sec" id="steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Як ми працюємо</span><h2 class="h2">П’ять кроків <em>до ваших ключів</em></h2></div>
+      <p class="lead">Прозорий процес з фіксованими термінами. На кожному етапі ви знаєте, що відбувається і що буде далі.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><div class="step-n">1</div><small>День 1</small><h3>Знайомство</h3><p>Зустріч або дзвінок: бюджет, район, побажання. Формуємо чіткий бриф і план пошуку.</p></li>
+      <li class="step"><div class="step-n">2</div><small>1–2 тижні</small><h3>Підбір і перегляди</h3><p>Добірка з 5–10 об’єктів, зокрема закритих продажів. Організовуємо перегляди у зручний час.</p></li>
+      <li class="step"><div class="step-n">3</div><small>2–3 дні</small><h3>Юридична перевірка</h3><p>Юрист аналізує документи та історію об’єкта і дає письмовий висновок.</p></li>
+      <li class="step"><div class="step-n">4</div><small>1 тиждень</small><h3>Переговори та угода</h3><p>Торгуємося за вас, готуємо договір, супроводжуємо у нотаріуса та банку.</p></li>
+      <li class="step"><div class="step-n">5</div><small>День угоди</small><h3>Передача ключів</h3><p>Перевіряємо стан, фіксуємо лічильники, допомагаємо переоформити комуналку.</p></li>
+    </ol>
+    <div class="guarantee">
+      <div class="g-ic"><svg viewBox="0 0 32 32"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7Z"/><path d="m11 16 3.5 3.5L21 13"/></svg></div>
+      <div><b>Гарантія юридичної чистоти угоди</b><span>Якщо після купівлі виявиться проблема з документами, яку ми мали виявити, — компенсуємо витрати на її вирішення.</span></div>
+      <a href="#contact" class="link-arrow">Умови гарантії →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-aside">
+      <span class="eyebrow">Питання та відповіді</span>
+      <h2 class="h2">Те, про що <em>часто питають</em></h2>
+      <div class="ask">
+        <div class="ini">ОК</div>
+        <div><b>Не знайшли відповідь?</b><p>Олена відповість особисто протягом 15 хвилин</p><a href="tel:+380320000000">+38 (032) 000-00-00</a></div>
+      </div>
+    </div>
+    <div class="faq">
+      <details open><summary>Скільки коштують ваші послуги для покупця?<i></i></summary><p>Для більшості об’єктів у нашій базі комісію сплачує продавець — для вас підбір, перегляди та перевірка безкоштовні. Якщо ми шукаємо об’єкт поза базою за вашим індивідуальним запитом, вартість супроводу — 2% від суми угоди, фіксуємо її в договорі до початку роботи.</p></details>
+      <details><summary>Як ви перевіряєте новобудови та забудовників?<i></i></summary><p>Перевіряємо право на земельну ділянку, дозвіл на будівництво, містобудівні умови, фінансову історію забудовника та темпи будівництва попередніх комплексів. У добірки потрапляють лише ЖК, які пройшли всі 18 пунктів нашого чек-листа.</p></details>
+      <details><summary>Чи справді оцінка квартири займає лише 1 день?<i></i></summary><p>Так. Після вашої заявки експерт виїжджає на огляд у зручний час, а ввечері того ж дня ви отримуєте звіт: ринкова ціна, діапазон для торгу, аналоги проданих об’єктів поруч і рекомендації, як підвищити вартість.</p></details>
+      <details><summary>Чи допомагаєте ви з іпотекою?<i></i></summary><p>Так, наша іпотечна брокерка працює з шістьма банками-партнерами. Вона порівняє умови, допоможе зібрати документи та отримати попереднє схвалення ще до вибору квартири — це посилює вашу позицію в переговорах.</p></details>
+      <details><summary>Що потрібно, щоб здати квартиру через Orbita?<i></i></summary><p>Достатньо документів на право власності та паспорта. Ми зробимо фото, розмістимо оголошення, перевіримо орендарів, підготуємо договір та акт приймання-передачі з описом майна.</p></details>
+      <details><summary>Чи можна купити нерухомість, перебуваючи за кордоном?<i></i></summary><p>Так. Проводимо відеоперегляди, оформлюємо угоду за довіреністю та організовуємо безпечні розрахунки. Близько 20% наших клієнтів купують житло у Львові дистанційно.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="cta-in">
+        <div>
+          <span class="eyebrow">Почнімо</span>
+          <h2 class="h2">Розкажіть, який дім ви <em>уявляєте</em></h2>
+          <p class="lead">Підберемо 5 найкращих варіантів за 48 годин — включно з об’єктами, які ще не з’явилися у відкритому продажу.</p>
+          <ul class="contacts">
+            <li><span class="ci"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Телефон</small><b><a href="tel:+380320000000">+38 (032) 000-00-00</a></b></div></li>
+            <li><span class="ci"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>Пошта</small><b><a href="mailto:hello@orbita.example">hello@orbita.example</a></b></div></li>
+            <li><span class="ci"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Офіс</small><b>Львів, вул. Вигадана, 7</b></div></li>
+          </ul>
+        </div>
+        <form id="ctaForm">
+          <h3>Підібрати житло</h3>
+          <p>Відповімо протягом 15 хвилин у робочий час.</p>
+          <div class="fgrid">
+            <label class="inp"><span>Ім’я</span><input type="text" placeholder="Ваше ім’я"></label>
+            <label class="inp"><span>Телефон</span><input type="tel" placeholder="+38 (0__) ___-__-__"></label>
+            <label class="inp sel"><span>Мета</span><select><option>Купити житло</option><option>Орендувати</option><option>Продати</option><option>Інвестувати</option></select></label>
+            <label class="inp sel"><span>Бюджет</span><select><option>до $60 000</option><option selected>$60 000 — $100 000</option><option>$100 000 — $150 000</option><option>понад $150 000</option></select></label>
+            <label class="inp full"><span>Побажання</span><textarea placeholder="Напр.: 2 кімнати, тихий двір, поруч школа, до 15 хв до центру"></textarea></label>
+          </div>
+          <button class="btn btn--green" type="submit">Надіслати запит <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          <p class="fnote">Натискаючи кнопку, ви погоджуєтеся з умовами обробки даних.</p>
+        </form>
+      </div>
+      <div class="pano"><div class="art" data-scene="pano"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a href="#top" class="logo" aria-label="Orbita Estate">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <g transform="rotate(-20 24 26)"><ellipse cx="24" cy="26" rx="21.5" ry="8" fill="none" stroke="#C9A46B" stroke-width="1.3"/></g>
+            <path d="M14 40V21.5a10 10 0 0 1 20 0V40Z" fill="#22382E" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M19.5 40v-9.5a4.5 4.5 0 0 1 9 0V40" fill="currentColor"/>
+            <path d="M24 13.5v4" stroke="currentColor" stroke-width="1.4"/>
+            <g transform="rotate(-20 24 26)"><path d="M2.5 26A21.5 8 0 0 0 45.5 26" fill="none" stroke="#C9A46B" stroke-width="1.3"/><circle cx="41.2" cy="20.8" r="2.6" fill="#C9A46B"/></g>
+            <path d="M9 40h30" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-t"><b>Orbita</b><span>ESTATE</span></span>
+        </a>
+        <p class="about">Агентство нерухомості у Львові. Продаж, оренда, новобудови та супровід угод під ключ з 2012 року.</p>
+      </div>
+      <div><h4>Клієнтам</h4><ul><li><a href="#listings">Купити</a></li><li><a href="#listings">Орендувати</a></li><li><a href="#categories">Новобудови</a></li><li><a href="#sell">Продати</a></li></ul></div>
+      <div><h4>Послуги</h4><ul><li><a href="#services">Юридична перевірка</a></li><li><a href="#services">Іпотека</a></li><li><a href="#services">Супровід угоди</a></li><li><a href="#sell">Оцінка за 1 день</a></li></ul></div>
+      <div><h4>Контакти</h4><ul><li><a href="tel:+380320000000">+38 (032) 000-00-00</a></li><li><a href="mailto:hello@orbita.example">hello@orbita.example</a></li><li>Львів, вул. Вигадана, 7</li><li>Пн–Нд, 9:00–20:00</li></ul></div>
+      <div><h4>Нові об’єкти щотижня</h4><p>Закриті пропозиції — раніше, ніж на сайтах оголошень.</p><form class="sub" onsubmit="this.querySelector('button').textContent='Готово ✓';return false"><input type="email" placeholder="Ваш e-mail" aria-label="E-mail"><button type="submit">Підписатися</button></form></div>
+    </div>
+    <div class="ftr-b">
+      <span>© 2026 Orbita Estate. Усі права захищено.</span>
+      <span class="concept">Концепт-проєкт студії create.site. Компанія та об'єкти вигадані.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+/* =========================================================
+   Illustrated architecture engine — everything is drawn as SVG
+   ========================================================= */
+var SID=0;
+function n(v){return Math.round(v*10)/10}
+function rng(s){var x=s%2147483647;if(x<=0)x+=2147483646;return function(){x=x*16807%2147483647;return (x-1)/2147483646}}
+function R(x,y,w,h,f,ex){return '<rect x="'+n(x)+'" y="'+n(y)+'" width="'+n(w)+'" height="'+n(h)+'" fill="'+f+'"'+(ex?' '+ex:'')+'/>'}
+function P(d,f,ex){return '<path d="'+d+'" fill="'+f+'"'+(ex?' '+ex:'')+'/>'}
+function C(x,y,r,f,ex){return '<circle cx="'+n(x)+'" cy="'+n(y)+'" r="'+n(r)+'" fill="'+f+'"'+(ex?' '+ex:'')+'/>'}
+
+var SKY={
+  golden:{s:['#EFD9BC','#F3C695','#EA9F78'],sun:'#FFE3A8',far:'#D49B7E',far2:'#C98D72',lit:.14,ground:'#D9C2A0',road:'#BFA585',glass:['#C9B7A0','#5F6466'],dim:[1,.97,.92],leaf:['#73805A','#93986A','#56684E'],cloud:'#FFF1DC',birds:1},
+  morning:{s:['#C4D8DA','#E3E5D8','#F4E5CC'],sun:'#FFF6DE',far:'#A9BBB7',far2:'#97ABA7',lit:0,ground:'#DCD2BF',road:'#C2B7A3',glass:['#BFD0D0','#5A6D70'],dim:[1,1,1],leaf:['#5F7A5E','#82996F','#4B6650'],cloud:'#FFFFFF'},
+  noon:{s:['#AFCBD0','#D2E0DB','#EEEBDA'],sun:'#FFFCF0',far:'#A2B7B3',far2:'#8FA6A2',lit:0,ground:'#DDD4C1',road:'#C5BBA7',glass:['#B6CDD1','#4F6569'],dim:[1,1,1],leaf:['#5B7A58','#7E9A6A','#466247'],cloud:'#FFFFFF',birds:1},
+  rose:{s:['#E1B6A7','#F0D0BA','#F7E5CF'],sun:'#FFE8C6',far:'#C99A8B',far2:'#BC8C7E',lit:.06,ground:'#DCC6AE',road:'#C2A992',glass:['#D2B9AD','#5E5F66'],dim:[1,.97,.95],leaf:['#6E7B59','#8F9668','#56664D'],cloud:'#FFF3E8'},
+  dusk:{s:['#323E5D','#9A6E85','#EDA67E'],sun:'#FAC892',far:'#5D5573',far2:'#4E4864',lit:.55,ground:'#B3A1A1',road:'#8E7F86',glass:['#8A8DA8','#3A3F57'],dim:[.66,.6,.74],leaf:['#5B6E5E','#6F8270','#47594D'],cloud:'#F6C3A6',birds:0},
+  night:{s:['#141E2D','#22324A','#44556C'],moon:'#F3E9CF',far:'#25314A',far2:'#1E293E',lit:.68,ground:'#7D8494',road:'#5E6575',glass:['#6E7895','#2A3148'],dim:[.42,.47,.62],leaf:['#4E6258','#5F7468','#3D4F47'],cloud:'#5A6A85'}
+};
+var F={
+  butter:{wall:'#E9D19D',trim:'#F7EBD2',base:'#D6BB86',roof:'#6B5A4D',frame:'#FBF4E6'},
+  terra:{wall:'#D29676',trim:'#F2DDCC',base:'#BE8264',roof:'#5D4A44',frame:'#F8EBDF'},
+  sage:{wall:'#B6C1A4',trim:'#EEEBDD',base:'#A0AC8E',roof:'#4C5753',frame:'#F6F3E8'},
+  rose:{wall:'#E1B7AB',trim:'#F6E6DC',base:'#CC9E92',roof:'#5A4A4C',frame:'#FCF2EB'},
+  cream:{wall:'#EEE2CB',trim:'#FBF6EA',base:'#D9C9AB',roof:'#54514C',frame:'#FFFFFF'},
+  ochre:{wall:'#D8AC6E',trim:'#F4E6C9',base:'#C2965C',roof:'#594A3D',frame:'#FAF0DE'},
+  blue:{wall:'#AEBFC3',trim:'#EEF0EA',base:'#98AAAE',roof:'#4A5357',frame:'#F7F8F3'}
+};
+var T={
+  sand:{wall:'#EADFCB',trim:'#CDBDA2',accent:'#B9744F',frame:'#F8F3EA',lobby:'#9C8B74'},
+  white:{wall:'#F2EEE5',trim:'#D2CABB',accent:'#8D9C80',frame:'#FFFFFF',lobby:'#A79C8A'},
+  graphite:{wall:'#5D625F',trim:'#454A47',accent:'#C59A69',frame:'#7E8481',lobby:'#3A3E3C'},
+  brick:{wall:'#B8714F',trim:'#955A3F',accent:'#EADDC8',frame:'#EFE5D6',lobby:'#7E4C37'},
+  stone:{wall:'#D9CFC0',trim:'#B9AD9A',accent:'#6F7F6B',frame:'#F4EFE6',lobby:'#8E8574'}
+};
+
+function glass(c,d,m,frame,sw,p){
+  var s=P(d,'url(#'+c.id+'g)','stroke="'+frame+'" stroke-width="'+n(sw)+'"');
+  if(m)s+='<path d="'+m+'" stroke="'+frame+'" stroke-width="'+n(sw*.7)+'" fill="none"/>';
+  if(c.r()<(p==null?c.p.lit:p)){
+    c.L.push(P(d,'#FFC46C','opacity=".5" filter="url(#'+c.id+'b)"')+P(d,'url(#'+c.id+'l)')+(m?'<path d="'+m+'" stroke="#5d4330" stroke-opacity=".5" stroke-width="'+n(sw*.7)+'" fill="none"/>':''));
+  }
+  return s;
+}
+function win(c,x,y,w,h,o){
+  o=o||{};var a=o.arch,d,m='';
+  d=a?'M'+n(x)+' '+n(y+h)+'V'+n(y+w/2)+'A'+n(w/2)+' '+n(w/2)+' 0 0 1 '+n(x+w)+' '+n(y+w/2)+'V'+n(y+h)+'Z'
+     :'M'+n(x)+' '+n(y)+'h'+n(w)+'v'+n(h)+'h'+n(-w)+'Z';
+  if(o.mull!==false&&w>5)m='M'+n(x+w/2)+' '+n(y+(a?w*.12:0))+'V'+n(y+h)+'M'+n(x)+' '+n(y+h*.4)+'H'+n(x+w);
+  return glass(c,d,m,o.frame||'#fff',Math.max(.6,Math.min(w*.09,2.2)),o.p);
+}
+function shade(c,x,y,w,h){return R(x,y,w,h,'url(#'+c.id+'sh)')}
+
+/* --- Austrian-era townhouse --- */
+function townhouse(c,x,w,fl,o,opt){
+  opt=opt||{};
+  var b=c.base,fh=c.fh,gH=fh*1.25,H=gH+fl*fh,top=b-H,i,f,cx;
+  var nb=opt.n||Math.max(2,Math.round(w/(fh*.95))),bw=w/nb,door=opt.door!=null?opt.door:Math.floor(nb/2);
+  var s=R(x,top,w,H,o.wall);
+  s+=R(x,b-gH,w,gH,o.base);
+  var rl='';for(var yy=b-gH+gH/5;yy<b-1;yy+=gH/5)rl+='M'+n(x)+' '+n(yy)+'H'+n(x+w);
+  s+='<path d="'+rl+'" stroke="#000" stroke-opacity=".07" stroke-width=".7"/>';
+  for(i=0;i<nb;i++){
+    cx=x+bw*i+bw/2;
+    if(i===door){
+      var dw=bw*.46,dh=gH*.8;
+      s+=R(cx-dw/2-2,b-dh-2,dw+4,dh+2,o.trim);
+      s+=P('M'+n(cx-dw/2)+' '+n(b)+'V'+n(b-dh+dw/2)+'A'+n(dw/2)+' '+n(dw/2)+' 0 0 1 '+n(cx+dw/2)+' '+n(b-dh+dw/2)+'V'+n(b)+'Z',o.door||'#4A3A2F');
+      s+=win(c,cx-dw/2+1.2,b-dh+1.2,dw-2.4,dw*.42,{arch:1,frame:o.frame,mull:false});
+      s+='<path d="M'+n(cx)+' '+n(b-dh+dw*.55)+'V'+n(b)+'" stroke="#000" stroke-opacity=".25" stroke-width=".8"/>';
+    }else if(opt.shop){
+      var sw=bw*.8,sh=gH*.6,sy=b-sh-gH*.04;
+      s+=win(c,cx-sw/2,sy,sw,sh,{frame:o.trim,p:c.p.lit>.3?.9:.35});
+      s+=P('M'+n(cx-sw/2-3)+' '+n(sy-3)+'h'+n(sw+6)+'l-4 '+n(gH*.2)+'h'+n(-(sw-2))+'Z',opt.shop);
+      var st='';for(var k=0;k<5;k++)st+='M'+n(cx-sw/2-3+(sw+6)*(k*2+1)/10)+' '+n(sy-3)+'v'+n(gH*.2);
+      s+='<path d="'+st+'" stroke="#fff" stroke-opacity=".45" stroke-width="'+n((sw+6)/12)+'"/>';
+    }else{
+      var ww=bw*.5,wh=gH*.72;
+      s+=win(c,cx-ww/2,b-wh-gH*.06,ww,wh,{arch:1,frame:o.frame});
+    }
+  }
+  s+=R(x-1.5,b-gH-2.4,w+3,2.8,o.trim);
+  for(f=0;f<fl;f++){
+    var y0=b-gH-(f+1)*fh,ww2=bw*.42,wh2=fh*.6,wy=y0+fh*.24,arch=(f===fl-1&&opt.archTop);
+    for(i=0;i<nb;i++){
+      cx=x+bw*i+bw/2;
+      if(f===0)s+=P('M'+n(cx-ww2/2-3)+' '+n(wy-2)+'L'+n(cx)+' '+n(wy-fh*.17)+'L'+n(cx+ww2/2+3)+' '+n(wy-2)+'Z',o.trim);
+      else if(!arch)s+=R(cx-ww2/2-2.5,wy-3.6,ww2+5,2.4,o.trim);
+      s+=win(c,cx-ww2/2,wy,ww2,wh2,{arch:arch,frame:o.frame});
+      s+=R(cx-ww2/2-2.2,wy+wh2,ww2+4.4,1.8,o.trim);
+    }
+  }
+  if(opt.balc!==false){
+    var by=b-gH-fh,bcx=x+bw*door+bw/2,bwd=bw*1.05,rail='';
+    for(var bx=bcx-bwd/2+1.5;bx<bcx+bwd/2;bx+=2.4)rail+='M'+n(bx)+' '+n(by+fh*.62)+'V'+n(by+fh*.88);
+    s+='<path d="'+rail+'" stroke="#2E2A27" stroke-width=".55" opacity=".8"/>';
+    s+='<path d="M'+n(bcx-bwd/2)+' '+n(by+fh*.62)+'H'+n(bcx+bwd/2)+'" stroke="#2E2A27" stroke-width="1"/>';
+    s+=R(bcx-bwd/2-1.5,by+fh*.88,bwd+3,2.6,o.trim);
+  }
+  s+=R(x,top,2.4,H-gH,o.trim,'opacity=".6"')+R(x+w-2.4,top,2.4,H-gH,o.trim,'opacity=".6"');
+  s+=R(x-3,top-4.5,w+6,4.5,o.trim)+R(x-1.5,top,w+3,1.6,'#000','opacity=".08"');
+  var rh=fh*.9;
+  s+=P('M'+n(x-3)+' '+n(top-4.5)+'L'+n(x+rh*.45)+' '+n(top-4.5-rh)+'H'+n(x+w-rh*.45)+'L'+n(x+w+3)+' '+n(top-4.5)+'Z',o.roof);
+  for(i=0;i<nb;i++){
+    if(nb>2&&i%2===0&&i!==0&&i!==nb-1||nb<=3&&i===door){
+      cx=x+bw*i+bw/2;var dw2=bw*.36,dt=top-4.5-rh*.82;
+      s+=R(cx-dw2/2-1.5,dt,dw2+3,rh*.66,o.trim);
+      s+=P('M'+n(cx-dw2/2-3)+' '+n(dt)+'L'+n(cx)+' '+n(dt-rh*.26)+'L'+n(cx+dw2/2+3)+' '+n(dt)+'Z',o.roof);
+      s+=win(c,cx-dw2/2,dt+rh*.1,dw2,rh*.46,{arch:1,frame:o.frame,mull:false});
+    }
+  }
+  s+=R(x+w*.78,top-4.5-rh-7,6,11,o.base)+R(x+w*.78-1,top-4.5-rh-8,8,2,o.trim);
+  s+=shade(c,x,top-4.5-rh,w,H+4.5+rh);
+  return s;
+}
+
+/* --- modern residential block --- */
+function tower(c,x,w,fl,o,opt){
+  opt=opt||{};
+  var b=c.base,lh=c.fh*1.15,fh=c.fh*.82,H=lh+fl*fh+fh*.35,top=b-H,i,f;
+  var nb=opt.n||Math.max(3,Math.round(w/(fh*1.2))),bw=w/nb,balc=opt.balc||[];
+  var s=R(x,top,w,H,o.wall);
+  (opt.strips||[]).forEach(function(k){s+=R(x+bw*k,top+fh*.35,bw,H-lh-fh*.35,o.accent)});
+  var pent=opt.pent?1:0;
+  for(f=0;f<fl;f++){
+    var y0=b-lh-(f+1)*fh,isP=pent&&f===fl-1;
+    if(isP)continue;
+    s+=R(x,y0+fh-1.6,w,1.6,o.trim);
+    for(i=0;i<nb;i++){
+      var ww=bw*(opt.wide?.8:.62),wh=fh*.66,wx=x+bw*i+(bw-ww)/2,wy=y0+fh*.16;
+      s+=win(c,wx,wy,ww,wh,{frame:o.frame,mull:ww>9});
+    }
+    balc.forEach(function(k){
+      var bx=x+bw*k-2,bwid=bw+4;
+      s+=R(bx,y0+fh*.6,bwid,fh*.4-2.6,'#E3EEEE','opacity=".38"');
+      s+='<path d="M'+n(bx)+' '+n(y0+fh*.6)+'H'+n(bx+bwid)+'" stroke="'+o.frame+'" stroke-width=".9"/>';
+      s+=R(bx,y0+fh-2.6,bwid,2.6,o.frame);
+    });
+  }
+  if(pent){
+    var py=b-lh-fl*fh,px=x+w*.14,pw=w*.72;
+    s+=R(x-2,py+fh-2.4,w+4,2.4,o.frame);
+    s=s.replace(R(x,top,w,H,o.wall),R(x,py+fh,w,H-fh-fh*.35+fh*.35-(py+fh-top),o.wall));
+    s+=R(px,py+fh*.12,pw,fh*.88-2.4,o.trim);
+    var pn=Math.round(pw/9);for(i=0;i<pn;i++)s+=win(c,px+3+i*(pw-6)/pn,py+fh*.22,(pw-6)/pn-2,fh*.62,{frame:o.frame,mull:false,p:c.p.lit>.3?.9:.3});
+    s+=R(px-6,py+fh*.06,pw+12,2,o.frame);
+    var pg='';for(i=0;i<=8;i++)pg+='M'+n(x+w*.02+i*(w*.1))+' '+n(py+fh*.06)+'v-2';
+    s+='<path d="'+pg+'" stroke="'+o.frame+'" stroke-width="1"/>';
+    s+=C(x+w*.06,py+fh*.82,3.5,c.p.leaf[0])+C(x+w*.95,py+fh*.8,4,c.p.leaf[2])+C(x+w*.91,py+fh*.76,3,c.p.leaf[1]);
+    s+='<path d="M'+n(x-2)+' '+n(py+fh*.55)+'H'+n(x+w+2)+'" stroke="'+o.frame+'" stroke-width=".8" opacity=".9"/>';
+  }else{
+    s+=R(x-2,top,w+4,fh*.35,o.trim);
+    if(opt.roof)s+=R(x+w*.2,top-fh*.45,w*.3,fh*.45,o.trim)+R(x+w*.62,top-fh*.25,w*.14,fh*.25,o.trim);
+  }
+  s+=R(x,b-lh,w,lh,o.lobby);
+  var gn=Math.max(2,Math.round(w/22));
+  for(i=0;i<gn;i++)s+=win(c,x+4+i*(w-8)/gn+1,b-lh*.8,(w-8)/gn-2,lh*.8,{frame:o.frame,mull:false,p:c.p.lit>.3?.8:.25});
+  s+=R(x+w*.28,b-lh*.86,w*.44,2.4,o.frame);
+  s+=shade(c,x,top,w,H);
+  return s;
+}
+
+/* --- modern villa (barn-style) --- */
+function villa(c,x,w,h,o){
+  var b=c.base,lh=h*.46,t1=b-lh,s='',i;
+  s+=R(x-18,b-3,w+36,3,o.deck);
+  s+=R(x,t1,w,lh,o.wall);
+  var wx=x+w*.7,ww=w*.3;s+=R(wx,t1,ww,lh,o.wood);
+  var wl='';for(var xx=wx+2.5;xx<wx+ww;xx+=3)wl+='M'+n(xx)+' '+n(t1)+'V'+n(b);
+  s+='<path d="'+wl+'" stroke="#000" stroke-opacity=".12" stroke-width=".6"/>';
+  s+=win(c,wx+ww*.25,t1+lh*.25,ww*.5,lh*.42,{frame:'#2F2B28',mull:false});
+  var gx=x+w*.05,gw=w*.6,gy=t1+lh*.14,gh=lh*.86-3;
+  for(i=0;i<4;i++)s+=win(c,gx+i*gw/4,gy,gw/4,gh,{frame:'#2F2B28',mull:false,p:c.p.lit>.3?.95:.15});
+  s+=R(x-10,t1-4,w*.74+10,4,o.slab);
+  var ux=x+w*.36,uw=w*.6,uh=h*.3,ut=t1-4-uh,pk=ut-h*.24;
+  s+=P('M'+n(ux)+' '+n(t1-4)+'V'+n(ut)+'L'+n(ux+uw/2)+' '+n(pk)+'L'+n(ux+uw)+' '+n(ut)+'V'+n(t1-4)+'Z',o.wall2);
+  s+=P('M'+n(ux-5)+' '+n(ut+3)+'L'+n(ux+uw/2)+' '+n(pk-5)+'L'+n(ux+uw+5)+' '+n(ut+3)+'L'+n(ux+uw)+' '+n(ut+6)+'L'+n(ux+uw/2)+' '+n(pk+1)+'L'+n(ux)+' '+n(ut+6)+'Z',o.roof);
+  var gd='M'+n(ux+uw*.3)+' '+n(t1-8)+'V'+n(ut+5)+'L'+n(ux+uw/2)+' '+n(pk+12)+'L'+n(ux+uw*.7)+' '+n(ut+5)+'V'+n(t1-8)+'Z';
+  s+=glass(c,gd,'M'+n(ux+uw/2)+' '+n(pk+12)+'V'+n(t1-8)+'M'+n(ux+uw*.3)+' '+n(ut+(t1-ut)*.45)+'H'+n(ux+uw*.7),'#2F2B28',1.4,c.p.lit>.3?.95:.1);
+  s+=shade(c,x,pk,w,b-pk);
+  // planters & steps
+  s+=R(x-14,b-9,10,6,'#8D7C6A')+C(x-9,b-12,6,c.p.leaf[0])+C(x-11,b-14,3.4,c.p.leaf[1]);
+  s+=R(x+w*.64,b-1.5,w*.1,1.5,'#B9A890');
+  return s;
+}
+
+/* --- glass office / commercial --- */
+function office(c,x,w,fl,o,opt){
+  opt=opt||{};
+  var b=c.base,fh=c.fh*.82,lh=c.fh*1.2,H=lh+fl*fh,top=b-H,s='',i,f;
+  s+=R(x,top,w,H,'url(#'+c.id+'cw)');
+  s+=R(x,top,w,H,o.tint||'#3E5560','opacity=".18"');
+  var nb=Math.round(w/(fh*.9)),bw=w/nb,ml='';
+  for(i=1;i<nb;i++)ml+='M'+n(x+bw*i)+' '+n(top)+'V'+n(b-lh);
+  for(f=0;f<=fl;f++)ml+='M'+n(x)+' '+n(b-lh-f*fh)+'H'+n(x+w);
+  s+='<path d="'+ml+'" stroke="'+(o.frame||'#E9EEEC')+'" stroke-opacity=".75" stroke-width="1"/>';
+  for(f=0;f<fl;f++)for(i=0;i<nb;i++)if(c.r()<c.p.lit*.8)c.L.push(R(x+bw*i+.8,b-lh-(f+1)*fh+.8,bw-1.6,fh-1.6,'url(#'+c.id+'l)','opacity=".85"'));
+  s+=P('M'+n(x+w*.1)+' '+n(top)+'L'+n(x+w*.38)+' '+n(top)+'L'+n(x+w*.08)+' '+n(b-lh)+'L'+n(x)+' '+n(b-lh)+'V'+n(top+H*.3)+'Z','#fff','opacity=".12"');
+  s+=R(x-3,top-4,w+6,4,o.cap||'#3B3F3E');
+  if(opt.crown)s+=R(x+w*.25,top-c.fh*.8,w*.5,c.fh*.8-4,o.cap||'#3B3F3E')+R(x+w*.3,top-c.fh*.65,w*.4,c.fh*.4,'url(#'+c.id+'cw)');
+  s+=R(x,b-lh,w,lh,o.cap||'#3B3F3E');
+  var gn=Math.max(2,Math.round(w/26));
+  for(i=0;i<gn;i++)s+=win(c,x+4+i*(w-8)/gn+1.5,b-lh*.82,(w-8)/gn-3,lh*.82,{frame:'#2B2E2D',mull:false,p:c.p.lit>.3?.9:.5});
+  if(opt.awn){var aw=w*.86,ax=x+w*.07;s+=P('M'+n(ax)+' '+n(b-lh*.92)+'h'+n(aw)+'l-5 '+n(lh*.24)+'h'+n(-(aw-10))+'Z',opt.awn);
+    var st='';for(var k=0;k<9;k++)st+='M'+n(ax+aw*(k*2+1)/18)+' '+n(b-lh*.92)+'v'+n(lh*.24);s+='<path d="'+st+'" stroke="#fff" stroke-opacity=".4" stroke-width="'+n(aw/20)+'"/>';}
+  s+=shade(c,x,top,w,H);
+  return s;
+}
+
+/* --- construction crane --- */
+function crane(c,x,h,jl,col){
+  col=col||'#C98A3E';var b=c.base,t=b-h,s='',z='';
+  s+='<path d="M'+n(x)+' '+n(b)+'V'+n(t)+'M'+n(x+6)+' '+n(b)+'V'+n(t)+'" stroke="'+col+'" stroke-width="1.3"/>';
+  for(var y=b;y>t+6;y-=6)z+='M'+n(x)+' '+n(y)+'L'+n(x+6)+' '+n(y-6);
+  s+='<path d="'+z+'" stroke="'+col+'" stroke-width=".7"/>';
+  s+='<path d="M'+n(x-jl*.3)+' '+n(t)+'H'+n(x+jl)+'M'+n(x-jl*.3)+' '+n(t+4)+'H'+n(x+jl*.9)+'M'+n(x+3)+' '+n(t-12)+'L'+n(x-jl*.3)+' '+n(t)+'M'+n(x+3)+' '+n(t-12)+'L'+n(x+jl*.7)+' '+n(t)+'" stroke="'+col+'" stroke-width="1"/>';
+  s+=P('M'+n(x+1)+' '+n(t)+'L'+n(x+3)+' '+n(t-12)+'L'+n(x+5)+' '+n(t)+'Z',col);
+  s+=R(x-jl*.3,t,10,8,'#5A5550')+R(x+6,t+2,7,6,col);
+  s+='<path d="M'+n(x+jl*.62)+' '+n(t+4)+'V'+n(t+h*.42)+'" stroke="#3A3633" stroke-width=".6"/>'+R(x+jl*.62-2,t+h*.42,4,3,'#3A3633');
+  return s;
+}
+
+/* --- trees, lamps, hedges --- */
+function tree(c,x,s,k,y){
+  var b=y||c.base,L=c.p.leaf,g='';
+  g+='<ellipse cx="'+n(x+s*.06)+'" cy="'+n(b+1.5)+'" rx="'+n(s*.3)+'" ry="'+n(s*.045)+'" fill="#2a1f14" opacity=".14"/>';
+  if(k===1){
+    g+=R(x-s*.02,b-s*.12,s*.04,s*.12,'#5A4636');
+    g+=P('M'+n(x)+' '+n(b-s*.08)+'C'+n(x-s*.2)+' '+n(b-s*.3)+' '+n(x-s*.13)+' '+n(b-s*.85)+' '+n(x)+' '+n(b-s)+'C'+n(x+s*.13)+' '+n(b-s*.85)+' '+n(x+s*.2)+' '+n(b-s*.3)+' '+n(x)+' '+n(b-s*.08)+'Z',L[2]);
+    g+=P('M'+n(x)+' '+n(b-s*.1)+'C'+n(x-s*.17)+' '+n(b-s*.32)+' '+n(x-s*.11)+' '+n(b-s*.84)+' '+n(x)+' '+n(b-s*.98)+'C'+n(x-s*.03)+' '+n(b-s*.7)+' '+n(x-s*.02)+' '+n(b-s*.3)+' '+n(x)+' '+n(b-s*.1)+'Z',L[1],'opacity=".7"');
+    return g;
+  }
+  g+=P('M'+n(x-s*.025)+' '+n(b)+'L'+n(x-s*.015)+' '+n(b-s*.5)+'L'+n(x+s*.015)+' '+n(b-s*.5)+'L'+n(x+s*.025)+' '+n(b)+'Z','#5A4636');
+  g+='<path d="M'+n(x)+' '+n(b-s*.38)+'L'+n(x-s*.12)+' '+n(b-s*.52)+'M'+n(x)+' '+n(b-s*.44)+'L'+n(x+s*.1)+' '+n(b-s*.58)+'" stroke="#5A4636" stroke-width="'+n(s*.018)+'"/>';
+  var bl=[[0,.64,.3],[-.2,.52,.21],[.21,.54,.23],[.06,.82,.21],[-.12,.76,.18]];
+  bl.forEach(function(q){g+=C(x+q[0]*s+s*.03,b-q[1]*s+s*.02,q[2]*s,L[2])});
+  bl.forEach(function(q){g+=C(x+q[0]*s,b-q[1]*s,q[2]*s*.94,L[0])});
+  g+=C(x-s*.1,b-s*.72,s*.15,L[1],'opacity=".75"')+C(x-s*.22,b-s*.56,s*.1,L[1],'opacity=".6"')+C(x+s*.04,b-s*.88,s*.11,L[1],'opacity=".65"');
+  return g;
+}
+function lamp(c,x,h){
+  var b=c.base,s='<path d="M'+n(x)+' '+n(b)+'V'+n(b-h)+'M'+n(x)+' '+n(b-h+3)+'h5" stroke="#2F3331" stroke-width="1.5"/>';
+  s+=R(x-1.8,b-2.5,3.6,2.5,'#2F3331');
+  s+=P('M'+n(x+3)+' '+n(b-h+3)+'h5l-1 6h-3Z','#2F3331');
+  if(c.p.lit>.3){c.FL.push(C(x+5.5,b-h+8,h*.38,'url(#'+c.id+'lamp)')+R(x+4,b-h+5,3,3.5,'#FFE6AA'));}
+  return s;
+}
+function hedge(c,x,w,h){return '<rect x="'+n(x)+'" y="'+n(c.base-h)+'" width="'+n(w)+'" height="'+n(h)+'" rx="'+n(h/2)+'" fill="'+c.p.leaf[2]+'"/><rect x="'+n(x+2)+'" y="'+n(c.base-h)+'" width="'+n(w-4)+'" height="'+n(h*.45)+'" rx="'+n(h*.22)+'" fill="'+c.p.leaf[0]+'" opacity=".8"/>'}
+function bench(c,x){var b=c.base;return '<path d="M'+n(x)+' '+n(b-5)+'h16M'+n(x)+' '+n(b-8)+'h16M'+n(x+2)+' '+n(b-5)+'v5M'+n(x+14)+' '+n(b-5)+'v5" stroke="#3B3532" stroke-width="1.2"/>'}
+
+/* --- backgrounds --- */
+function farCity(c,y,col,hmin,hmax,marks,seed){
+  var r=rng(seed||11),x=-6,d='M-6 '+n(y+60),s='';
+  while(x<c.W+6){var w=8+r()*20,h=hmin+r()*(hmax-hmin);
+    if(r()<.28){d+='L'+n(x)+' '+n(y-h)+'L'+n(x+w/2)+' '+n(y-h-w*.45)+'L'+n(x+w)+' '+n(y-h);}
+    else d+='L'+n(x)+' '+n(y-h)+'L'+n(x+w)+' '+n(y-h);
+    x+=w;}
+  d+='L'+n(c.W+6)+' '+n(y+60)+'Z';s+=P(d,col);
+  (marks||[]).forEach(function(m){var k=m.k||1,X=m.x,h=m.h;
+    if(m.t==='spire'){s+=R(X-7*k,y-h,14*k,h,col)+R(X-5*k,y-h-16*k,10*k,16*k,col)+P('M'+n(X-5*k)+' '+n(y-h-16*k)+'Q'+n(X)+' '+n(y-h-24*k)+' '+n(X+5*k)+' '+n(y-h-16*k)+'Z',col)+R(X-2.5*k,y-h-30*k,5*k,8*k,col)+'<path d="M'+n(X)+' '+n(y-h-30*k)+'v'+n(-12*k)+'" stroke="'+col+'" stroke-width="'+n(1.4*k)+'"/>';}
+    else if(m.t==='dome'){s+=R(X-12*k,y-h,24*k,h,col)+P('M'+n(X-11*k)+' '+n(y-h)+'A'+n(11*k)+' '+n(12*k)+' 0 0 1 '+n(X+11*k)+' '+n(y-h)+'Z',col)+R(X-2.5*k,y-h-18*k,5*k,7*k,col)+C(X,y-h-19*k,3*k,col)+'<path d="M'+n(X)+' '+n(y-h-21*k)+'v'+n(-7*k)+'" stroke="'+col+'" stroke-width="'+n(1.2*k)+'"/>';}
+    else if(m.t==='twin'){[-9,9].forEach(function(o){s+=R(X+o*k-4*k,y-h,8*k,h,col)+P('M'+n(X+o*k-4*k)+' '+n(y-h)+'L'+n(X+o*k)+' '+n(y-h-16*k)+'L'+n(X+o*k+4*k)+' '+n(y-h)+'Z',col)});s+=R(X-9*k,y-h*.7,18*k,h*.7,col)+P('M'+n(X-9*k)+' '+n(y-h*.7)+'L'+n(X)+' '+n(y-h*.7-10*k)+'L'+n(X+9*k)+' '+n(y-h*.7)+'Z',col);}
+    else if(m.t==='hill'){s+=P('M'+n(X-60*k)+' '+n(y)+'Q'+n(X)+' '+n(y-h*1.6)+' '+n(X+60*k)+' '+n(y)+'Z',col)+R(X-1*k,y-h*.8-24*k,2*k,24*k,col)+R(X-7*k,y-h*.8-20*k,14*k,4*k,col);}
+  });
+  return s;
+}
+function hills(c,y,col,amp,seed){
+  var r=rng(seed||5),d='M-10 '+n(y+80)+'L-10 '+n(y),x=-10,s='';
+  while(x<c.W+10){var w=60+r()*80;d+='Q'+n(x+w/2)+' '+n(y-amp*(.4+r()*.8))+' '+n(x+w)+' '+n(y);x+=w;}
+  d+='L'+n(c.W+10)+' '+n(y+80)+'Z';s+=P(d,col);
+  for(x=-5;x<c.W+5;x+=6+r()*7)s+=C(x,y-2-r()*amp*.35,4+r()*6,col);
+  return s;
+}
+function birds(c,list){var d='';list.forEach(function(q){var x=q[0],y=q[1],k=q[2]||1;d+='M'+n(x)+' '+n(y)+'q'+n(3*k)+' '+n(-3*k)+' '+n(6*k)+' 0q'+n(3*k)+' '+n(-3*k)+' '+n(6*k)+' 0'});return '<path d="'+d+'" stroke="#3B342F" stroke-opacity=".55" stroke-width=".9" fill="none"/>'}
+function clouds(c,list){var s='';list.forEach(function(q){var x=q[0],y=q[1],w=q[2];s+='<g fill="'+c.p.cloud+'" opacity="'+(q[3]||.5)+'"><ellipse cx="'+n(x)+'" cy="'+n(y)+'" rx="'+n(w*.5)+'" ry="'+n(w*.055)+'"/><ellipse cx="'+n(x+w*.16)+'" cy="'+n(y-w*.045)+'" rx="'+n(w*.28)+'" ry="'+n(w*.05)+'"/><ellipse cx="'+n(x-w*.24)+'" cy="'+n(y+w*.04)+'" rx="'+n(w*.3)+'" ry="'+n(w*.032)+'"/></g>'});return s}
+
+/* --- scene assembly --- */
+function scene(o){
+  var W=o.w||400,H=o.h||280,id='sc'+(++SID),p=SKY[o.sky];
+  var c={id:id,p:p,W:W,H:H,r:rng(o.seed||7),base:H*(o.base||.84),fh:o.fh||22,L:[],FL:[],B:'',F:'',BG:''};
+  var sun=o.sun||[.3,.5],sx=W*sun[0],sy=H*sun[1];
+  o.draw(c);
+  var dm=p.dim.join(' ');
+  var defs='<defs>'+
+   '<linearGradient id="'+id+'sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.s[0]+'"/><stop offset=".62" stop-color="'+p.s[1]+'"/><stop offset="1" stop-color="'+p.s[2]+'"/></linearGradient>'+
+   '<radialGradient id="'+id+'sun"><stop offset="0" stop-color="'+(p.sun||p.moon)+'" stop-opacity=".9"/><stop offset=".22" stop-color="'+(p.sun||p.moon)+'" stop-opacity=".45"/><stop offset="1" stop-color="'+(p.sun||p.moon)+'" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p.glass[0]+'"/><stop offset="1" stop-color="'+p.glass[1]+'"/></linearGradient>'+
+   '<linearGradient id="'+id+'cw" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="'+p.s[1]+'"/><stop offset=".55" stop-color="'+p.glass[0]+'"/><stop offset="1" stop-color="'+p.glass[1]+'"/></linearGradient>'+
+   '<radialGradient id="'+id+'l" cx=".5" cy=".7" r=".9"><stop offset="0" stop-color="#FFEDBE"/><stop offset="1" stop-color="#EFA04E"/></radialGradient>'+
+   '<radialGradient id="'+id+'lamp"><stop offset="0" stop-color="#FFE3A0" stop-opacity=".75"/><stop offset="1" stop-color="#FFC46C" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="'+id+'sh" x1="0" x2="1"><stop offset="0" stop-color="#FFF6E4" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1d12" stop-opacity=".16"/></linearGradient>'+
+   '<linearGradient id="'+id+'mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.s[2]+'" stop-opacity="0"/><stop offset="1" stop-color="'+p.s[2]+'" stop-opacity=".75"/></linearGradient>'+
+   '<linearGradient id="'+id+'gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1d140c" stop-opacity=".22"/></linearGradient>'+
+   '<filter id="'+id+'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>'+
+   '<filter id="'+id+'d"><feColorMatrix type="matrix" values="'+p.dim[0]+' 0 0 0 0 0 '+p.dim[1]+' 0 0 0 0 0 '+p.dim[2]+' 0 0 0 0 0 1 0"/></filter>'+
+   '</defs>';
+  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="'+(o.par||'xMidYMid slice')+'" aria-hidden="true">'+defs;
+  s+=R(0,0,W,H,'url(#'+id+'sky)');
+  if(p.moon){
+    var st='',sr=rng(99);for(var i=0;i<40;i++)st+=C(sr()*W,sr()*H*.55,sr()*.9+.3,'#fff','opacity="'+n(.3+sr()*.6)+'"');s+=st;
+    s+=C(sx,sy,W*.25,'url(#'+id+'sun)','opacity=".55"')+C(sx,sy,W*.032,p.moon)+C(sx+W*.012,sy-W*.008,W*.028,p.s[0]);
+  }else{
+    s+=C(sx,sy,W*.5,'url(#'+id+'sun)')+C(sx,sy,W*.048,p.sun,'opacity=".95"');
+  }
+  s+=c.BG;
+  s+=R(0,c.base-H*.2,W,H*.2,'url(#'+id+'mist)');
+  var gnd=R(0,c.base,W,H-c.base,p.ground)+R(0,c.base,W,1.2,'#fff','opacity=".35"');
+  var rd=c.base+(H-c.base)*.42;
+  gnd+=R(0,rd,W,H-rd,p.road)+R(0,rd,W,1.5,'#000','opacity=".08"');
+  var dash='';for(var dx=10;dx<W;dx+=34)dash+='M'+dx+' '+n(rd+(H-rd)*.55)+'h16';
+  gnd+='<path d="'+dash+'" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/>';
+  s+='<g filter="url(#'+id+'d)">'+gnd+c.B+'</g>';
+  s+=c.L.join('');
+  s+='<g filter="url(#'+id+'d)">'+c.F+'</g>';
+  s+=c.FL.join('');
+  s+=R(0,0,W,H,'url(#'+id+'gr)');
+  return s+'</svg>';
+}
+
+/* --- compositions --- */
+var SC={
+  hero:{w:560,h:660,sky:'golden',sun:[.36,.43],fh:30,base:.86,seed:3,draw:function(c){
+    c.BG+=clouds(c,[[120,120,220,.55],[420,170,180,.45],[300,90,140,.35]])+birds(c,[[350,150,1.1],[372,140,.9],[392,158,.8]]);
+    c.BG+=farCity(c,c.base-70,c.p.far,40,110,[{t:'spire',x:150,h:150,k:1.5},{t:'dome',x:330,h:96,k:1.3},{t:'twin',x:460,h:110,k:1.2},{t:'dome',x:250,h:70,k:.9}],21);
+    c.BG+=farCity(c,c.base-30,c.p.far2,30,80,[],33);
+    c.B+=tower(c,330,240,14,T.sand,{n:6,strips:[1,4],balc:[0,2,5],roof:1});
+    c.B+=townhouse(c,-30,140,4,F.butter,{archTop:1});
+    c.B+=townhouse(c,110,118,3,F.terra,{n:3,door:1});
+    c.B+=townhouse(c,228,104,4,F.sage,{n:3,door:1,archTop:1});
+    c.F+=tree(c,96,150,0)+tree(c,318,170,0)+tree(c,560,190,0)+tree(c,210,90,1)+tree(c,520,80,1);
+    c.F+=lamp(c,40,62)+lamp(c,262,62)+lamp(c,440,62)+bench(c,140)+bench(c,470);
+  }},
+  /* listings — buy */
+  b1:{sky:'golden',sun:[.18,.58],fh:20,seed:41,draw:function(c){
+    c.BG+=clouds(c,[[90,70,140,.5],[300,50,120,.4]])+birds(c,[[60,90],[76,82,.8]]);
+    c.BG+=farCity(c,c.base-24,c.p.far,24,60,[{t:'dome',x:60,h:40}],7);
+    c.B+=tower(c,10,110,6,T.brick,{n:4,balc:[1,2]})+tower(c,140,150,11,T.sand,{n:5,strips:[0,4],balc:[1,3],roof:1})+tower(c,305,110,8,T.white,{n:4,balc:[0,3]});
+    c.F+=tree(c,128,92,0)+tree(c,290,100,0)+tree(c,392,80,0)+tree(c,30,60,1)+lamp(c,236,44);
+  }},
+  b2:{sky:'morning',sun:[.78,.3],fh:26,seed:12,draw:function(c){
+    c.BG+=clouds(c,[[300,60,160,.7],[90,40,120,.6]]);
+    c.BG+=farCity(c,c.base-50,c.p.far,30,70,[{t:'spire',x:300,h:80,k:1.1}],3);
+    c.B+=townhouse(c,-24,128,3,F.butter,{n:3})+townhouse(c,108,170,4,F.rose,{n:4,door:1,archTop:1})+townhouse(c,282,140,3,F.sage,{n:3});
+    c.F+=tree(c,100,110,0)+tree(c,396,120,0)+lamp(c,286,56);
+  }},
+  b3:{sky:'dusk',sun:[.7,.62],fh:22,seed:5,draw:function(c){
+    c.BG+=clouds(c,[[120,80,180,.45],[320,110,120,.4]]);
+    c.BG+=hills(c,c.base-28,c.p.far,30,4)+hills(c,c.base-10,c.p.far2,18,8);
+    c.B+=villa(c,110,210,160,{wall:'#EFE7DA',wall2:'#E7DDCC',wood:'#A8714A',roof:'#2E2B29',slab:'#F6F1E8',deck:'#8B6B4F'});
+    c.F+=tree(c,60,150,1)+tree(c,82,120,1)+tree(c,360,140,0)+hedge(c,-10,90,14)+hedge(c,320,100,14)+lamp(c,96,40);
+  }},
+  b4:{sky:'noon',sun:[.15,.25],fh:19,seed:77,draw:function(c){
+    c.BG+=clouds(c,[[260,50,150,.8],[90,80,110,.7]])+birds(c,[[180,60,.8],[194,54,.7]]);
+    c.BG+=farCity(c,c.base-20,c.p.far,20,50,[],9);
+    c.B+=crane(c,330,230,90)+tower(c,30,130,9,T.white,{n:4,strips:[1],balc:[0,3]})+tower(c,180,160,12,T.stone,{n:5,strips:[2],balc:[0,4],wide:1,roof:1});
+    c.F+=tree(c,20,80,0)+tree(c,168,100,0)+tree(c,370,110,0)+tree(c,395,70,1);
+  }},
+  b5:{sky:'night',sun:[.8,.2],fh:20,seed:31,draw:function(c){
+    c.BG+=farCity(c,c.base-24,c.p.far,30,70,[{t:'dome',x:60,h:60,k:1.2},{t:'twin',x:340,h:70},{t:'spire',x:200,h:70,k:.9}],15);
+    c.B+=townhouse(c,-20,110,3,F.cream,{n:3})+tower(c,100,200,10,T.graphite,{n:7,strips:[0,6],balc:[2,4],pent:1})+townhouse(c,310,120,3,F.blue,{n:3});
+    c.F+=tree(c,92,110,0)+tree(c,318,100,0)+lamp(c,40,46)+lamp(c,360,46);
+  }},
+  b6:{sky:'rose',sun:[.25,.48],fh:22,seed:64,draw:function(c){
+    c.BG+=clouds(c,[[300,60,180,.6]])+birds(c,[[300,100],[316,94,.8]]);
+    c.BG+=farCity(c,c.base-30,c.p.far,24,70,[{t:'spire',x:80,h:70}],19);
+    c.B+=office(c,250,140,10,{tint:'#4A5C66',cap:'#3A3D3C'},{crown:1})+townhouse(c,10,230,3,F.ochre,{n:5,door:4,shop:'#B4603C',balc:false});
+    c.F+=tree(c,236,100,0)+lamp(c,4,50)+lamp(c,396,50)+bench(c,180);
+  }},
+  /* listings — rent */
+  r1:{sky:'rose',sun:[.7,.5],fh:24,seed:8,draw:function(c){
+    c.BG+=clouds(c,[[110,60,160,.6]]);
+    c.BG+=farCity(c,c.base-40,c.p.far,30,70,[{t:'dome',x:200,h:50,k:1.1}],4);
+    c.B+=townhouse(c,-10,140,4,F.terra,{n:3,archTop:1})+townhouse(c,130,140,3,F.cream,{n:3})+townhouse(c,270,140,4,F.butter,{n:3,archTop:1});
+    c.F+=tree(c,126,96,0)+lamp(c,266,54);
+  }},
+  r2:{sky:'morning',sun:[.25,.28],fh:20,seed:19,draw:function(c){
+    c.BG+=clouds(c,[[300,50,140,.7]]);
+    c.BG+=farCity(c,c.base-20,c.p.far,20,50,[],23);
+    c.B+=tower(c,30,170,10,T.brick,{n:6,balc:[1,4]})+tower(c,230,140,7,T.sand,{n:5,strips:[2],balc:[0,4]});
+    c.F+=tree(c,20,100,0)+tree(c,220,110,0)+tree(c,390,90,0)+bench(c,120);
+  }},
+  r3:{sky:'golden',sun:[.82,.5],fh:21,seed:52,draw:function(c){
+    c.BG+=clouds(c,[[140,70,150,.5]])+birds(c,[[250,80],[266,74,.8]]);
+    c.BG+=farCity(c,c.base-28,c.p.far,20,60,[{t:'twin',x:330,h:60}],12);
+    c.B+=tower(c,40,170,8,T.white,{n:5,strips:[2],balc:[0,4],roof:1})+townhouse(c,240,170,3,F.sage,{n:4,door:2});
+    c.F+=tree(c,30,90,0)+tree(c,226,110,0)+tree(c,212,70,1)+lamp(c,394,50);
+  }},
+  r4:{sky:'dusk',sun:[.3,.62],fh:24,seed:23,draw:function(c){
+    c.BG+=clouds(c,[[300,70,160,.45]]);
+    c.BG+=farCity(c,c.base-40,c.p.far,24,70,[{t:'dome',x:330,h:60,k:1.2},{t:'spire',x:60,h:60}],16);
+    c.B+=townhouse(c,-20,150,4,F.rose,{n:3,archTop:1})+townhouse(c,130,150,4,F.sage,{n:3,door:1})+townhouse(c,280,140,3,F.butter,{n:3});
+    c.F+=tree(c,128,104,0)+lamp(c,60,56)+lamp(c,276,56);
+  }},
+  r5:{sky:'golden',sun:[.2,.55],fh:22,seed:36,draw:function(c){
+    c.BG+=clouds(c,[[300,60,160,.5]])+birds(c,[[100,70],[116,64,.8],[130,72,.7]]);
+    c.BG+=hills(c,c.base-30,c.p.far,34,6)+hills(c,c.base-12,c.p.far2,18,2);
+    c.B+=villa(c,90,230,150,{wall:'#F3ECE0',wall2:'#2F302E',wood:'#B57C52',roof:'#242322',slab:'#F6F1E8',deck:'#9A7958'});
+    c.F+=tree(c,50,140,0)+tree(c,370,130,0)+tree(c,340,90,1)+hedge(c,0,70,12);
+  }},
+  r6:{sky:'noon',sun:[.75,.24],fh:20,seed:91,draw:function(c){
+    c.BG+=clouds(c,[[120,60,160,.8]]);
+    c.BG+=farCity(c,c.base-24,c.p.far,24,56,[],27);
+    c.B+=townhouse(c,-10,150,3,F.blue,{n:3})+office(c,150,170,11,{tint:'#3E5560',cap:'#2F3432'},{awn:'#22382E'})+townhouse(c,330,110,3,F.butter,{n:2,door:0});
+    c.F+=tree(c,144,100,0)+tree(c,330,90,1)+lamp(c,30,50);
+  }},
+  /* categories */
+  c1:{w:240,h:250,sky:'morning',sun:[.7,.28],fh:17,seed:2,base:.86,draw:function(c){
+    c.BG+=clouds(c,[[80,60,100,.7]]);c.BG+=farCity(c,c.base-18,c.p.far,16,40,[],5);
+    c.B+=tower(c,20,90,10,T.brick,{n:4,balc:[1,2]})+tower(c,120,100,7,T.sand,{n:4,strips:[0],balc:[2,3]});
+    c.F+=tree(c,14,70,0)+tree(c,224,80,0);
+  }},
+  c2:{w:240,h:250,sky:'golden',sun:[.3,.42],fh:18,seed:4,base:.86,draw:function(c){
+    c.BG+=birds(c,[[150,70],[164,64,.8]]);c.BG+=hills(c,c.base-22,c.p.far,24,3);
+    c.B+=villa(c,44,150,120,{wall:'#F1E9DC',wall2:'#E6DBC9',wood:'#A8714A',roof:'#2E2B29',slab:'#F6F1E8',deck:'#8B6B4F'});
+    c.F+=tree(c,22,100,1)+tree(c,226,96,0)+hedge(c,180,70,10);
+  }},
+  c3:{w:240,h:250,sky:'noon',sun:[.2,.22],fh:16,seed:6,base:.86,draw:function(c){
+    c.BG+=clouds(c,[[170,50,90,.8]]);c.BG+=farCity(c,c.base-16,c.p.far,14,34,[],8);
+    c.B+=crane(c,40,200,110)+tower(c,90,110,11,T.white,{n:4,strips:[1],balc:[0,3],roof:1});
+    c.F+=tree(c,70,70,0)+tree(c,222,76,0);
+  }},
+  c4:{w:240,h:250,sky:'rose',sun:[.75,.4],fh:17,seed:9,base:.86,draw:function(c){
+    c.BG+=clouds(c,[[70,50,90,.6]]);c.BG+=farCity(c,c.base-18,c.p.far,16,40,[{t:'spire',x:200,h:50,k:.8}],10);
+    c.B+=office(c,24,110,12,{tint:'#4A5C66',cap:'#3A3D3C'},{crown:1})+townhouse(c,140,110,3,F.ochre,{n:3,door:0,shop:'#B4603C',balc:false});
+    c.F+=tree(c,138,64,0)+lamp(c,232,40);
+  }},
+  val:{w:520,h:250,sky:'dusk',sun:[.78,.6],fh:24,seed:14,base:.86,draw:function(c){
+    c.BG+=clouds(c,[[380,60,200,.45],[120,90,140,.35]]);
+    c.BG+=farCity(c,c.base-40,c.p.far,24,64,[{t:'dome',x:420,h:60,k:1.2},{t:'spire',x:300,h:60}],2);
+    c.B+=townhouse(c,-20,150,4,F.terra,{n:3,archTop:1})+townhouse(c,130,140,3,F.cream,{n:3})+townhouse(c,270,150,4,F.sage,{n:3,archTop:1})+townhouse(c,420,120,3,F.butter,{n:3,door:0});
+    c.F+=tree(c,126,100,0)+tree(c,416,96,0)+lamp(c,60,56)+lamp(c,266,56);
+  }},
+  pano:{w:1240,h:230,sky:'golden',sun:[.62,.5],fh:20,seed:17,base:.9,par:'xMidYMax slice',draw:function(c){
+    c.BG+=clouds(c,[[200,60,260,.4],[900,40,220,.35]])+birds(c,[[640,70],[656,62,.8],[672,72,.7]]);
+    c.BG+=farCity(c,c.base-26,c.p.far,20,60,[{t:'spire',x:520,h:80,k:1.2},{t:'dome',x:760,h:56,k:1.1},{t:'twin',x:1040,h:66},{t:'dome',x:160,h:50}],44);
+    var x=-10,list=[['t',F.butter,3,120],['T',T.sand,7,130],['t',F.terra,3,110],['t',F.sage,4,120],['T',T.white,9,120],['t',F.rose,3,110],['t',F.cream,4,130],['T',T.brick,6,120],['t',F.ochre,3,120],['t',F.blue,4,110]];
+    list.forEach(function(q){c.B+=q[0]==='t'?townhouse(c,x,q[3],q[2],q[1],{n:3}):tower(c,x,q[3],q[2],q[1],{n:4,balc:[1,2]});x+=q[3]+10;});
+    [116,370,616,860,1120].forEach(function(t,i){c.F+=tree(c,t,90+(i%2)*16,0)});
+    [250,740,990].forEach(function(t){c.F+=lamp(c,t,42)});
+  }}
+};
+
+function paint(el){var k=el.getAttribute('data-scene');if(SC[k])el.innerHTML=scene(SC[k]);}
+
+/* =========================================================
+   Listings
+   ========================================================= */
+var IC={
+  area:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',
+  rooms:'<svg viewBox="0 0 24 24"><path d="M5 21V4h10v17M15 6h4v15M3 21h18"/><circle cx="12" cy="13" r=".8" fill="currentColor"/></svg>',
+  floor:'<svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
+  pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg>'
+};
+var LST=[
+ {d:'buy',sc:'b1',price:'$78 000',ppm:'$1 219 / м²',t:'2-кімнатна квартира з видом на парк',a:'вул. Прикладна, 12 · Сихів',sp:['64 м²','2 кімнати','7 / 10 пов.'],b:[['Новобудова','g']],id:'OR-2481'},
+ {d:'buy',sc:'b2',price:'$164 000',ppm:'$1 783 / м²',t:'3-кімнатна в австрійській кам’яниці',a:'вул. Тиха Брама, 5 · Центр',sp:['92 м²','3 кімнати','2 / 4 пов.'],b:[['Ексклюзив','t']],id:'OR-2477'},
+ {d:'buy',sc:'b3',price:'$245 000',ppm:'$1 458 / м²',t:'Будинок з терасою і ділянкою 6 соток',a:'вул. Липова Тераса, 3 · Брюховичі',sp:['168 м²','5 кімнат','2 поверхи'],b:[['Ексклюзив','t'],['Будинок','']],id:'OR-2465'},
+ {d:'buy',sc:'b4',price:'$49 500',ppm:'$1 179 / м²',t:'1-кімнатна в ЖК «Вежа Сонця»',a:'вул. Кленового Саду, 21 · Левандівка',sp:['42 м²','1 кімната','5 / 12 пов.'],b:[['Новобудова','g'],['Здача 2027','']],id:'OR-2459'},
+ {d:'buy',sc:'b5',price:'$289 000',ppm:'$2 258 / м²',t:'Пентхаус з терасою 40 м² і краєвидом',a:'вул. Вежова, 9 · Личаків',sp:['128 м²','4 кімнати','10 / 10 пов.'],b:[['Ексклюзив','t'],['Пентхаус','']],id:'OR-2440'},
+ {d:'buy',sc:'b6',price:'$185 000',ppm:'$1 609 / м²',t:'Комерційне приміщення з вітринами',a:'вул. Ринкова Арка, 14 · Франківський',sp:['115 м²','3 зали','1 / 4 пов.'],b:[['Комерція','g'],['Окремий вхід','']],id:'OR-2431'},
+ {d:'rent',sc:'r1',price:'16 000 ₴',ppm:'на місяць',t:'1-кімнатна з високими стелями біля Ринку',a:'вул. Сонячний Двір, 8 · Центр',sp:['45 м²','1 кімната','3 / 4 пов.'],b:[['Без комісії','t']],id:'OR-R318'},
+ {d:'rent',sc:'r2',price:'19 500 ₴',ppm:'на місяць',t:'2-кімнатна з ремонтом і паркомісцем',a:'вул. Прикладна, 40 · Сихів',sp:['68 м²','2 кімнати','6 / 10 пов.'],b:[['Можна з тваринами','g']],id:'OR-R315'},
+ {d:'rent',sc:'r3',price:'11 000 ₴',ppm:'на місяць',t:'Затишна студія в новому клубному будинку',a:'вул. Горіхова Алея, 2 · Франківський',sp:['32 м²','студія','4 / 8 пов.'],b:[['Новобудова','g']],id:'OR-R311'},
+ {d:'rent',sc:'r4',price:'32 000 ₴',ppm:'на місяць',t:'3-кімнатна з камінним залом',a:'вул. Каштанова, 17 · Личаків',sp:['98 м²','3 кімнати','2 / 4 пов.'],b:[['Ексклюзив','t']],id:'OR-R307'},
+ {d:'rent',sc:'r5',price:'45 000 ₴',ppm:'на місяць',t:'Будинок з садом для сім’ї',a:'вул. Медова, 6 · Винники',sp:['140 м²','4 кімнати','ділянка 8 сот.'],b:[['Будинок','g'],['Довгостроково','']],id:'OR-R302'},
+ {d:'rent',sc:'r6',price:'$1 400',ppm:'на місяць',t:'Офіс класу B+ на 12 робочих місць',a:'вул. Брамна, 11 · Центр',sp:['80 м²','4 кабінети','1 / 11 пов.'],b:[['Комерція','g']],id:'OR-R298'}
+];
+function card(x){
+  var bd=x.b.map(function(q){return '<span class="bdg'+(q[1]?' bdg--'+q[1]:'')+'">'+q[0]+'</span>'}).join('');
+  return '<article class="card" data-deal="'+x.d+'"'+(x.d!=='buy'?' hidden':'')+'>'+
+    '<div class="card-media"><div class="art" data-scene="'+x.sc+'"></div><div class="badges">'+bd+'</div>'+
+    '<button class="fav" aria-label="Додати в обране">'+IC.heart+'</button><span class="card-id">'+x.id+'</span></div>'+
+    '<div class="card-body"><div class="price"><b>'+x.price+'</b><span>'+x.ppm+'</span></div>'+
+    '<h3>'+x.t+'</h3><p class="addr">'+IC.pin+x.a+'</p>'+
+    '<ul class="specs"><li>'+IC.area+x.sp[0]+'</li><li>'+IC.rooms+x.sp[1]+'</li><li>'+IC.floor+x.sp[2]+'</li></ul></div></article>';
+}
+document.getElementById('cards').innerHTML=LST.map(card).join('');
+Array.prototype.forEach.call(document.querySelectorAll('[data-scene]'),paint);
+
+function setTab(k){
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){var on=b.getAttribute('data-filter')===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  Array.prototype.forEach.call(document.querySelectorAll('#cards .card'),function(cd){var show=cd.getAttribute('data-deal')===k;cd.hidden=!show;if(show){cd.style.animation='none';cd.offsetHeight;cd.style.animation='';}});
+}
+Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){setTab(b.getAttribute('data-filter'))})});
+document.getElementById('cards').addEventListener('click',function(e){var f=e.target.closest('.fav');if(f){f.classList.toggle('on');f.setAttribute('aria-label',f.classList.contains('on')?'В обраному':'Додати в обране')}});
+
+/* search */
+var BUD={buy:['Будь-який','до $60 000','$60 000 — $100 000','$100 000 — $150 000','понад $150 000'],rent:['Будь-який','до 12 000 ₴/міс','12 000 — 20 000 ₴/міс','20 000 — 35 000 ₴/міс','понад 35 000 ₴/міс']};
+var deal='buy',bsel=document.getElementById('f-budget');
+function fillBud(){bsel.innerHTML=BUD[deal].map(function(t){return '<option>'+t+'</option>'}).join('')}
+fillBud();
+Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){b.addEventListener('click',function(){deal=b.getAttribute('data-deal');document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b)});fillBud();})});
+document.getElementById('find').addEventListener('click',function(){setTab(deal);document.getElementById('listings').scrollIntoView({behavior:'smooth'})});
+
+/* nav + burger */
+var body=document.body,burger=document.querySelector('.burger');
+burger.addEventListener('click',function(){var o=body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o)});
+Array.prototype.forEach.call(document.querySelectorAll('.nav a,.mnav a'),function(a){a.addEventListener('click',function(){body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false');var t=a.getAttribute('data-tab');if(t)setTab(t);})});
+
+/* districts */
+function setD(k){
+  Array.prototype.forEach.call(document.querySelectorAll('#map [data-d]'),function(e){e.classList.toggle('on',e.getAttribute('data-d')===k)});
+  Array.prototype.forEach.call(document.querySelectorAll('#dlist li'),function(e){e.classList.toggle('on',e.getAttribute('data-d')===k)});
+  var on=document.querySelector('#map polygon.on');if(on)on.parentNode.insertBefore(on,on.parentNode.querySelector('ellipse'));
+}
+Array.prototype.forEach.call(document.querySelectorAll('#map polygon,#dlist li'),function(e){var k=e.getAttribute('data-d');e.addEventListener('mouseenter',function(){setD(k)});e.addEventListener('click',function(){setD(k)})});
+
+/* forms */
+Array.prototype.forEach.call(document.querySelectorAll('#valForm,#ctaForm'),function(f){f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('.btn');f.classList.add('sent');b.innerHTML='Дякуємо! Зателефонуємо протягом 15 хвилин';})});
+})();
+</script>
+</body>
+</html>
