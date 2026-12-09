@@ -108,7 +108,7 @@ h1.hero-h{font-family:var(--display);font-weight:700;text-transform:uppercase;fo
 .stage svg.st{width:100%;height:100%;overflow:visible}
 .callout{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(14,16,19,.82);border:1px solid var(--line2);border-radius:4px;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:#e9eaec;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
 .callout i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);flex-shrink:0}
-.callout.c1{left:20%;top:8%}
+.callout.c1{left:24%;top:17%}
 .callout.c2{right:4%;top:22%}
 .callout.c2 i{background:var(--acc);box-shadow:0 0 10px var(--acc)}
 .callout.c3{left:4%;bottom:12%}
@@ -140,7 +140,7 @@ h1.hero-h{font-family:var(--display);font-weight:700;text-transform:uppercase;fo
 
 /* ===== sections ===== */
 section{position:relative}
-.sec{padding:96px 0}
+.sec{padding:88px 0}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:end;margin-bottom:44px}
 .sec-idx{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:18px}
 .sec-idx b{color:var(--acc);font-weight:700}
@@ -184,15 +184,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .calc-out h3{font-size:15px;font-family:var(--mono);font-weight:500;letter-spacing:.16em;color:var(--muted);margin-bottom:18px}
 .bd{list-style:none;margin:0;padding:0}
-.bd li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:15px;color:#c9ccd2}
+.bd li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.09);font-size:15px;color:#c9ccd2}
 .bd li b{font-family:var(--mono);font-weight:500;color:#fff;white-space:nowrap}
 .bd li.sub{padding-left:16px;font-size:14px;color:var(--muted)}
 .bd li.sub b{color:#c9ccd2}
-.totals{margin-top:24px;display:grid;gap:12px}
-.tot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:8px;border:1px solid var(--line2);background:#0e1013}
+.totals{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tot{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:18px 20px;border-radius:8px;border:1px solid var(--line2);background:#0e1013}
 .tot span{font-size:14px;color:var(--muted);line-height:1.3}
 .tot span b{display:block;color:#fff;font-size:16px;font-weight:600}
-.tot strong{font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:.01em;white-space:nowrap}
+.tot strong{font-family:var(--display);font-weight:600;font-size:38px;line-height:1;letter-spacing:.01em;white-space:nowrap}
 .tot.key{border-color:var(--acc);background:linear-gradient(90deg,rgba(255,74,28,.16),rgba(255,74,28,.02))}
 .tot.key strong{color:#fff}
 .tot.mkt strong{color:#8f949c;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,74,28,.7)}
@@ -207,6 +207,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .bars-lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
 .calc-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
 .disclaimer{font-size:12.5px;color:var(--dim);margin-top:18px;line-height:1.5}
+.incl{margin-top:26px;padding:22px;border:1px solid var(--line);border-radius:10px;background:#101215}
+.incl b{display:block;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.incl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.incl li{display:flex;gap:10px;align-items:center;font-size:14.5px;color:#d6d8dc}
+.incl li svg{width:18px;height:18px;color:var(--ok);flex-shrink:0}
 
 /* ===== catalog ===== */
 .cat-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
@@ -218,7 +223,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .car{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
 .car:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.2);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .car.hide{display:none}
-.car-stage{position:relative;aspect-ratio:16/10;background:
+.car-stage{position:relative;aspect-ratio:16/9.4;background:
   radial-gradient(ellipse 70% 55% at 50% 38%,var(--glow,rgba(255,255,255,.12)),transparent 70%),
   linear-gradient(180deg,#1d2026 0%,#15171b 62%,#0f1013 62.2%,#0b0c0e 100%);overflow:hidden}
 .car-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 100%;mask-image:linear-gradient(180deg,#000 0,transparent 62%);-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 62%)}
@@ -227,7 +232,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .badge{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:3px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:rgba(10,11,13,.8);border:1px solid var(--line2);z-index:2}
 .badge i{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
 .badge.road{color:var(--warn)}
-.badge.port{color:var(--blue)}
+.badge.inport{color:var(--blue)}
 .badge.ready{color:var(--ok)}
 .lot{position:absolute;right:14px;top:16px;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.08em;z-index:2}
 .car-body{padding:22px 22px 22px;display:flex;flex-direction:column;flex:1}
@@ -254,7 +259,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 /* ===== steps ===== */
 .how{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
-.step{padding:34px 32px 36px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);position:relative;transition:background .3s;min-height:250px;display:flex;flex-direction:column}
+.step{padding:34px 32px 36px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);position:relative;transition:background .3s;min-height:230px;display:flex;flex-direction:column}
 .step:hover{background:rgba(255,74,28,.05)}
 .step-n{font-family:var(--display);font-size:78px;font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22);position:absolute;right:26px;top:30px}
 .step:hover .step-n{-webkit-text-stroke-color:var(--acc)}
@@ -268,6 +273,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 /* ===== route ===== */
 .route-box{border:1px solid var(--line2);border-radius:var(--r);background:radial-gradient(ellipse at 50% 40%,#12161c,#0a0b0d 75%);overflow:hidden;position:relative}
 .route-box svg.map{width:100%;height:auto}
+.map-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.map-scroll::-webkit-scrollbar{display:none}
 @keyframes dash{to{stroke-dashoffset:-48}}
 .flow{animation:dash 1.4s linear infinite}
 .route-legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line2)}
@@ -387,7 +394,7 @@ details .ans p{margin:0 0 10px}
 
 /* ===== footer ===== */
 .ftr{border-top:1px solid var(--line);background:#08090b;padding:70px 0 34px;position:relative;overflow:hidden}
-.ftr-big{font-family:var(--display);font-weight:700;font-size:clamp(80px,17vw,250px);line-height:.8;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);white-space:nowrap;margin-top:40px;text-transform:uppercase;user-select:none}
+.ftr-big{font-family:var(--display);font-weight:700;font-size:clamp(70px,15vw,210px);line-height:.8;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);white-space:nowrap;margin-top:40px;text-transform:uppercase;user-select:none}
 .ftr-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
 .ftr p{color:var(--muted);font-size:14.5px;margin:18px 0 0;max-width:320px}
 .ftr h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 16px;font-weight:500}
@@ -460,6 +467,8 @@ details .ans p{margin:0 0 10px}
   .row2{grid-template-columns:1fr}
   .tot{padding:14px 16px}
   .tot strong{font-size:27px}
+  .totals{grid-template-columns:1fr}
+  .incl ul{grid-template-columns:1fr}
   .cars{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .step{min-height:0;padding:28px 22px}
@@ -476,6 +485,8 @@ details .ans p{margin:0 0 10px}
   .rl{padding:16px}
   .rl b{font-size:18px}
   .route-mob-hide{display:none}
+  .route-box svg.map{width:820px;max-width:none}
+  .eyebrow{font-size:10.5px;letter-spacing:.12em}
   details .ans{padding-right:0}
   .cta-l,.cta-r{padding:30px 20px}
   .form .r2{grid-template-columns:1fr}
@@ -559,8 +570,8 @@ details .ans p{margin:0 0 10px}
 
     <!-- car body outlines -->
     <path id="b-sedan" d="M34 170 C26 170 22 164 22 156 L20 134 C19 124 24 117 36 113 L62 106 C96 100 136 95 170 92 C202 76 232 62 272 56 C314 50 360 50 394 56 C424 62 450 78 476 96 C522 101 566 105 596 112 C612 116 622 126 623 140 L621 160 C620 167 614 170 604 170 L542 170 A46 46 0 0 0 450 170 L198 170 A46 46 0 0 0 106 170 Z"/>
-    <path id="b-suv" d="M60 162 C52 162 48 158 48 152 L46 120 C45 96 48 72 56 56 C62 42 72 32 92 28 L150 22 C250 16 350 16 400 20 C428 24 456 46 486 74 C528 80 570 86 592 94 C604 98 610 110 610 124 L609 150 C608 158 602 162 594 162 L544 162 A54 54 0 0 0 436 162 L216 162 A54 54 0 0 0 108 162 Z"/>
-    <path id="b-cross" d="M60 164 C52 164 48 160 48 154 L46 124 C45 104 50 88 62 76 C76 58 94 42 122 34 C180 24 320 22 392 26 C424 30 454 52 482 76 C528 82 570 88 592 96 C604 100 610 112 610 126 L608 152 C607 160 601 164 593 164 L542 164 A52 52 0 0 0 438 164 L212 164 A52 52 0 0 0 108 164 Z"/>
+    <path id="b-suv" d="M60 162 C52 162 48 158 48 152 L48 96 C48 64 54 42 74 32 L130 22 C230 16 330 16 380 20 C404 24 428 46 452 72 C500 74 560 78 596 84 C608 88 614 100 614 114 L612 150 C611 158 605 162 597 162 L569 162 A54 54 0 0 0 461 162 L204 162 A54 54 0 0 0 96 162 Z"/>
+    <path id="b-cross" d="M60 164 C52 164 48 160 48 154 L46 124 C45 104 50 88 62 76 C76 58 94 42 122 34 C180 24 320 22 392 26 C424 30 454 52 482 76 C528 82 570 88 592 96 C604 100 610 112 610 126 L608 152 C607 160 601 164 593 164 L557 164 A52 52 0 0 0 453 164 L208 164 A52 52 0 0 0 104 164 Z"/>
     <path id="b-pick" d="M32 164 C24 164 20 160 20 154 L18 98 C18 90 22 86 30 86 L252 86 L258 38 C260 26 268 20 284 20 L384 20 C408 22 430 44 456 74 C524 80 578 86 606 96 C620 101 627 114 627 130 L625 156 C624 162 617 164 609 164 L558 164 A54 54 0 0 0 450 164 L208 164 A54 54 0 0 0 100 164 Z"/>
 
     <!-- wheel, centered at 0,0, tire r=37 -->
@@ -622,42 +633,43 @@ details .ans p{margin:0 0 10px}
     <!-- ===== SUV ===== -->
     <symbol id="car-suv" viewBox="0 0 640 220">
       <ellipse cx="330" cy="205" rx="292" ry="11" fill="url(#gShadow)"/>
-      <path d="M108 163 A54 54 0 0 1 216 163Z M436 163 A54 54 0 0 1 544 163Z" fill="#040405"/>
+      <path d="M96 163 A54 54 0 0 1 204 163Z M461 163 A54 54 0 0 1 569 163Z" fill="#040405"/>
       <use href="#b-suv" style="fill:var(--paint,#1f3c78)"/>
       <use href="#b-suv" style="fill:url(#gShade)"/>
       <use href="#b-suv" style="fill:url(#gSide)"/>
-      <path d="M150 15 L392 13" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M150 15 L392 13" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>
-      <path d="M150 14 L150 20 M392 12 L392 18" stroke="#111" stroke-width="4"/>
-      <path d="M84 80 C86 62 92 46 104 39 C116 34 130 32 150 31 L396 29 C420 31 446 52 470 80 Z" fill="url(#gGlass)"/>
-      <path d="M232 78 L268 30 L292 30 L256 78 Z M264 78 L300 30 L311 30 L275 78Z" fill="url(#gGlassRefl)" opacity=".8"/>
-      <path d="M84 80 C86 62 92 46 104 39 C116 34 130 32 150 31 L396 29 C420 31 446 52 470 80 Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/>
-      <path d="M134 32 L140 80 M216 30 L216 80 M320 29 L320 80" style="stroke:var(--paint,#1f3c78)" stroke-width="11"/>
-      <path d="M134 32 L140 80 M216 30 L216 80 M320 29 L320 80" stroke="#000" stroke-opacity=".4" stroke-width="11"/>
-      <path d="M52 86 C200 80 440 78 592 98" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.4"/>
-      <path d="M218 122 C320 119 440 120 582 126" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.6"/>
-      <path d="M218 120 C320 117 440 118 582 124" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>
-      <path d="M220 82 L218 152 M322 82 L322 158 M466 82 C470 94 470 106 468 116" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.4"/>
-      <rect x="282" y="94" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
-      <rect x="428" y="94" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
-      <path d="M216 152 L436 152 L436 163 L216 163 Z" fill="#000" opacity=".45"/>
-      <path d="M102 163 A60 60 0 0 1 222 163 M430 163 A60 60 0 0 1 550 163" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="9"/>
-      <path d="M462 78 C468 70 484 70 490 76 L490 86 L470 88 Z" style="fill:var(--paint,#1f3c78)"/>
-      <path d="M462 78 C468 70 484 70 490 76 L490 86 L470 88 Z" fill="#000" opacity=".25"/>
-      <ellipse cx="600" cy="106" rx="34" ry="11" fill="url(#gLampGlow)" class="glowp"/>
-      <path d="M578 96 C592 98 603 104 608 112 L591 115 C584 109 580 103 578 96 Z" fill="url(#gHead)"/>
-      <path d="M593 120 L611 123 L610 148 L593 146 Z" fill="#141518"/>
-      <path d="M595 128 L610 129 M595 135 L610 136 M595 142 L610 143" stroke="#4a4d53" stroke-width="1.5"/>
-      <ellipse cx="54" cy="98" rx="14" ry="16" fill="url(#gTailGlow)"/>
-      <path d="M48 92 L60 82 L66 84 L64 112 L50 116 Z" fill="url(#gTail)"/>
-      <use href="#wheel" transform="translate(162 164) scale(1.14)"/>
-      <use href="#wheel" transform="translate(490 164) scale(1.14)"/>
+      <path d="M136 15 L370 13" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M136 15 L370 13" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>
+      <path d="M136 14 L136 20 M370 12 L370 18" stroke="#111" stroke-width="4"/>
+      <path d="M68 74 C70 56 76 42 90 36 C102 31 116 29 134 28 L374 27 C394 30 414 48 434 74 Z" fill="url(#gGlass)"/>
+      <path d="M226 72 L258 28 L280 28 L248 72 Z M256 72 L288 28 L298 28 L266 72Z" fill="url(#gGlassRefl)" opacity=".8"/>
+      <path d="M68 74 C70 56 76 42 90 36 C102 31 116 29 134 28 L374 27 C394 30 414 48 434 74 Z" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M114 30 L120 74 M204 28 L204 74 M308 27 L308 74" style="stroke:var(--paint,#1f3c78)" stroke-width="11"/>
+      <path d="M114 30 L120 74 M204 28 L204 74 M308 27 L308 74" stroke="#000" stroke-opacity=".4" stroke-width="11"/>
+      <path d="M50 80 C200 76 440 74 596 86" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.4"/>
+      <path d="M206 118 C320 115 440 116 592 121" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.6"/>
+      <path d="M206 116 C320 113 440 114 592 119" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>
+      <path d="M206 78 L204 152 M310 78 L310 156 M450 78 C456 90 456 102 454 112" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.4"/>
+      <rect x="270" y="88" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
+      <rect x="410" y="88" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
+      <path d="M204 152 L461 152 L461 163 L204 163 Z" fill="#000" opacity=".45"/>
+      <path d="M90 163 A60 60 0 0 1 210 163 M455 163 A60 60 0 0 1 575 163" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="9"/>
+      <path d="M440 72 C446 63 462 63 468 69 L468 80 L448 82 Z" style="fill:var(--paint,#1f3c78)"/>
+      <path d="M440 72 C446 63 462 63 468 69 L468 80 L448 82 Z" fill="#000" opacity=".25"/>
+      <ellipse cx="602" cy="96" rx="34" ry="11" fill="url(#gLampGlow)" class="glowp"/>
+      <path d="M580 86 C594 88 606 93 611 101 L594 105 C587 99 583 93 580 86 Z" fill="url(#gHead)"/>
+      <path d="M596 110 L614 112 L613 142 L596 140 Z" fill="#141518"/>
+      <path d="M598 118 L613 119 M598 125 L613 126 M598 132 L613 133" stroke="#4a4d53" stroke-width="1.5"/>
+      <path d="M572 146 L610 146 L609 154 L574 154 Z" fill="#000" opacity=".5"/>
+      <ellipse cx="54" cy="94" rx="14" ry="16" fill="url(#gTailGlow)"/>
+      <path d="M48 84 L58 76 L64 78 L62 108 L48 112 Z" fill="url(#gTail)"/>
+      <use href="#wheel" transform="translate(150 164) scale(1.14)"/>
+      <use href="#wheel" transform="translate(515 164) scale(1.14)"/>
     </symbol>
 
     <!-- ===== CROSSOVER ===== -->
     <symbol id="car-cross" viewBox="0 0 640 220">
       <ellipse cx="330" cy="205" rx="292" ry="11" fill="url(#gShadow)"/>
-      <path d="M108 165 A52 52 0 0 1 212 165Z M438 165 A52 52 0 0 1 542 165Z" fill="#040405"/>
+      <path d="M104 165 A52 52 0 0 1 208 165Z M453 165 A52 52 0 0 1 557 165Z" fill="#040405"/>
       <use href="#b-cross" style="fill:var(--paint,#e7e5df)"/>
       <use href="#b-cross" style="fill:url(#gShade)"/>
       <use href="#b-cross" style="fill:url(#gSide)"/>
@@ -672,8 +684,8 @@ details .ans p{margin:0 0 10px}
       <path d="M214 86 L212 156 M320 84 L320 160 M460 86 C464 98 464 108 462 118" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="1.4"/>
       <rect x="278" y="98" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
       <rect x="424" y="98" width="24" height="4.5" rx="2" fill="#000" opacity=".45"/>
-      <path d="M212 155 L438 155 L438 165 L212 165 Z" fill="#000" opacity=".42"/>
-      <path d="M102 165 A58 58 0 0 1 218 165 M432 165 A58 58 0 0 1 548 165" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="8"/>
+      <path d="M208 155 L453 155 L453 165 L208 165 Z" fill="#000" opacity=".42"/>
+      <path d="M98 165 A58 58 0 0 1 214 165 M447 165 A58 58 0 0 1 563 165" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="8"/>
       <path d="M456 82 C462 74 478 74 484 80 L484 90 L464 92 Z" style="fill:var(--paint,#e7e5df)"/>
       <path d="M456 82 C462 74 478 74 484 80 L484 90 L464 92 Z" fill="#000" opacity=".25"/>
       <ellipse cx="598" cy="108" rx="34" ry="10" fill="url(#gLampGlow)" class="glowp"/>
@@ -681,8 +693,8 @@ details .ans p{margin:0 0 10px}
       <path d="M593 122 L609 126 L608 150 L593 148 Z" fill="#000" opacity=".55"/>
       <ellipse cx="58" cy="94" rx="16" ry="12" fill="url(#gTailGlow)"/>
       <path d="M48 104 L60 86 L84 74 L76 90 L50 112 Z" fill="url(#gTail)"/>
-      <use href="#wheel" transform="translate(160 166) scale(1.1)"/>
-      <use href="#wheel" transform="translate(490 166) scale(1.1)"/>
+      <use href="#wheel" transform="translate(156 166) scale(1.1)"/>
+      <use href="#wheel" transform="translate(505 166) scale(1.1)"/>
     </symbol>
 
     <!-- ===== PICKUP ===== -->
@@ -932,7 +944,8 @@ details .ans p{margin:0 0 10px}
             </div>
           </div>
         </div>
-        <p class="disclaimer" style="margin-top:0">Орієнтовний розрахунок. Точна сума митних платежів залежить від митної вартості, курсу НБУ на дату оформлення та чинного законодавства — менеджер перерахує її під конкретний лот.</p>
+        <div class="incl"><b>Вже включено у вартість</b><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Перевірка історії VIN</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Страхування доставки</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Фото і відео звіти</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Супровід менеджера</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Митний брокер</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>Сертифікація і облік</li></ul></div>
+        <p class="disclaimer">Орієнтовний розрахунок. Точна сума митних платежів залежить від митної вартості, курсу НБУ на дату оформлення та чинного законодавства — менеджер перерахує її під конкретний лот.</p>
       </form>
 
       <div class="calc-out" aria-live="polite">
@@ -1004,7 +1017,7 @@ details .ans p{margin:0 0 10px}
 
       <article class="car" data-s="port" style="--glow:rgba(70,120,230,.28)">
         <div class="car-stage">
-          <span class="badge port"><i></i>В Одесі</span><span class="lot">LOT 47 988</span>
+          <span class="badge inport"><i></i>В Одесі</span><span class="lot">LOT 47 988</span>
           <svg viewBox="0 0 640 300" aria-label="BMW X5 2020, синій позашляховик"><g mask="url(#mRefl)" opacity=".3"><use href="#car-suv" x="0" y="40" width="640" height="220" transform="translate(0 492) scale(1 -1)" style="--paint:#1f4396"/></g><use href="#car-suv" x="0" y="40" width="640" height="220" style="--paint:#1f4396"/></svg>
         </div>
         <div class="car-body">
@@ -1043,7 +1056,7 @@ details .ans p{margin:0 0 10px}
 
       <article class="car" data-s="port" style="--glow:rgba(60,170,120,.22)">
         <div class="car-stage">
-          <span class="badge port"><i></i>В Одесі</span><span class="lot">LOT 47 861</span>
+          <span class="badge inport"><i></i>В Одесі</span><span class="lot">LOT 47 861</span>
           <svg viewBox="0 0 640 300" aria-label="Audi Q5 2021, зелений кросовер"><g mask="url(#mRefl)" opacity=".3"><use href="#car-cross" x="0" y="40" width="640" height="220" transform="translate(0 492) scale(1 -1)" style="--paint:#2f5a46"/></g><use href="#car-cross" x="0" y="40" width="640" height="220" style="--paint:#2f5a46"/></svg>
         </div>
         <div class="car-body">
@@ -1126,7 +1139,7 @@ details .ans p{margin:0 0 10px}
     </div>
 
     <div class="route-box">
-      <svg class="map" viewBox="0 0 1200 560" aria-label="Карта маршруту доставки зі США в Україну">
+      <div class="map-scroll"><svg class="map" viewBox="0 0 1200 560" aria-label="Карта маршруту доставки зі США в Україну">
         <defs>
           <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#3a404a"/></pattern>
           <pattern id="dotsA" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="#ff4a1c"/></pattern>
@@ -1214,7 +1227,7 @@ details .ans p{margin:0 0 10px}
           <text x="40" y="530">ПОРТИ ВІДПРАВКИ: NJ · GA · TX · ON</text>
           <text x="1160" y="530" text-anchor="end">ПОРТИ ПРИБУТТЯ: ОДЕСА · КЛАЙПЕДА</text>
         </g>
-      </svg>
+      </svg></div>
       <div class="route-legend">
         <div class="rl"><small>ДНІ 1–7</small><b>Торги і викуп</b><span>Перемога на аукціоні, оплата лоту</span></div>
         <div class="rl"><small>ДНІ 7–14</small><b>Порт США</b><span>Евакуатор з майданчика, завантаження</span></div>
@@ -1458,7 +1471,7 @@ details .ans p{margin:0 0 10px}
   var $=function(id){return document.getElementById(id)};
   var price=$('cPrice'),priceR=$('cPriceR'),eng=$('cEng'),engOut=$('engOut'),engLab=$('engLab'),year=$('cYear');
   var EUR=1.08, NOW=2026;
-  function fmt(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+  function fmt(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
   function parse(v){var n=parseInt(String(v).replace(/[^\d]/g,''),10);return isNaN(n)?0:n}
   function fuel(){return document.querySelector('input[name=fuel]:checked').value}
   function port(){return document.querySelector('input[name=port]:checked').value}
