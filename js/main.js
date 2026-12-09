@@ -1,0 +1,303 @@
+(() => {
+  const C = window.CONFIG || {};
+  const W = window.WORKS || [];
+  const CATS = window.CATS || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const img = (slug, kind) => `assets/works/${slug}-${kind}.webp`;
+  const live = (slug) => `https://nevnineug.github.io/${slug}/`;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* ---------- contacts ---------- */
+  const tel = (C.phone || "").replace(/[^\d+]/g, "");
+  const links = {
+    phone: { href: `tel:${tel}`, text: C.phone },
+    tg: { href: `https://t.me/${C.telegram}`, text: `@${C.telegram}` },
+    viber: { href: `viber://chat?number=${encodeURIComponent(C.viber || "")}`, text: "Viber" },
+    email: { href: `mailto:${C.email}`, text: C.email },
+    ig: { href: `https://instagram.com/${C.instagram}`, text: `@${C.instagram}` }
+  };
+  $$("[data-c]").forEach((el) => {
+    const l = links[el.dataset.c];
+    if (!l) return;
+    if (el.dataset.c === "ig" && !C.instagram) { el.closest("li,.channel")?.remove(); return; }
+    el.href = l.href;
+    if (el.dataset.c === "tg" || el.dataset.c === "ig") { el.target = "_blank"; el.rel = "noopener"; }
+    const t = el.querySelector("[data-ct]") || (el.hasAttribute("data-ct") ? el : null);
+    if (t) t.textContent = l.text;
+  });
+  $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+  $$("[data-count-works]").forEach((el) => (el.textContent = W.length));
+
+  /* ---------- header ---------- */
+  const header = $(".header");
+  const progress = $(".progress");
+  const mcta = $(".mcta");
+  let lastY = 0;
+  const onScroll = () => {
+    const y = scrollY;
+    header?.classList.toggle("is-scrolled", y > 20);
+    if (!document.body.classList.contains("menu-open")) header?.classList.toggle("is-hidden", y > 400 && y > lastY);
+    lastY = y;
+    if (progress) progress.style.width = (y / (document.documentElement.scrollHeight - innerHeight)) * 100 + "%";
+    mcta?.classList.toggle("is-on", y > 500);
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  $(".burger")?.addEventListener("click", () => {
+    document.body.classList.toggle("menu-open");
+    const open = document.body.classList.contains("menu-open");
+    $(".burger").setAttribute("aria-expanded", open);
+    header.classList.remove("is-hidden");
+  });
+  $$(".mnav a").forEach((a) => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
+
+  /* ---------- render: work cards ---------- */
+  const card = (w, i) => `
+    <a class="work rv" style="--d:${(i % 3) * 0.08}s" href="case.html?p=${encodeURIComponent(w.slug)}" data-cat="${w.cat}" data-cursor="Дивитись">
+      <div class="work__frame">
+        <div class="work__bar"><i></i><i></i><i></i><span>${esc(w.name)} — ${esc(CATS[w.cat])}</span></div>
+        <div class="work__view"><img src="${img(w.slug, "full")}" alt="Сайт ${esc(w.name)} — ${esc(w.title)}" loading="lazy" decoding="async"></div>
+        <div class="work__hint">Наведіть — сайт прокрутиться</div>
+      </div>
+      <div class="work__meta">
+        <div>
+          <h3>${esc(w.name)}</h3>
+          <p>${esc(w.title)}</p>
+          <div class="tags"><span class="tag tag--acc">${CATS[w.cat]}</span><span class="tag">${esc(w.type)}</span></div>
+        </div>
+        <span class="work__arrow">${ARROW}</span>
+      </div>
+    </a>`;
+
+  $$("[data-works]").forEach((box) => {
+    const mode = box.dataset.works;
+    let list = W;
+    if (mode === "featured") list = W.filter((w) => w.featured).slice(0, +box.dataset.limit || 6);
+    if (mode.startsWith("cat:")) list = W.filter((w) => w.cat === mode.slice(4));
+    box.innerHTML = list.map(card).join("");
+    if (box.closest(".page-touch") || !fine) $$(".work__hint", box).forEach((h) => (h.textContent = "Відкрити кейс"));
+  });
+
+  const fitShift = (im) => {
+    const view = im.parentElement;
+    const set = () => { const s = im.offsetHeight - view.offsetHeight; im.style.setProperty("--shift", `-${Math.max(0, s)}px`); im.style.transitionDuration = Math.min(12, Math.max(3, s / 900)) + "s"; };
+    im.complete ? set() : im.addEventListener("load", set, { once: true });
+  };
+  const fitAll = () => $$(".work__view img").forEach(fitShift);
+  fitAll();
+  addEventListener("resize", fitAll);
+
+  /* on touch screens the screenshots scroll by themselves when a card is in view */
+  const pio = !fine && !reduce ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-play", e.isIntersecting)), { threshold: 0.6 }) : null;
+  const playAll = () => pio && $$(".work").forEach((el) => pio.observe(el));
+  playAll();
+
+  /* filters */
+  const fbox = $("[data-filters]");
+  if (fbox) {
+    const counts = W.reduce((a, w) => ((a[w.cat] = (a[w.cat] || 0) + 1), a), {});
+    fbox.innerHTML = `<button class="filter is-active" data-f="all">Усі роботи <sup>${W.length}</sup></button>` +
+      Object.entries(CATS).map(([k, v]) => `<button class="filter" data-f="${k}">${v} <sup>${counts[k] || 0}</sup></button>`).join("");
+    fbox.addEventListener("click", (e) => {
+      const b = e.target.closest(".filter");
+      if (!b) return;
+      $$(".filter", fbox).forEach((x) => x.classList.toggle("is-active", x === b));
+      const f = b.dataset.f;
+      $$(".work", $("[data-works]")).forEach((el) => {
+        const show = f === "all" || el.dataset.cat === f;
+        el.classList.toggle("is-hidden", !show);
+        if (show) { el.classList.remove("is-in"); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-in"))); }
+      });
+      fitAll();
+    });
+  }
+
+  /* marquee & hero stack */
+  $$("[data-marquee]").forEach((m) => {
+    const offset = +m.dataset.marquee || 0;
+    const list = [...W.slice(offset), ...W.slice(0, offset)];
+    const html = list.map((w) => `<a class="marquee__item" href="case.html?p=${encodeURIComponent(w.slug)}" data-cursor="Кейс" aria-label="${esc(w.name)}"><img src="${img(w.slug, "hero")}" alt="${esc(w.name)}" loading="lazy" decoding="async"></a>`).join("");
+    m.innerHTML = `<div class="marquee__track">${html}${html}</div>`;
+  });
+
+  /* ---------- case page ---------- */
+  const caseRoot = $("[data-case]");
+  if (caseRoot) {
+    const slug = new URLSearchParams(location.search).get("p");
+    const idx = Math.max(0, W.findIndex((w) => w.slug === slug));
+    const w = W[idx];
+    const prev = W[(idx - 1 + W.length) % W.length], next = W[(idx + 1) % W.length];
+    document.title = `${w.name} — ${w.title} | Кейс create.site`;
+    const set = (k, v, attr) => $$(`[data-k="${k}"]`).forEach((el) => (attr ? el.setAttribute(attr, v) : (el.innerHTML = v)));
+    set("name", esc(w.name)); set("title", esc(w.title)); set("cat", CATS[w.cat]); set("type", esc(w.type));
+    set("city", esc(w.city)); set("stack", esc(w.stack)); set("task", esc(w.task)); set("solution", esc(w.solution));
+    set("url", live(w.slug).replace("https://", "")); set("live", live(w.slug), "href");
+    set("full", img(w.slug, "full"), "src"); set("mobile", img(w.slug, "mobile"), "src");
+    set("full", `Сайт ${w.name} — повна сторінка`, "alt"); set("mobile", `Мобільна версія ${w.name}`, "alt");
+    set("order", `contact.html?work=${encodeURIComponent(w.name)}`, "href");
+    set("done", w.done.map((d, i) => `<li><span>0${i + 1}</span>${esc(d)}</li>`).join(""));
+    const nav = (x, lbl) => `<a href="case.html?p=${encodeURIComponent(x.slug)}"><img src="${img(x.slug, "hero")}" alt="" loading="lazy"><div><small>${lbl}</small><b>${esc(x.name)}</b></div></a>`;
+    set("nav", nav(prev, "← Попередній") + nav(next, "Наступний →"));
+    const more = $("[data-more]");
+    if (more) { more.innerHTML = W.filter((x) => x !== w).sort((a, b) => (b.cat === w.cat) - (a.cat === w.cat)).slice(0, 3).map(card).join(""); fitAll(); playAll(); }
+  }
+
+  /* ---------- reveal ---------- */
+  $$("[data-split]").forEach((el) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(part); return; }
+            const w = document.createElement("span"); w.className = "w";
+            const s = document.createElement("span"); s.textContent = part; s.style.setProperty("--i", i++);
+            w.append(s); frag.append(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+      });
+    };
+    walk(el);
+    el.classList.add("split-words");
+  });
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  const observe = () => $$(".rv:not(.is-in), .split-words:not(.is-in)").forEach((el) => io.observe(el));
+  observe();
+
+  /* counters */
+  const cio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = reduce ? 1 : 1600;
+    const tick = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); cio.unobserve(el);
+  }), { threshold: 0.5 });
+  $$("[data-count]").forEach((el) => cio.observe(el));
+
+  /* rotator */
+  $$(".rotator").forEach((r) => {
+    const items = $$("span", r); let i = 0;
+    items[0].classList.add("is-on");
+    if (reduce) return;
+    setInterval(() => {
+      const cur = items[i]; i = (i + 1) % items.length;
+      cur.classList.remove("is-on"); cur.classList.add("is-out");
+      setTimeout(() => cur.classList.remove("is-out"), 800);
+      items[i].classList.add("is-on");
+    }, 2400);
+  });
+
+  /* ---------- cursor + magnetic + tilt ---------- */
+  if (fine && !reduce) {
+    const cur = document.createElement("div");
+    cur.className = "cursor"; cur.innerHTML = "<span></span>";
+    document.body.append(cur);
+    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+    addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; cur.classList.add("is-on"); });
+    document.addEventListener("mouseleave", () => cur.classList.remove("is-on"));
+    const loop = () => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); };
+    loop();
+    document.addEventListener("mouseover", (e) => {
+      const big = e.target.closest("[data-cursor]");
+      const link = e.target.closest("a, button, label, summary, input, select, textarea");
+      cur.classList.toggle("is-big", !!big);
+      cur.classList.toggle("is-link", !big && !!link);
+      if (big) cur.firstChild.textContent = big.dataset.cursor;
+    });
+
+    $$(".btn--acc, .magnetic").forEach((b) => {
+      b.addEventListener("mousemove", (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+      });
+      b.addEventListener("mouseleave", () => (b.style.transform = ""));
+    });
+
+    const stack = $(".stack");
+    if (stack) {
+      addEventListener("mousemove", (e) => {
+        const rx = (e.clientY / innerHeight - 0.5) * -8, ry = (e.clientX / innerWidth - 0.5) * 10;
+        stack.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+    }
+  }
+
+  /* ---------- calculator ---------- */
+  const calc = $("[data-calc]");
+  if (calc) {
+    const out = (k) => $(`[data-out="${k}"]`, document);
+    const pagesIn = $("[name=pages]", calc);
+    const BASE = { landing: { p: 200, d: 5, inc: 1, name: "Лендінг" }, biz: { p: 450, d: 10, inc: 5, name: "Бізнес-сайт" }, shop: { p: 900, d: 21, inc: 8, name: "Інтернет-магазин" } };
+    const run = () => {
+      const t = $("[name=type]:checked", calc).value, b = BASE[t];
+      const pages = +pagesIn.value;
+      pagesIn.min = b.inc; if (pages < b.inc) pagesIn.value = b.inc;
+      const pg = +pagesIn.value;
+      pagesIn.style.setProperty("--p", ((pg - pagesIn.min) / (pagesIn.max - pagesIn.min)) * 100 + "%");
+      out("pages").textContent = pg;
+      const extraPages = Math.max(0, pg - b.inc);
+      let sum = b.p + extraPages * 35, days = b.d + Math.ceil(extraPages / 2);
+      const lines = [[`${b.name} (до ${b.inc} стор.)`, b.p]];
+      if (extraPages) lines.push([`+${extraPages} стор. × $35`, extraPages * 35]);
+      $$("[name=opt]:checked", calc).forEach((o) => { sum += +o.value; days += +o.dataset.days || 0; lines.push([o.dataset.name, +o.value]); });
+      const urgent = $("[name=urgent]", calc).checked;
+      if (urgent) { const add = Math.round(sum * 0.3); sum += add; lines.push(["Терміново (+30%)", add]); days = Math.ceil(days * 0.6); }
+      out("total").textContent = "$" + sum;
+      out("days").textContent = `≈ ${days} ${days % 10 === 1 && days % 100 !== 11 ? "робочий день" : days % 10 >= 2 && days % 10 <= 4 && (days % 100 < 10 || days % 100 >= 20) ? "робочі дні" : "робочих днів"}`;
+      out("lines").innerHTML = lines.map(([n, p]) => `<li><span>${esc(n)}</span><b>$${p}</b></li>`).join("");
+      const summary = `${b.name}, ${pg} стор.; ${lines.slice(1).map((l) => l[0]).join(", ") || "без доповнень"}; ≈ $${sum}`;
+      out("cta").href = `contact.html?calc=${encodeURIComponent(summary)}`;
+    };
+    calc.addEventListener("input", run);
+    run();
+  }
+
+  /* ---------- forms ---------- */
+  const params = new URLSearchParams(location.search);
+  $$("[data-form]").forEach((form) => {
+    const msg = $("[name=message]", form);
+    if (msg) {
+      if (params.get("calc")) msg.value = `Розрахунок з калькулятора: ${params.get("calc")}`;
+      if (params.get("work")) msg.value = `Хочу сайт у стилі «${params.get("work")}». `;
+      if (params.get("plan")) {
+        msg.value = `Цікавить пакет «${params.get("plan")}». `;
+        $$("[name=type]", form).forEach((r) => { if (r.value.startsWith(params.get("plan"))) r.checked = true; });
+      }
+    }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const data = {};
+      fd.forEach((v, k) => (data[k] = data[k] ? data[k] + ", " + v : v));
+      if (!data.name || !data.contact) { $("[name=contact]", form)?.focus(); return; }
+      const text = [
+        "Нова заявка з сайту " + (C.brand || ""),
+        `Ім'я: ${data.name}`, `Контакт: ${data.contact}`,
+        data.type && `Тип сайту: ${data.type}`, data.budget && `Бюджет: ${data.budget}`,
+        data.niche && `Ніша: ${data.niche}`, data.message && `Коментар: ${data.message}`
+      ].filter(Boolean).join("\n");
+      const btn = $("button[type=submit]", form);
+      if (btn) { btn.disabled = true; btn.style.opacity = ".6"; }
+      let ok = false;
+      if (C.formEndpoint) {
+        try {
+          const r = await fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...data, _subject: "Заявка з сайту", text }) });
+          ok = r.ok;
+        } catch (err) { ok = false; }
+      }
+      if (!ok) location.href = `mailto:${C.email}?subject=${encodeURIComponent("Заявка на сайт — " + data.name)}&body=${encodeURIComponent(text)}`;
+      form.classList.add("is-sent");
+    });
+  });
+
+  /* smooth anchors offset handled by CSS scroll-margin */
+  $$("section[id]").forEach((s) => (s.style.scrollMarginTop = "90px"));
+})();
