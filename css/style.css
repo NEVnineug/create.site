@@ -463,16 +463,18 @@ main { overflow-x: clip; }
 .case-info div { background: var(--bg); padding: 22px 24px; }
 .case-info small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .case-info b { display: block; margin-top: 6px; font-size: 17px; }
-.showcase { display: grid; grid-template-columns: 1fr 300px; gap: 28px; align-items: start; margin-top: 30px; }
+.showcase { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; margin-top: 30px; }
 .browser { border-radius: 20px; overflow: hidden; border: 1px solid var(--line-2); background: var(--card); box-shadow: 0 60px 120px -40px rgba(0, 0, 0, .9); }
 .browser .work__bar { height: 42px; }
 .browser__url { margin: 0 auto; padding: 6px 18px; border-radius: 8px; background: rgba(255, 255, 255, .05); font-size: 12.5px; color: var(--muted); font-weight: 600; transform: translateX(-30px); }
 .browser__view { height: min(78vh, 820px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--acc) transparent; }
 .browser__view::-webkit-scrollbar { width: 6px; } .browser__view::-webkit-scrollbar-thumb { background: var(--acc); border-radius: 6px; }
-.phone { position: sticky; top: 110px; width: 100%; max-width: 300px; margin: 0 auto; padding: 12px; border-radius: 46px; background: #1a1a1e; box-shadow: 0 0 0 1px var(--line-2), 0 50px 100px -30px rgba(0, 0, 0, .9); }
-.phone__screen { border-radius: 36px; overflow: hidden; position: relative; aspect-ratio: 390/664; }
-.phone__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.phone__screen::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 90px; height: 26px; border-radius: 20px; background: #000; z-index: 2; }
+.phone { position: sticky; top: 110px; width: 100%; max-width: 340px; margin: 0 auto; padding: 12px; border-radius: 46px; background: #1a1a1e; box-shadow: 0 0 0 1px var(--line-2), 0 50px 100px -30px rgba(0, 0, 0, .9); }
+.phone__screen { border-radius: 36px; position: relative; aspect-ratio: 9/16; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; background: #fff; }
+.phone__screen::-webkit-scrollbar { display: none; }
+.phone::before { content: ""; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; border-radius: 20px; background: #000; z-index: 2; pointer-events: none; }
+.phone::after { content: ""; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); width: 110px; height: 4px; border-radius: 4px; background: rgba(0,0,0,.35); z-index: 2; pointer-events: none; }
+.phone__screen img { width: 100%; height: auto; }
 .phone__cap { text-align: center; font-size: 13px; color: var(--muted); margin-top: 16px; font-weight: 600; }
 .case-body { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 80px); }
 .case-body h2 { font-size: clamp(28px, 3.4vw, 46px); margin-bottom: 22px; }

@@ -95,7 +95,7 @@
 
   /* desktop: the screenshot scrolls while hovered; the lower the cursor, the faster.
      On leave it glides back to the top. */
-  if (fine && !reduce) {
+  {
     const st = new WeakMap();
     let cur = null, ratio = 0, raf = 0, last = 0;
     const view = (card) => card.querySelector(".work__view");
@@ -128,7 +128,8 @@
       last = performance.now();
       cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
     };
-    document.addEventListener("mousemove", (e) => {
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
       const card = e.target.closest?.(".work");
       const ok = card && view(card) && card.querySelector(".work__frame").contains(e.target);
       const next = ok ? card : null;
@@ -139,7 +140,7 @@
   }
 
   /* on touch screens the screenshots scroll by themselves when a card is in view */
-  const pio = !fine && !reduce ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-play", e.isIntersecting)), { threshold: 0.6 }) : null;
+  const pio = !fine ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-play", e.isIntersecting)), { threshold: 0.6 }) : null;
   const playAll = () => pio && $$(".work").forEach((el) => pio.observe(el));
   playAll();
 
