@@ -85,7 +85,7 @@ window.WORKS = [
   },
   /* ---------- концепт-проєкти (компанії вигадані) ---------- */
   {
-    slug: "most-auto", hidden: true, name: "MOST Auto", cat: "auto", concept: true, url: "concepts/most-auto/",
+    slug: "most-auto", name: "MOST Auto", cat: "auto", concept: true, url: "concepts/most-auto/",
     title: "Авто зі США та Європи під ключ",
     type: "Лендінг з калькулятором", city: "Київ / Львів", stack: "HTML · CSS · JS",
     task: "Ринок пригону авто переповнений схожими сайтами. Треба за перший екран пояснити вигоду (дешевше до 35%), зняти страх «кота в мішку» і довести людину до заявки на підбір.",
