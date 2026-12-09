@@ -37,17 +37,22 @@
   const header = $(".header");
   const progress = $(".progress");
   const mcta = $(".mcta");
-  let lastY = 0;
+  let lastY = 0, ticking = false, maxY = 1;
+  const measure = () => (maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight));
   const onScroll = () => {
+    ticking = false;
     const y = scrollY;
     header?.classList.toggle("is-scrolled", y > 20);
     if (!document.body.classList.contains("menu-open")) header?.classList.toggle("is-hidden", y > 400 && y > lastY);
     lastY = y;
-    if (progress) progress.style.width = (y / (document.documentElement.scrollHeight - innerHeight)) * 100 + "%";
+    if (progress) progress.style.transform = `scaleX(${Math.min(1, y / maxY)})`;
     mcta?.classList.toggle("is-on", y > 500);
   };
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener("resize", measure, { passive: true });
+  addEventListener("load", measure);
+  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
+  measure(); onScroll();
 
   $(".burger")?.addEventListener("click", () => {
     document.body.classList.toggle("menu-open");
@@ -62,7 +67,7 @@
     <a class="work rv" style="--d:${(i % 3) * 0.08}s" href="case.html?p=${encodeURIComponent(w.slug)}" data-cat="${w.cat}" data-cursor="Дивитись">
       <div class="work__frame">
         <div class="work__bar"><i></i><i></i><i></i><span>${esc(w.name)} — ${esc(CATS[w.cat])}</span></div>
-        <div class="work__view"><img src="${img(w.slug, "full")}" alt="Сайт ${esc(w.name)} — ${esc(w.title)}" loading="lazy" decoding="async"></div>
+        <div class="work__view"><img src="${img(w.slug, "thumb")}" data-full="${img(w.slug, "full")}" width="720" height="468" alt="Сайт ${esc(w.name)} — ${esc(w.title)}" loading="lazy" decoding="async"></div>
         <div class="work__hint">Наведіть — що нижче курсор, то швидше</div><span class="work__speed"><i></i></span>
       </div>
       <div class="work__meta">
@@ -84,14 +89,27 @@
     if (box.closest(".page-touch") || !fine) $$(".work__hint", box).forEach((h) => (h.textContent = "Відкрити кейс"));
   });
 
+  /* swap the light thumbnail for the full-length screenshot (once, when it's actually needed) */
+  const loadFull = (im, cb) => {
+    if (!im.dataset.full) return cb && cb();
+    if (im.dataset.state === "ready") return cb && cb();
+    (im._cbs = im._cbs || []).push(cb);
+    if (im.dataset.state === "loading") return;
+    im.dataset.state = "loading";
+    const pre = new Image();
+    pre.src = im.dataset.full;
+    const done = () => { im.src = pre.src; im.dataset.state = "ready"; fitShift(im); im._cbs.forEach((f) => f && f()); im._cbs = []; };
+    (pre.decode ? pre.decode() : Promise.resolve()).then(done, done);
+  };
+
   const fitShift = (im) => {
     const view = im.parentElement;
     const set = () => { const s = im.offsetHeight - view.offsetHeight; im.style.setProperty("--shift", `-${Math.max(0, s)}px`); im.style.transitionDuration = Math.min(12, Math.max(3, s / 900)) + "s"; };
     im.complete ? set() : im.addEventListener("load", set, { once: true });
   };
-  const fitAll = () => $$(".work__view img").forEach(fitShift);
-  fitAll();
-  addEventListener("resize", fitAll);
+  const fitAll = () => $$(".work__view img").forEach((im) => im.dataset.state === "ready" && fitShift(im));
+  let rz;
+  addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fitAll, 200); }, { passive: true });
 
   /* desktop: the screenshot scrolls while hovered; the lower the cursor, the faster.
      On leave it glides back to the top. */
@@ -121,6 +139,7 @@
     const enter = (card) => {
       if (!st.has(card)) st.set(card, { pos: 0 });
       const im = view(card).querySelector("img");
+      loadFull(im);
       const m = new DOMMatrixReadOnly(getComputedStyle(im).transform);
       st.get(card).pos = -m.m42 || 0;                              /* continue from where the glide-back is */
       im.style.transition = "none";
@@ -140,7 +159,11 @@
   }
 
   /* on touch screens the screenshots scroll by themselves when a card is in view */
-  const pio = !fine ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-play", e.isIntersecting)), { threshold: 0.6 }) : null;
+  const pio = !fine ? new IntersectionObserver((es) => es.forEach((e) => {
+    const card = e.target, im = card.querySelector(".work__view img");
+    if (e.isIntersecting) loadFull(im, () => requestAnimationFrame(() => card.classList.add("is-play")));
+    else card.classList.remove("is-play");
+  }), { threshold: 0.6 }) : null;
   const playAll = () => pio && $$(".work").forEach((el) => pio.observe(el));
   playAll();
 
@@ -168,9 +191,11 @@
   $$("[data-marquee]").forEach((m) => {
     const offset = +m.dataset.marquee || 0;
     const list = [...W.slice(offset), ...W.slice(0, offset)];
-    const html = list.map((w) => `<a class="marquee__item" href="case.html?p=${encodeURIComponent(w.slug)}" data-cursor="Кейс" aria-label="${esc(w.name)}"><img src="${img(w.slug, "hero")}" alt="${esc(w.name)}" loading="lazy" decoding="async"></a>`).join("");
+    const html = list.map((w) => `<a class="marquee__item" href="case.html?p=${encodeURIComponent(w.slug)}" data-cursor="Кейс" aria-label="${esc(w.name)}"><img src="${img(w.slug, "thumb")}" width="720" height="468" alt="${esc(w.name)}" loading="lazy" decoding="async"></a>`).join("");
     m.innerHTML = `<div class="marquee__track">${html}${html}</div>`;
   });
+  const mio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)));
+  $$(".marquee").forEach((m) => mio.observe(m));
 
   /* ---------- case page ---------- */
   const caseRoot = $("[data-case]");
@@ -189,7 +214,7 @@
     set("full", `Сайт ${w.name} — повна сторінка`, "alt"); set("mobile", `Мобільна версія ${w.name}`, "alt");
     set("order", `contact.html?work=${encodeURIComponent(w.name)}`, "href");
     set("done", w.done.map((d, i) => `<li><span>0${i + 1}</span>${esc(d)}</li>`).join(""));
-    const nav = (x, lbl) => `<a href="case.html?p=${encodeURIComponent(x.slug)}"><img src="${img(x.slug, "hero")}" alt="" loading="lazy"><div><small>${lbl}</small><b>${esc(x.name)}</b></div></a>`;
+    const nav = (x, lbl) => `<a href="case.html?p=${encodeURIComponent(x.slug)}"><img src="${img(x.slug, "thumb")}" width="720" height="468" alt="" loading="lazy" decoding="async"><div><small>${lbl}</small><b>${esc(x.name)}</b></div></a>`;
     set("nav", nav(prev, "← Попередній") + nav(next, "Наступний →"));
     const more = $("[data-more]");
     if (more) { more.innerHTML = W.filter((x) => x !== w).sort((a, b) => (b.cat === w.cat) - (a.cat === w.cat)).slice(0, 3).map(card).join(""); fitAll(); playAll(); }
@@ -251,8 +276,13 @@
     let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
     addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; cur.classList.add("is-on"); });
     document.addEventListener("mouseleave", () => cur.classList.remove("is-on"));
-    const loop = () => { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); };
-    loop();
+    let craf = 0;
+    const loop = () => {
+      cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
+      cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      craf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(loop) : 0;
+    };
+    addEventListener("mousemove", () => { if (!craf) craf = requestAnimationFrame(loop); }, { passive: true });
     document.addEventListener("mouseover", (e) => {
       const big = e.target.closest("[data-cursor]");
       const link = e.target.closest("a, button, label, summary, input, select, textarea");
@@ -271,10 +301,16 @@
 
     const stack = $(".stack");
     if (stack) {
+      let tx = 0, ty = 0, traf = 0, onScreen = true;
+      new IntersectionObserver(([e]) => (onScreen = e.isIntersecting)).observe(stack);
       addEventListener("mousemove", (e) => {
-        const rx = (e.clientY / innerHeight - 0.5) * -8, ry = (e.clientX / innerWidth - 0.5) * 10;
-        stack.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-      });
+        if (!onScreen) return;
+        tx = e.clientX; ty = e.clientY;
+        if (!traf) traf = requestAnimationFrame(() => {
+          traf = 0;
+          stack.style.transform = `rotateX(${(ty / innerHeight - 0.5) * -8}deg) rotateY(${(tx / innerWidth - 0.5) * 10}deg)`;
+        });
+      }, { passive: true });
     }
   }
 
@@ -369,6 +405,12 @@
     }, { threshold: 0.6 });
     hio.observe(ba);
   });
+
+  /* off-screen sections render lazily, so re-align a #hash target once the page has settled */
+  if (location.hash.length > 1) {
+    const t = document.getElementById(location.hash.slice(1));
+    if (t) addEventListener("load", () => setTimeout(() => t.scrollIntoView({ block: "start" }), 120));
+  }
 
   /* smooth anchors offset handled by CSS scroll-margin */
   $$("section[id]").forEach((s) => (s.style.scrollMarginTop = "90px"));

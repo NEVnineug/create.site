@@ -493,6 +493,14 @@ h2{font-size:clamp(30px,4vw,50px);margin:16px 0 18px}
   .sec-banner{padding:22px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* performance: no live blur/blend on large surfaces (gradients already give the glow) */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body::before{mix-blend-mode:normal!important;opacity:.035!important}
+.hero .glow,.cta-left::before{filter:none!important}
+.glass{background:linear-gradient(160deg,rgba(22,24,40,.92),rgba(12,13,24,.9))}
+.header::after{background:rgba(5,6,11,.94)!important}
+.orbit,.coin,.track{will-change:transform}
 </style>
 </head>
 <body>
