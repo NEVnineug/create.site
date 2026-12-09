@@ -109,7 +109,7 @@ window.WORKS = [
     done: ["Калькулятор щомісячного платежу", "6 продуктів з SVG-ілюстраціями", "Таблиця «лізинг vs кредит»", "Макет особистого кабінету", "Онлайн-заявка за 1 хвилину"]
   },
   {
-    slug: "orbita-estate", hidden: true, name: "Orbita Estate", cat: "build", concept: true, url: "concepts/orbita-estate/",
+    slug: "orbita-estate", name: "Orbita Estate", cat: "build", concept: true, url: "concepts/orbita-estate/",
     title: "Агентство нерухомості у Львові",
     type: "Сайт з каталогом", city: "Львів", stack: "HTML · CSS · JS",
     task: "Агенції нерухомості конкурують з OLX і DOM.RIA. Сайт агентства має давати те, чого немає на дошках оголошень: довіру, експертизу і зручний підбір.",
