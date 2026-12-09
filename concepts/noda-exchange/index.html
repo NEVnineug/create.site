@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NODA Exchange — обмін USDT, BTC, ETH на готівку в Києві</title>
+<meta name="description" content="OTC-обмін криптовалюти на гривню, долари та євро готівкою в офісі в центрі Києва або на картку. Фіксований курс, суми від $1 000, підтримка 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060b;
+  --bg-2:#0a0c16;
+  --panel:rgba(255,255,255,.035);
+  --panel-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --text:#eef0ff;
+  --muted:#9aa0bd;
+  --dim:#6a7090;
+  --violet:#7b5cff;
+  --violet-2:#a58bff;
+  --cyan:#22e1ff;
+  --lime:#c4ff4d;
+  --green:#3ddc97;
+  --red:#ff5d7a;
+  --grad:linear-gradient(100deg,#7b5cff 0%,#4f7dff 45%,#22e1ff 100%);
+  --radius:22px;
+  --display:"Unbounded",system-ui,sans-serif;
+  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* global textures */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grid-bg{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 80%)}
+
+/* type */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--grad)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(30px,4vw,50px);margin:16px 0 18px}
+.lead{color:var(--muted);font-size:18px;max-width:620px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec{padding:120px 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head .lead{max-width:460px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 40px -10px rgba(91,110,255,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(60,170,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--line-2);backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.btn-sm{height:42px;padding:0 18px;border-radius:12px;font-size:14px}
+
+/* glass */
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 80px -40px rgba(0,0,0,.8)}
+.g-border{position:relative}
+.g-border::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(123,92,255,.9),rgba(255,255,255,.06) 35%,rgba(255,255,255,.04) 65%,rgba(34,225,255,.8));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:50;transition:background .3s}
+.header::after{content:"";position:absolute;inset:0;background:rgba(5,6,11,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:-1}
+.nav{display:flex;align-items:center;height:76px;gap:36px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:.02em}
+.logo small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.28em;color:var(--muted);font-weight:400;margin-top:2px}
+.logo-txt{line-height:1}
+.menu{display:flex;gap:30px;margin-left:12px}
+.menu a{font-size:15px;color:#c4c8e2;position:relative;transition:color .2s}
+.menu a:hover{color:#fff}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1px;background:var(--grad);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.menu a:hover::after{transform:scaleX(1)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.tg-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line-2);font-size:14px;color:#d6daf2;transition:.2s}
+.tg-btn:hover{border-color:var(--cyan);color:#fff}
+.tg-btn svg{width:18px;height:18px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);position:relative}
+.burger span{position:absolute;left:12px;right:12px;height:1.6px;background:#fff;border-radius:2px;transition:.3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.nav-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+.nav-open .burger span:nth-child(2){opacity:0}
+.nav-open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.mobile-menu{display:none}
+
+/* HERO */
+.hero{position:relative;padding:64px 0 90px;overflow:hidden}
+.hero .glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.hero .glow.a{width:620px;height:620px;background:radial-gradient(circle,rgba(123,92,255,.55),transparent 65%);top:-160px;right:4%}
+.hero .glow.b{width:520px;height:520px;background:radial-gradient(circle,rgba(34,225,255,.32),transparent 65%);bottom:-200px;right:28%}
+.hero .glow.c{width:420px;height:420px;background:radial-gradient(circle,rgba(123,92,255,.25),transparent 65%);top:10%;left:-200px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--line-2);font-size:13.5px;color:#cfd3ee}
+.pill b{font-weight:600;color:#0a0b14;background:var(--lime);border-radius:99px;padding:3px 9px;font-size:11.5px;letter-spacing:.04em}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:ping 2s infinite;flex:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,220,151,.6)}80%,100%{box-shadow:0 0 0 9px rgba(61,220,151,0)}}
+.hero h1{font-size:clamp(34px,4.6vw,62px);margin:26px 0 24px;line-height:1.06}
+.hero h1 .grad-text{display:inline}
+.hero p.lead{font-size:19px;max-width:560px}
+.hero-ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:54px;border-top:1px solid var(--line);max-width:600px}
+.stat{padding:22px 18px 0 0}
+.stat + .stat{padding-left:22px;border-left:1px solid var(--line)}
+.stat .n{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:-.02em}
+.stat .n span{color:var(--cyan)}
+.stat .l{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.4}
+
+/* visual stage */
+.stage{position:relative;min-height:600px;display:flex;align-items:center;justify-content:center}
+.orbit{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(255,255,255,.08);transform:translate(-50%,-50%)}
+.orbit.o1{width:560px;height:560px}
+.orbit.o2{width:720px;height:720px;border-style:dashed;border-color:rgba(123,92,255,.22);animation:spin 80s linear infinite}
+.orbit.o3{width:420px;height:420px;border-color:rgba(34,225,255,.14)}
+.orbit .sat{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px 3px rgba(34,225,255,.8);top:-4px;left:50%}
+.orbit.o1{animation:spin 40s linear infinite}
+.orbit.o3 .sat{background:var(--violet-2);box-shadow:0 0 14px 3px rgba(123,92,255,.9);top:auto;bottom:-4px}
+.orbit.o3{animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+/* coins */
+.coin{position:absolute;border-radius:50%;z-index:1;animation:float 7s ease-in-out infinite}
+.coin .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;transform:perspective(700px) rotateY(var(--ry,-22deg)) rotateX(var(--rx,14deg))}
+.coin .face svg{width:46%;height:46%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.coin .face::after{content:"";position:absolute;inset:7%;border-radius:50%;border:1.5px solid rgba(255,255,255,.28);box-shadow:inset 0 0 18px rgba(0,0,0,.25)}
+.coin.usdt .face{background:radial-gradient(circle at 32% 28%,#8ff2c9 0%,#2bbf8c 32%,#14805d 70%,#0b4f3a 100%);
+  box-shadow:1px 2px 0 #0d6b4d,2px 4px 0 #0c6247,3px 6px 0 #0a5840,4px 8px 0 #094e39,5px 10px 0 #084532,0 30px 60px -10px rgba(38,191,140,.55)}
+.coin.btc .face{background:radial-gradient(circle at 32% 28%,#ffe0a3 0%,#ffae3b 30%,#f2841a 65%,#a64f06 100%);
+  box-shadow:1px 2px 0 #c0620b,2px 4px 0 #b25a09,3px 6px 0 #a35208,4px 8px 0 #934907,5px 10px 0 #844106,0 30px 60px -10px rgba(247,147,26,.55)}
+.coin.eth .face{background:radial-gradient(circle at 32% 28%,#d5ccff 0%,#8f7bff 32%,#5a43d9 66%,#2e1f86 100%);
+  box-shadow:1px 2px 0 #4532b8,2px 4px 0 #3f2daa,3px 6px 0 #38289b,4px 8px 0 #32228c,5px 10px 0 #2c1e7e,0 30px 60px -10px rgba(123,92,255,.6)}
+.coin.c1{width:150px;height:150px;top:20px;left:-30px;--ry:24deg;--rx:12deg;z-index:3;animation-delay:-1s}
+.coin.c2{width:120px;height:120px;bottom:30px;right:-28px;--ry:-28deg;--rx:-10deg;z-index:3;animation-delay:-3s}
+.coin.c3{width:84px;height:84px;top:-10px;right:30px;--ry:-30deg;--rx:20deg;animation-delay:-5s;z-index:3}
+.coin.c4{width:56px;height:56px;bottom:-6px;left:30px;--ry:30deg;animation-delay:-2s;z-index:3;opacity:.85;filter:blur(1px)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(4deg)}}
+
+/* WIDGET */
+.widget{position:relative;z-index:2;width:100%;max-width:440px;padding:24px;border-radius:26px;background:linear-gradient(160deg,rgba(24,26,44,.78),rgba(10,12,22,.82))}
+.w-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.w-top h3{font-size:17px;font-weight:600}
+.w-upd{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.seg button{height:38px;border-radius:9px;font-size:13.5px;color:var(--muted);font-weight:500;transition:.2s}
+.seg button.on{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.field{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:border-color .2s}
+.field:focus-within{border-color:rgba(123,92,255,.6)}
+.field-top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.field-row{display:flex;align-items:center;gap:12px}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;font-family:var(--display);font-size:28px;font-weight:500;letter-spacing:-.02em}
+.field input[readonly]{color:#fff}
+.cur{position:relative;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid var(--line-2);border-radius:99px;padding:6px 30px 6px 6px;flex:none}
+.cur select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.cur .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.cur .ic svg{width:60%;height:60%}
+.cur b{font-weight:600;font-size:15px}
+.cur::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:1.5px solid #aab;border-bottom:1.5px solid #aab;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.ic.usdt{background:linear-gradient(145deg,#3fd6a0,#14805d)}
+.ic.btc{background:linear-gradient(145deg,#ffb444,#d9700b)}
+.ic.eth{background:linear-gradient(145deg,#9d8bff,#4a36c4)}
+.ic.uah{background:linear-gradient(145deg,#4aa3ff,#f5c83a)}
+.ic.usd{background:linear-gradient(145deg,#3a8a5c,#1e5a3a)}
+.ic.eur{background:linear-gradient(145deg,#3a59d1,#1d2f80)}
+.ic .tx{font-family:var(--display);font-size:13px;font-weight:600;color:#fff}
+.swap-wrap{display:flex;justify-content:center;height:12px;position:relative;z-index:2}
+.swap{width:42px;height:42px;border-radius:12px;margin-top:-15px;background:#12142a;border:1px solid var(--line-2);display:grid;place-items:center;transition:transform .35s,border-color .2s;box-shadow:0 8px 20px -6px rgba(0,0,0,.8)}
+.swap:hover{transform:rotate(180deg);border-color:var(--cyan)}
+.swap svg{width:18px;height:18px}
+.w-meta{margin:16px 2px 18px;display:grid;gap:9px;font-size:13.5px}
+.w-meta div{display:flex;justify-content:space-between;color:var(--muted)}
+.w-meta b{color:#e8eaff;font-weight:500;font-family:var(--mono);font-size:13px}
+.w-meta .ok{color:var(--green)}
+.w-btn{width:100%;height:56px;font-size:16px}
+.w-btn.fixed{background:linear-gradient(100deg,#1f8f63,#3ddc97);box-shadow:0 10px 40px -10px rgba(61,220,151,.7)}
+.w-note{margin-top:12px;font-size:12.5px;color:var(--dim);text-align:center;min-height:18px}
+.w-note.warn{color:#ffb86b}
+.w-badge{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;font-size:13px;background:rgba(14,16,30,.8);border:1px solid var(--line-2);backdrop-filter:blur(12px);box-shadow:0 20px 40px -20px #000;animation:float 8s ease-in-out infinite}
+.w-badge .i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(61,220,151,.14);color:var(--green)}
+.w-badge .i svg{width:16px;height:16px}
+.w-badge small{display:block;color:var(--muted);font-size:11.5px}
+.w-badge.b1{left:-56px;bottom:120px;animation-delay:-2s}
+.w-badge.b2{right:-40px;top:70px;animation-delay:-4s}
+.w-badge.b2 .i{background:rgba(123,92,255,.18);color:var(--violet-2)}
+
+/* TICKER */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(123,92,255,.08),rgba(34,225,255,.06));overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.track{display:flex;width:max-content;animation:tick 42s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.t-item{display:flex;align-items:center;gap:12px;padding:20px 34px;border-right:1px solid var(--line);font-family:var(--mono);font-size:14px;white-space:nowrap}
+.t-item .p{color:#fff;font-weight:600}
+.t-item .v{color:#cdd2f0}
+.up{color:var(--green)}.down{color:var(--red)}
+
+/* RATES */
+.rates-wrap{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:start}
+.table{padding:8px;overflow:hidden}
+.tr{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr 1.1fr 120px;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;transition:background .2s}
+.tr:not(.th):hover{background:rgba(255,255,255,.04)}
+.tr + .tr{border-top:1px solid rgba(255,255,255,.05)}
+.th{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-top:14px;padding-bottom:14px}
+.pair{display:flex;align-items:center;gap:12px}
+.pair .icons{display:flex}
+.pair .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid #0d0f1c}
+.pair .ic + .ic{margin-left:-10px}
+.pair .ic svg{width:58%;height:58%}
+.pair b{font-weight:600;font-size:15.5px;display:block}
+.pair small{color:var(--dim);font-size:12.5px}
+.num{font-family:var(--mono);font-size:15px;color:#f2f3ff}
+.chg{font-family:var(--mono);font-size:13.5px;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:8px;width:max-content}
+.chg.up{background:rgba(61,220,151,.1)}.chg.down{background:rgba(255,93,122,.1)}
+.spark{width:120px;height:36px}
+.tr .btn-sm{height:38px;padding:0 14px;font-size:13px;border-radius:10px}
+.lbl-m{display:none}
+.rates-side{display:grid;gap:24px}
+.side-card{padding:26px}
+.side-card h3{font-size:18px;margin-bottom:10px}
+.side-card p{color:var(--muted);font-size:14.5px}
+.big-num{font-family:var(--display);font-size:42px;font-weight:600;letter-spacing:-.03em;margin:14px 0 4px}
+.mini-chart{margin-top:16px;height:90px;width:100%}
+.timer-ring{display:flex;align-items:center;gap:16px;margin-top:18px}
+.timer-ring svg{width:64px;height:64px;flex:none}
+.timer-ring b{font-family:var(--mono);font-size:22px;display:block}
+.timer-ring span{color:var(--muted);font-size:13px}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:56px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(123,92,255,.7),rgba(34,225,255,.7),transparent);box-shadow:0 0 12px rgba(34,225,255,.6)}
+.step{padding:28px 24px 30px;position:relative;transition:transform .3s,border-color .3s}
+.step:hover{transform:translateY(-6px);border-color:rgba(123,92,255,.45)}
+.step .num-badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#0d0f1f;border:1px solid var(--line-2);position:relative;margin-bottom:28px;box-shadow:0 0 0 6px var(--bg)}
+.step .num-badge svg{width:24px;height:24px}
+.step .k{position:absolute;top:26px;right:24px;font-family:var(--mono);font-size:13px;color:var(--dim)}
+.step h3{font-size:19px;margin-bottom:12px;line-height:1.25}
+.step p{color:var(--muted);font-size:14.5px}
+.step .time{margin-top:20px;display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--cyan);padding:6px 10px;border-radius:8px;background:rgba(34,225,255,.07);border:1px solid rgba(34,225,255,.18)}
+
+/* BUSINESS */
+.biz{background:radial-gradient(ellipse 60% 50% at 85% 50%,rgba(123,92,255,.14),transparent 70%)}
+.biz-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.feat-list{display:grid;gap:14px;margin:34px 0 36px}
+.feat{display:flex;gap:16px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.feat .fi{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,rgba(123,92,255,.25),rgba(34,225,255,.12));border:1px solid rgba(123,92,255,.35)}
+.feat .fi svg{width:20px;height:20px}
+.feat b{display:block;font-weight:600;margin-bottom:3px}
+.feat span{color:var(--muted);font-size:14.5px}
+.dash{padding:0;overflow:hidden;border-radius:24px;background:linear-gradient(160deg,rgba(20,22,40,.9),rgba(9,10,20,.95))}
+.dash-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dash-bar i{width:10px;height:10px;border-radius:50%;background:#2a2d45}
+.dash-bar i:first-child{background:#ff5f57}.dash-bar i:nth-child(2){background:#febc2e}.dash-bar i:nth-child(3){background:#28c840}
+.dash-bar .url{margin-left:14px;flex:1;max-width:320px;height:26px;border-radius:8px;background:rgba(255,255,255,.05);font-family:var(--mono);font-size:11.5px;color:var(--dim);display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.dash-body{display:grid;grid-template-columns:58px 1fr}
+.dash-side{border-right:1px solid var(--line);padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.dash-side span{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--dim)}
+.dash-side span.on{background:rgba(123,92,255,.2);color:#fff}
+.dash-side svg{width:17px;height:17px}
+.dash-main{padding:20px;min-width:0}
+.dash-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}
+.dash-h b{font-family:var(--display);font-size:16px;font-weight:500}
+.dash-h small{color:var(--dim);font-size:12px;display:block;font-family:var(--body)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.kpi{padding:14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.kpi small{color:var(--muted);font-size:12px}
+.kpi b{display:block;font-family:var(--display);font-size:21px;font-weight:600;margin:4px 0 2px;letter-spacing:-.02em}
+.kpi em{font-style:normal;font-family:var(--mono);font-size:11.5px}
+.chart-card{padding:14px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--line);margin-bottom:14px}
+.chart-card .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.chart-card .legend{display:flex;gap:14px}
+.chart-card .legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-card .legend i{width:8px;height:8px;border-radius:2px}
+.payouts{border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.po{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:10px;align-items:center;padding:11px 14px;font-size:13px}
+.po + .po{border-top:1px solid rgba(255,255,255,.05)}
+.po.h{background:rgba(255,255,255,.03);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.po .who{display:flex;align-items:center;gap:10px;min-width:0}
+.po .av{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:11px;flex:none}
+.po .who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.po .mono{font-family:var(--mono);font-size:12.5px}
+.status{font-size:11.5px;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.status.done{background:rgba(61,220,151,.12);color:var(--green)}
+.status.wait{background:rgba(255,184,107,.12);color:#ffb86b}
+.status.proc{background:rgba(34,225,255,.12);color:var(--cyan)}
+
+/* SECURITY */
+.sec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sc{padding:30px 26px;position:relative;overflow:hidden;transition:transform .3s}
+.sc:hover{transform:translateY(-6px)}
+.sc::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:-80px;top:-80px;background:radial-gradient(circle,rgba(123,92,255,.25),transparent 70%)}
+.sc:nth-child(even)::after{background:radial-gradient(circle,rgba(34,225,255,.2),transparent 70%)}
+.sc .ico{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;margin-bottom:30px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line-2);position:relative;z-index:1}
+.sc .ico svg{width:30px;height:30px}
+.sc h3{font-size:18px;margin-bottom:12px;line-height:1.3}
+.sc p{color:var(--muted);font-size:14.5px}
+.sc ul{list-style:none;margin-top:18px;display:grid;gap:8px}
+.sc li{font-size:13.5px;color:#c9cde6;display:flex;gap:8px;align-items:flex-start}
+.sc li::before{content:"";width:6px;height:6px;margin-top:8px;border-radius:2px;background:var(--cyan);flex:none;box-shadow:0 0 8px var(--cyan)}
+.sec-banner{margin-top:20px;padding:26px 30px;display:flex;align-items:center;gap:30px;justify-content:space-between;flex-wrap:wrap}
+.sec-banner .t{display:flex;gap:18px;align-items:center}
+.sec-banner .t svg{width:46px;height:46px;flex:none}
+.sec-banner b{font-family:var(--display);font-weight:500;font-size:18px;display:block}
+.sec-banner span{color:var(--muted);font-size:14.5px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;padding:8px 12px;border-radius:10px;border:1px solid var(--line-2);color:#cfd3ee;background:rgba(255,255,255,.03)}
+
+/* REVIEWS */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rv{padding:28px}
+.rv .stars{display:flex;gap:3px;color:var(--lime);margin-bottom:16px}
+.rv .stars svg{width:16px;height:16px}
+.rv p{color:#d6d9f0;font-size:15.5px;line-height:1.6}
+.rv .au{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.rv .au .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:600;font-family:var(--display);font-size:14px}
+.rv .au b{display:block;font-size:14.5px}
+.rv .au small{color:var(--dim);font-size:12.5px}
+
+/* OFFICE */
+.office{display:grid;grid-template-columns:420px 1fr;gap:24px}
+.office-info{padding:34px;display:flex;flex-direction:column}
+.office-info h3{font-size:24px;margin:14px 0 10px}
+.office-info > p{color:var(--muted);font-size:15px}
+.info-rows{display:grid;gap:0;margin:26px 0;border-top:1px solid var(--line)}
+.info-row{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.info-row .ii{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.info-row .ii svg{width:18px;height:18px}
+.info-row small{color:var(--dim);font-size:12.5px;display:block}
+.info-row b{font-weight:500;font-size:15.5px}
+.office-info .btns{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.office-info .btns .btn{flex:1}
+.map{position:relative;overflow:hidden;min-height:520px;border-radius:var(--radius);border:1px solid var(--line);background:#070912}
+.map svg.m{position:absolute;inset:0;width:100%;height:100%}
+.map-card{position:absolute;left:24px;bottom:24px;padding:16px 18px;border-radius:16px;display:flex;gap:14px;align-items:center;max-width:calc(100% - 48px)}
+.map-card .ii{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--grad);flex:none}
+.map-card .ii svg{width:22px;height:22px}
+.map-card b{display:block;font-size:15px}
+.map-card small{color:var(--muted);font-size:13px}
+.map-tag{position:absolute;right:20px;top:20px;font-family:var(--mono);font-size:11.5px;color:var(--muted);padding:7px 11px;border-radius:9px;background:rgba(5,6,11,.7);border:1px solid var(--line)}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.faq-aside .help{margin-top:34px;padding:26px}
+.faq-aside .help b{font-family:var(--display);font-weight:500;font-size:17px;display:block;margin-bottom:6px}
+.faq-aside .help p{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.faq{display:grid;gap:12px}
+.faq details{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025);transition:border-color .25s,background .25s}
+.faq details[open]{border-color:rgba(123,92,255,.4);background:linear-gradient(160deg,rgba(123,92,255,.08),rgba(34,225,255,.03))}
+.faq summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;justify-content:space-between;gap:20px;align-items:center;font-weight:600;font-size:16.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:30px;height:30px;border-radius:9px;border:1px solid var(--line-2);flex:none;position:relative;transition:transform .3s}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.6px;background:#fff;transform:translate(-50%,-50%)}
+.faq summary .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.faq details[open] .pm{background:var(--grad);border-color:transparent}
+.faq details[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .ans{padding:0 24px 22px;color:var(--muted);font-size:15px;max-width:640px}
+
+/* CTA FORM */
+.cta{padding:0;overflow:hidden;border-radius:30px;background:linear-gradient(150deg,rgba(30,26,70,.85),rgba(8,10,22,.92))}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.cta-left{padding:56px;position:relative;overflow:hidden}
+.cta-left::before{content:"";position:absolute;width:520px;height:520px;left:-160px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(123,92,255,.5),transparent 65%);filter:blur(20px)}
+.cta-left > *{position:relative}
+.cta-left h2{font-size:clamp(28px,3.4vw,44px)}
+.cta-left .lead{font-size:17px}
+.cta-points{margin-top:30px;display:grid;gap:12px}
+.cta-points div{display:flex;gap:12px;align-items:center;color:#d5d8f0;font-size:15px}
+.cta-points svg{width:20px;height:20px;flex:none;color:var(--lime)}
+.cta-right{padding:56px;border-left:1px solid var(--line);background:rgba(0,0,0,.18)}
+.form{display:grid;gap:14px}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inp{display:block}
+.inp span{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+.inp input,.inp select{width:100%;height:54px;border-radius:14px;border:1px solid var(--line-2);background:rgba(0,0,0,.3);padding:0 16px;outline:0;font-size:15.5px;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.inp select{background-image:linear-gradient(45deg,transparent 50%,#aab 50%),linear-gradient(135deg,#aab 50%,transparent 50%);background-position:calc(100% - 22px) 24px,calc(100% - 17px) 24px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.inp select option{background:#11132a}
+.inp input:focus,.inp select:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(123,92,255,.18)}
+.inp input::placeholder{color:#5c627f}
+.form .btn{height:58px;margin-top:6px;font-size:16px}
+.form-note{font-size:12.5px;color:var(--dim);text-align:center}
+.form-ok{display:none;padding:16px;border-radius:14px;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3);color:var(--green);font-size:14.5px;text-align:center}
+.form.sent .form-ok{display:block}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--line);margin-top:120px;padding:70px 0 34px;position:relative;overflow:hidden}
+.footer::before{content:"";position:absolute;left:50%;top:-1px;width:60%;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--violet),var(--cyan),transparent)}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+.f-grid p{color:var(--muted);font-size:14.5px;margin-top:18px;max-width:320px}
+.f-grid h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:18px;font-weight:500}
+.f-grid ul{list-style:none;display:grid;gap:11px}
+.f-grid li a,.f-grid li{color:#c9cde6;font-size:14.5px}
+.f-grid li a:hover{color:#fff}
+.f-big{font-family:var(--display);font-weight:700;font-size:clamp(60px,15vw,210px);letter-spacing:-.04em;line-height:.85;margin:64px 0 34px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.f-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.f-bottom .concept{color:#8d93b3}
+
+/* RESPONSIVE */
+@media (max-width:1180px){
+  .menu{gap:22px}
+  .tg-btn span{display:none}
+  .w-badge.b1{left:-20px}.w-badge.b2{right:-10px}
+  .tr{grid-template-columns:1.5fr 1fr 1fr .8fr 120px}
+  .tr .act{display:none}
+  .sec-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:1024px){
+  .menu,.tg-btn,.nav-right .btn{display:none}
+  .burger{display:block}
+  .mobile-menu{display:block;position:fixed;inset:76px 0 auto 0;background:rgba(6,7,14,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:16px 24px 28px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s;z-index:49}
+  .nav-open .mobile-menu{transform:none;opacity:1;visibility:visible}
+  .mobile-menu a.l{display:block;padding:15px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-size:19px;font-weight:500}
+  .mobile-menu .mm-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero{padding-top:40px}
+  .stage{min-height:auto;padding:60px 0 50px}
+  .rates-wrap{grid-template-columns:1fr}
+  .rates-side{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .steps::before{display:none}
+  .biz-grid,.faq-grid{grid-template-columns:1fr;gap:44px}
+  .office{grid-template-columns:1fr}
+  .reviews{grid-template-columns:1fr 1fr}
+  .reviews .rv:last-child{grid-column:span 2}
+  .cta-grid{grid-template-columns:1fr}
+  .cta-right{border-left:0;border-top:1px solid var(--line)}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .sec{padding:84px 0}
+  .wrap{padding:0 18px}
+  .nav{height:66px}
+  .mobile-menu{inset:66px 0 auto 0}
+  .hero h1{font-size:33px}
+  .hero p.lead{font-size:16.5px}
+  .hero-ctas .btn{flex:1}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .stat .n{font-size:22px}
+  .stat .l{font-size:12px}
+  .stat + .stat{padding-left:12px}
+  .stat{padding-right:8px}
+  .stage{padding:44px 0 36px}
+  .orbit.o1{width:380px;height:380px}.orbit.o2{width:470px;height:470px}.orbit.o3{width:300px;height:300px}
+  .coin.c1{width:92px;height:92px;left:-14px;top:0}
+  .coin.c2{width:78px;height:78px;right:-12px;bottom:6px}
+  .coin.c3{width:56px;height:56px;right:14px;top:4px}
+  .coin.c4{display:none}
+  .w-badge{display:none}
+  .widget{padding:18px}
+  .field input{font-size:24px}
+  .t-item{padding:16px 22px;font-size:13px}
+  .th{display:none}
+  .table{padding:6px}
+  .tr{grid-template-columns:1fr auto;grid-template-areas:"pair spark" "buy sell" "chg act";row-gap:14px;padding:18px 14px}
+  .tr .c-pair{grid-area:pair}.tr .c-buy{grid-area:buy}.tr .c-sell{grid-area:sell;text-align:right}.tr .c-chg{grid-area:chg}.tr .c-spark{grid-area:spark;justify-self:end}
+  .tr .act{display:block;grid-area:act;justify-self:end}
+  .spark{width:96px;height:32px}
+  .lbl-m{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+  .rates-side{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .sec-grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis .kpi:last-child{display:none}
+  .dash-body{grid-template-columns:1fr}
+  .dash-side{display:none}
+  .dash-main{padding:14px}
+  .po{grid-template-columns:1.4fr 1fr auto}
+  .po .c-date{display:none}
+  .reviews{grid-template-columns:1fr}
+  .reviews .rv:last-child{grid-column:auto}
+  .office-info{padding:26px}
+  .map{min-height:400px}
+  .cta-left,.cta-right{padding:30px 22px}
+  .form .row2{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr;gap:34px}
+  .footer{margin-top:84px}
+  .sec-head{margin-bottom:40px}
+  .sec-banner{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b6cff"/><stop offset="1" stop-color="#22e1ff"/></linearGradient>
+    <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7b5cff"/><stop offset="1" stop-color="#22e1ff"/></linearGradient>
+  </defs>
+  <symbol id="s-usdt" viewBox="0 0 32 32"><path fill="#fff" d="M7.5 7h17v4.8h-6.1V27h-4.8V11.8H7.5z"/><ellipse cx="16" cy="15.6" rx="9.4" ry="2.7" fill="none" stroke="#fff" stroke-width="1.9"/></symbol>
+  <symbol id="s-btc" viewBox="0 0 32 32"><g transform="rotate(12 16 16)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 8.2h6.6a3.9 3.9 0 0 1 0 7.8H11zM11 16h7.8a4.2 4.2 0 0 1 0 8.4H11zM11 8.2v16.2M8.6 8.2H11M8.6 24.4H11M13.8 5.2v3M17.6 5.2v3M13.8 24.4v2.9M17.6 24.4v2.9"/></g></symbol>
+  <symbol id="s-eth" viewBox="0 0 32 32"><path fill="#fff" fill-opacity=".95" d="M16 3l8.2 13.4L16 21.2 7.8 16.4z"/><path fill="#fff" fill-opacity=".55" d="M16 3v18.2l8.2-4.8z"/><path fill="#fff" fill-opacity=".95" d="M16 22.8l8.2-4.8L16 29.4 7.8 18z"/><path fill="#fff" fill-opacity=".55" d="M16 22.8v6.6l8.2-11.4z"/></symbol>
+  <symbol id="s-logo" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="#0d0f1f" stroke="url(#lg)" stroke-width="1.5"/><path d="M12 28V12l16 16V12" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="#8b6cff"/><circle cx="28" cy="28" r="3.2" fill="#22e1ff"/><circle cx="12" cy="28" r="2.2" fill="#0d0f1f" stroke="#a58bff" stroke-width="1.6"/><circle cx="28" cy="12" r="2.2" fill="#0d0f1f" stroke="#5fd8ff" stroke-width="1.6"/></symbol>
+  <symbol id="s-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM9 14.1l9.1-5.8c.4-.3.8-.1.5.2l-7.8 7-.3 3.3z"/></symbol>
+  <symbol id="s-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+</svg>
+
+<header class="header" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="NODA Exchange">
+      <svg width="40" height="40"><use href="#s-logo"/></svg>
+      <span class="logo-txt">NODA<small>EXCHANGE · KYIV</small></span>
+    </a>
+    <nav class="menu">
+      <a href="#exchange">Обмін</a>
+      <a href="#rates">Курси</a>
+      <a href="#business">Для бізнесу</a>
+      <a href="#how">Як це працює</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="nav-right">
+      <a class="tg-btn" href="#contacts"><svg><use href="#s-tg"/></svg><span>@noda_exchange_demo</span></a>
+      <a class="btn btn-primary btn-sm" href="#exchange">Обміняти</a>
+      <button class="burger" aria-label="Меню" id="burger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mmenu">
+    <a class="l" href="#exchange">Обмін</a>
+    <a class="l" href="#rates">Курси</a>
+    <a class="l" href="#business">Для бізнесу</a>
+    <a class="l" href="#how">Як це працює</a>
+    <a class="l" href="#contacts">Контакти</a>
+    <div class="mm-btns">
+      <a class="btn btn-ghost" href="#contacts"><svg width="18" height="18"><use href="#s-tg"/></svg>Telegram</a>
+      <a class="btn btn-primary" href="#exchange">Обміняти</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><b>OTC</b><span class="live-dot"></span>Офіс у центрі Києва · працюємо 24/7</span>
+      <h1>Обмін криптовалюти на готівку — <span class="grad-text">швидко, без ризику,</span> за фіксованим курсом</h1>
+      <p class="lead">USDT, BTC та ETH на гривню, долари чи євро — готівкою в захищеному офісі або на картку будь-якого українського банку. Курс фіксуємо в момент заявки, суми від $1 000 без верхньої межі.</p>
+      <div class="hero-ctas">
+        <a href="#exchange" class="btn btn-primary">Розрахувати обмін <svg width="18" height="18"><use href="#s-arrow"/></svg></a>
+        <a href="#contacts" class="btn btn-ghost"><svg width="18" height="18"><use href="#s-tg"/></svg>Написати менеджеру</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">$480<span>M+</span></div><div class="l">обміняно для клієнтів з 2019 року</div></div>
+        <div class="stat"><div class="n">15<span> хв</span></div><div class="l">середній час угоди в офісі</div></div>
+        <div class="stat"><div class="n">0<span>%</span></div><div class="l">прихованих комісій — лише спред у курсі</div></div>
+      </div>
+    </div>
+
+    <div class="stage" id="exchange">
+      <div class="orbit o2"></div>
+      <div class="orbit o1"><span class="sat"></span></div>
+      <div class="orbit o3"><span class="sat"></span></div>
+
+      <div class="coin usdt c1"><div class="face"><svg><use href="#s-usdt"/></svg></div></div>
+      <div class="coin btc c2"><div class="face"><svg><use href="#s-btc"/></svg></div></div>
+      <div class="coin eth c3"><div class="face"><svg><use href="#s-eth"/></svg></div></div>
+      <div class="coin usdt c4"><div class="face"><svg><use href="#s-usdt"/></svg></div></div>
+
+      <div class="w-badge b1"><span class="i"><svg><use href="#s-check"/></svg></span><div>Угоду завершено<small>25 000 USDT → 1 036 250 ₴</small></div></div>
+      <div class="w-badge b2"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div>Курс зафіксовано<small>на 30 хвилин</small></div></div>
+
+      <form class="widget glass g-border" id="calc" onsubmit="return false">
+        <div class="w-top">
+          <h3>Калькулятор обміну</h3>
+          <span class="w-upd"><span class="live-dot"></span><span id="upd">оновлено щойно</span></span>
+        </div>
+        <div class="seg" id="seg">
+          <button type="button" class="on" data-m="cash">Готівка в офісі</button>
+          <button type="button" data-m="card">На картку</button>
+        </div>
+        <div class="field">
+          <div class="field-top"><span>Віддаю</span><span id="giveHint">≈ $10 000</span></div>
+          <div class="field-row">
+            <input id="amt" inputmode="decimal" value="10 000" aria-label="Сума">
+            <label class="cur"><span class="ic usdt" id="giveIc"><svg><use href="#s-usdt"/></svg></span><b id="giveTx">USDT</b>
+              <select id="give" aria-label="Валюта, яку віддаю">
+                <option value="USDT" selected>USDT</option><option value="BTC">BTC</option><option value="ETH">ETH</option>
+                <option value="UAH">UAH</option><option value="USD">USD</option><option value="EUR">EUR</option>
+              </select></label>
+          </div>
+        </div>
+        <div class="swap-wrap"><button type="button" class="swap" id="swap" aria-label="Поміняти напрям"><svg viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg></button></div>
+        <div class="field" style="margin-top:-3px">
+          <div class="field-top"><span>Отримую</span><span id="getHint">готівкою в офісі</span></div>
+          <div class="field-row">
+            <input id="out" readonly value="413 870" aria-label="Отримаю">
+            <label class="cur"><span class="ic uah" id="getIc"><span class="tx">₴</span></span><b id="getTx">UAH</b>
+              <select id="get" aria-label="Валюта, яку отримую">
+                <option value="UAH" selected>UAH</option><option value="USD">USD</option><option value="EUR">EUR</option>
+                <option value="USDT">USDT</option><option value="BTC">BTC</option><option value="ETH">ETH</option>
+              </select></label>
+          </div>
+        </div>
+        <div class="w-meta">
+          <div><span>Курс</span><b id="rateTx">1 USDT = 41.39 UAH</b></div>
+          <div><span>Комісія сервісу</span><b class="ok">0 ₴</b></div>
+          <div><span>Фіксація курсу</span><b>30 хв</b></div>
+        </div>
+        <button type="button" class="btn btn-primary w-btn" id="fix"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Зафіксувати курс</span></button>
+        <div class="w-note" id="note">Мінімальна сума угоди — еквівалент $1 000</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-label="Курси">
+  <div class="track" id="track"></div>
+</div>
+
+<!-- RATES -->
+<section class="sec" id="rates">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Курси на сьогодні</span>
+        <h2>Чесний курс без<br><span class="grad-text">дрібного шрифту</span></h2>
+      </div>
+      <p class="lead">Ціна формується з біржових котирувань у реальному часі. Для сум від $50 000 — індивідуальний курс, нижчий за табличний.</p>
+    </div>
+    <div class="rates-wrap">
+      <div class="table glass">
+        <div class="tr th"><span>Пара</span><span>Купуємо</span><span>Продаємо</span><span>24 год</span><span>Тренд, 7 днів</span><span></span></div>
+        <div id="rows"></div>
+      </div>
+      <div class="rates-side">
+        <div class="side-card glass g-border">
+          <span class="eyebrow">Обсяг за добу</span>
+          <div class="big-num">$2.84M</div>
+          <p>Ліквідність на власному балансі — великі угоди без очікування контрагента.</p>
+          <svg class="mini-chart" viewBox="0 0 300 90" preserveAspectRatio="none">
+            <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22e1ff" stop-opacity=".35"/><stop offset="1" stop-color="#22e1ff" stop-opacity="0"/></linearGradient></defs>
+            <g fill="url(#lg2)" opacity=".85">
+              <rect x="4" y="52" width="14" height="38" rx="3"/><rect x="24" y="44" width="14" height="46" rx="3"/><rect x="44" y="58" width="14" height="32" rx="3"/><rect x="64" y="36" width="14" height="54" rx="3"/><rect x="84" y="40" width="14" height="50" rx="3"/><rect x="104" y="28" width="14" height="62" rx="3"/><rect x="124" y="46" width="14" height="44" rx="3"/><rect x="144" y="30" width="14" height="60" rx="3"/><rect x="164" y="20" width="14" height="70" rx="3"/><rect x="184" y="34" width="14" height="56" rx="3"/><rect x="204" y="16" width="14" height="74" rx="3"/><rect x="224" y="26" width="14" height="64" rx="3"/><rect x="244" y="10" width="14" height="80" rx="3"/><rect x="264" y="18" width="14" height="72" rx="3"/><rect x="284" y="6" width="14" height="84" rx="3" fill="#c4ff4d"/>
+            </g>
+          </svg>
+        </div>
+        <div class="side-card glass">
+          <h3>Курс, який не зміниться</h3>
+          <p>Після підтвердження заявки ціна закріплюється за вами — навіть якщо ринок рухається, поки ви їдете до офісу.</p>
+          <div class="timer-ring">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5"/><circle cx="32" cy="32" r="27" fill="none" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="42" transform="rotate(-90 32 32)"/></svg>
+            <div><b>29:41</b><span>до кінця фіксації курсу</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec" id="how" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Як проходить угода</span>
+        <h2>Чотири кроки —<br>і гроші у вас</h2>
+      </div>
+      <p class="lead">Жодних бірж, P2P-ризиків і випадкових контрагентів. Ви спілкуєтеся з одним персональним менеджером від заявки до видачі коштів.</p>
+    </div>
+    <div class="steps">
+      <article class="step glass">
+        <span class="k">01</span>
+        <div class="num-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></div>
+        <h3>Заявка в Telegram або на сайті</h3>
+        <p>Вкажіть суму, валюту та зручний спосіб отримання. Менеджер відповість протягом 2 хвилин — вдень і вночі.</p>
+        <span class="time">~ 2 хв</span>
+      </article>
+      <article class="step glass">
+        <span class="k">02</span>
+        <div class="num-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Фіксуємо курс</h3>
+        <p>Узгоджуємо остаточну суму та закріплюємо курс на 30 хвилин. Для великих угод — до кінця дня.</p>
+        <span class="time">~ 1 хв</span>
+      </article>
+      <article class="step glass">
+        <span class="k">03</span>
+        <div class="num-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <h3>AML-перевірка та переказ</h3>
+        <p>Перевіряємо гаманець за 1–3 хвилини, після чого ви надсилаєте крипту на адресу з одноразовим QR-кодом.</p>
+        <span class="time">~ 5 хв</span>
+      </article>
+      <article class="step glass">
+        <span class="k">04</span>
+        <div class="num-badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></div>
+        <h3>Отримуєте кошти</h3>
+        <p>Готівка в приватній переговорній з перерахунком на лічильнику — або зарахування на картку за 5–10 хвилин.</p>
+        <span class="time">~ 7 хв</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section class="sec biz" id="business">
+  <div class="wrap biz-grid">
+    <div>
+      <span class="eyebrow">Для бізнесу</span>
+      <h2>Криптовиплати та конвертація для компаній</h2>
+      <p class="lead">IT-команди, агенції, імпортери та фонди користуються NODA як фінансовим шлюзом між криптою і фіатом. Ви отримуєте окремого менеджера, договір і звітність.</p>
+      <div class="feat-list">
+        <div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4M16 4.6a3.2 3.2 0 0 1 0 6.3M18 14.8c1.7.7 2.8 2.5 3 5.2"/></svg></span><div><b>Масові виплати підрядникам</b><span>Завантажте реєстр — ми розподілимо USDT або гривню на десятки карток та гаманців за один день.</span></div></div>
+        <div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><div><b>Конвертація виручки</b><span>Регулярний обмін USDT ↔ USD/EUR/UAH за пільговим корпоративним курсом.</span></div></div>
+        <div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><div><b>Документи та звітність</b><span>Акти по кожній угоді, щомісячний реєстр операцій, KYB-перевірка компанії за 1 день.</span></div></div>
+      </div>
+      <a href="#contacts" class="btn btn-primary">Отримати корпоративні умови <svg width="18" height="18"><use href="#s-arrow"/></svg></a>
+    </div>
+
+    <div class="dash glass g-border">
+      <div class="dash-bar"><i></i><i></i><i></i><span class="url">noda.exchange/business/payouts</span></div>
+      <div class="dash-body">
+        <aside class="dash-side">
+          <svg width="30" height="30"><use href="#s-logo"/></svg>
+          <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 1.2 14H1a2 2 0 0 1 0-4h.1A1.7 1.7 0 0 0 2.6 7a1.7 1.7 0 0 0-.3-1.8l-.1-.1A2 2 0 1 1 5 2.3l.1.1A1.7 1.7 0 0 0 7 2.6 1.7 1.7 0 0 0 8 1.1V1a2 2 0 0 1 4 0"/></svg></span>
+        </aside>
+        <div class="dash-main">
+          <div class="dash-h"><div><b>Виплати · Грудень</b><small>ТОВ «Північний код» · корпоративний акаунт</small></div><span class="btn btn-primary btn-sm" style="height:34px;font-size:12.5px;padding:0 12px">+ Новий реєстр</span></div>
+          <div class="kpis">
+            <div class="kpi"><small>Виплачено</small><b>$184 260</b><em class="up">▲ 12.4%</em></div>
+            <div class="kpi"><small>Отримувачів</small><b>128</b><em class="up">▲ 9 нових</em></div>
+            <div class="kpi"><small>Сер. час виплати</small><b>11 хв</b><em style="color:var(--cyan)">SLA 30 хв</em></div>
+          </div>
+          <div class="chart-card">
+            <div class="row"><span>Обсяг виплат, тис. $</span><span class="legend"><span><i style="background:#7b5cff"></i>USDT</span><span><i style="background:#22e1ff"></i>UAH</span></span></div>
+            <svg viewBox="0 0 520 130" width="100%" height="130" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="da" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7b5cff" stop-opacity=".45"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="db" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22e1ff" stop-opacity=".3"/><stop offset="1" stop-color="#22e1ff" stop-opacity="0"/></linearGradient>
+                <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <g stroke="rgba(255,255,255,.06)"><line x1="0" y1="30" x2="520" y2="30"/><line x1="0" y1="65" x2="520" y2="65"/><line x1="0" y1="100" x2="520" y2="100"/></g>
+              <path d="M0 96 C40 90 60 70 100 74 S160 88 200 66 S260 40 300 50 S370 70 410 40 S480 22 520 18 V130 H0Z" fill="url(#da)"/>
+              <path d="M0 96 C40 90 60 70 100 74 S160 88 200 66 S260 40 300 50 S370 70 410 40 S480 22 520 18" fill="none" stroke="#9b80ff" stroke-width="2.5" filter="url(#glow)"/>
+              <path d="M0 112 C50 108 80 100 120 102 S190 92 230 94 S300 80 340 84 S420 70 460 66 S500 60 520 58 V130 H0Z" fill="url(#db)"/>
+              <path d="M0 112 C50 108 80 100 120 102 S190 92 230 94 S300 80 340 84 S420 70 460 66 S500 60 520 58" fill="none" stroke="#22e1ff" stroke-width="2" filter="url(#glow)"/>
+              <circle cx="410" cy="40" r="5" fill="#0b0c18" stroke="#9b80ff" stroke-width="2.5"/>
+              <g transform="translate(350 6)"><rect width="104" height="24" rx="7" fill="rgba(123,92,255,.25)" stroke="rgba(155,128,255,.6)"/><text x="52" y="16" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="11">$42.6k · 18.12</text></g>
+            </svg>
+          </div>
+          <div class="payouts">
+            <div class="po h"><span>Отримувач</span><span>Сума</span><span class="c-date">Метод</span><span>Статус</span></div>
+            <div class="po"><span class="who"><span class="av" style="background:rgba(123,92,255,.22);color:#b9a7ff">ОК</span><span>Олена Коваль</span></span><span class="mono">2 400 USDT</span><span class="c-date mono" style="color:var(--muted)">TRC-20</span><span class="status done">Виконано</span></div>
+            <div class="po"><span class="who"><span class="av" style="background:rgba(34,225,255,.15);color:#7fe9ff">ДМ</span><span>Дмитро Мельник</span></span><span class="mono">98 600 ₴</span><span class="c-date mono" style="color:var(--muted)">Картка</span><span class="status done">Виконано</span></div>
+            <div class="po"><span class="who"><span class="av" style="background:rgba(196,255,77,.14);color:#d6ff86">PX</span><span>Pixel Studio s.r.o.</span></span><span class="mono">€5 200</span><span class="c-date mono" style="color:var(--muted)">SEPA</span><span class="status proc">В обробці</span></div>
+            <div class="po"><span class="who"><span class="av" style="background:rgba(255,184,107,.15);color:#ffc98f">АБ</span><span>Андрій Бондар</span></span><span class="mono">1 850 USDT</span><span class="c-date mono" style="color:var(--muted)">ERC-20</span><span class="status wait">Очікує</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="sec" id="security">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Безпека</span>
+        <h2>Ваші гроші —<br><span class="grad-text">під чотирма замками</span></h2>
+      </div>
+      <p class="lead">Ми працюємо з великими сумами щодня, тому безпека — не опція, а основа процесу. Кожна угода проходить однаковий суворий протокол.</p>
+    </div>
+    <div class="sec-grid">
+      <article class="sc glass">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 4v8c0 7-4.7 12.3-11 14-6.3-1.7-11-7-11-14V7z"/><circle cx="15" cy="15" r="4.5"/><path d="M18.3 18.3L22 22"/></svg></div>
+        <h3>AML/KYC-перевірка</h3>
+        <p>Кожен вхідний гаманець перевіряється на зв'язок із шахрайськими та санкційними адресами.</p>
+        <ul><li>Перевірка за 1–3 хвилини</li><li>Захист від «брудних» коштів</li></ul>
+      </article>
+      <article class="sc glass">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="11"/><path d="M16 11v6l4 2.5M12 3h8"/></svg></div>
+        <h3>Фіксований курс</h3>
+        <p>Ціна, яку ви погодили, не змінюється до завершення угоди. Ринкову волатильність беремо на себе.</p>
+        <ul><li>30 хв — стандартна фіксація</li><li>До кінця дня — для сум від $50k</li></ul>
+      </article>
+      <article class="sc glass">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16z"/><circle cx="16" cy="16" r="4"/><path d="M5 27L27 5"/></svg></div>
+        <h3>Конфіденційність</h3>
+        <p>Дані клієнтів зберігаються в зашифрованому вигляді й не передаються третім особам.</p>
+        <ul><li>Окрема переговорна кімната</li><li>Без черг і сторонніх людей</li></ul>
+      </article>
+      <article class="sc glass">
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V12l12-8 12 8v16"/><rect x="11" y="17" width="10" height="11" rx="1"/><path d="M16 21v3"/></svg></div>
+        <h3>Офіс з охороною</h3>
+        <p>Бізнес-центр з цілодобовою охороною, відеоспостереженням та закритим паркінгом для клієнтів.</p>
+        <ul><li>Лічильники та детектори валют</li><li>Можливий супровід до авто</li></ul>
+      </article>
+    </div>
+    <div class="sec-banner glass g-border">
+      <div class="t">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="url(#lg)" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M24 10l11 4v8c0 7-4.7 12.3-11 14-6.3-1.7-11-7-11-14v-8z" fill="rgba(123,92,255,.2)" stroke="url(#lg)" stroke-width="2"/><path d="M19 23.5l3.5 3.5 6.5-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Жодної втраченої угоди за 6 років роботи</b><span>Понад 31 000 успішних обмінів для приватних клієнтів і компаній</span></div>
+      </div>
+      <div class="chips"><span class="chip">TRC-20</span><span class="chip">ERC-20</span><span class="chip">BEP-20</span><span class="chip">Bitcoin</span><span class="chip">Ethereum</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Відгуки</span>
+        <h2>Нам довіряють<br>великі суми</h2>
+      </div>
+      <p class="lead">Середня оцінка 4.9 з 5 за відгуками клієнтів у Telegram-каналі та на картах.</p>
+    </div>
+    <div class="reviews">
+      <article class="rv glass">
+        <div class="stars"><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg></div>
+        <p>«Міняв 40 000 USDT на долари перед купівлею квартири. Курс зафіксували ще зранку, ввечері приїхав — усе готово, гроші перерахували при мені на лічильнику. Спокійно й без сюрпризів.»</p>
+        <div class="au"><span class="av" style="background:rgba(123,92,255,.22);color:#c4b5ff">ВС</span><div><b>Віктор С.</b><small>приватний клієнт</small></div></div>
+      </article>
+      <article class="rv glass">
+        <div class="stars"><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg></div>
+        <p>«Платимо 30+ розробникам щомісяця. Раніше на це йшло два дні, тепер — один реєстр і година часу. Окремо цінуємо акти по кожній виплаті для бухгалтерії.»</p>
+        <div class="au"><span class="av" style="background:rgba(34,225,255,.15);color:#8ef0ff">ІЛ</span><div><b>Ірина Л.</b><small>фінансова директорка IT-компанії</small></div></div>
+      </article>
+      <article class="rv glass">
+        <div class="stars"><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg><svg><use href="#s-star"/></svg></div>
+        <p>«Написав о другій ночі — відповіли за хвилину. Продав BTC, гривня прийшла на картку за 8 хвилин. Курс кращий, ніж давали на P2P, і ніякого ризику нарватися на шахраїв.»</p>
+        <div class="au"><span class="av" style="background:rgba(196,255,77,.14);color:#d6ff86">ОТ</span><div><b>Олександр Т.</b><small>клієнт з 2021 року</small></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICE -->
+<section class="sec" id="office" style="padding-top:20px">
+  <div class="wrap">
+    <div class="office">
+      <div class="office-info glass">
+        <span class="eyebrow">Офіс у центрі</span>
+        <h3>Приїжджайте — кава вже готова</h3>
+        <p>Приватні переговорні, закритий паркінг і зручний під'їзд. Візит — за попереднім записом, щоб ви не чекали жодної хвилини.</p>
+        <div class="info-rows">
+          <div class="info-row"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="#22e1ff" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Адреса</small><b>Київ, вул. Прикладна, 1</b></div></div>
+          <div class="info-row"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="#22e1ff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Графік</small><b>Щодня, 24/7 — за записом</b></div></div>
+          <div class="info-row"><span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="#22e1ff" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><small>Телефон</small><b>+38 (044) 000-00-00</b></div></div>
+          <div class="info-row"><span class="ii"><svg width="18" height="18" style="color:#22e1ff"><use href="#s-tg"/></svg></span><div><small>Telegram</small><b>@noda_exchange_demo</b></div></div>
+        </div>
+        <div class="btns">
+          <a href="#contacts" class="btn btn-primary">Записатися на візит</a>
+          <a href="#contacts" class="btn btn-ghost">Маршрут</a>
+        </div>
+      </div>
+      <div class="map">
+        <svg class="m" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="mg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.035)"/></pattern>
+            <linearGradient id="river" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1f4a"/><stop offset="1" stop-color="#0d2a3a"/></linearGradient>
+            <radialGradient id="pinGlow"><stop offset="0" stop-color="#22e1ff" stop-opacity=".55"/><stop offset="1" stop-color="#22e1ff" stop-opacity="0"/></radialGradient>
+            <filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="800" height="560" fill="url(#mg)"/>
+          <!-- river -->
+          <path d="M640 -10 C610 80 700 150 680 240 S600 360 640 450 S720 540 700 580 L800 580 L800 -10Z" fill="url(#river)" opacity=".9"/>
+          <path d="M640 -10 C610 80 700 150 680 240 S600 360 640 450 S720 540 700 580" fill="none" stroke="rgba(34,225,255,.35)" stroke-width="1.5"/>
+          <!-- parks -->
+          <path d="M80 60 h120 l30 70 h-150z" fill="rgba(61,220,151,.07)" stroke="rgba(61,220,151,.18)"/>
+          <ellipse cx="520" cy="420" rx="70" ry="44" fill="rgba(61,220,151,.07)" stroke="rgba(61,220,151,.18)"/>
+          <!-- blocks -->
+          <g fill="rgba(255,255,255,.028)" stroke="rgba(255,255,255,.06)">
+            <rect x="60" y="170" width="120" height="80" rx="4"/><rect x="200" y="170" width="110" height="80" rx="4"/><rect x="60" y="270" width="90" height="110" rx="4"/><rect x="170" y="270" width="140" height="50" rx="4"/>
+            <rect x="350" y="60" width="130" height="80" rx="4"/><rect x="500" y="60" width="90" height="120" rx="4"/><rect x="350" y="160" width="60" height="90" rx="4"/>
+            <rect x="60" y="410" width="150" height="100" rx="4"/><rect x="240" y="440" width="140" height="80" rx="4"/><rect x="170" y="340" width="140" height="70" rx="4"/>
+            <rect x="460" y="220" width="110" height="80" rx="4"/><rect x="400" y="480" width="70" height="60" rx="4"/>
+          </g>
+          <!-- streets -->
+          <g fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9" stroke-linecap="round">
+            <path d="M-10 150 L620 150"/><path d="M-10 395 L640 395"/><path d="M330 -10 L330 580"/><path d="M40 -10 C120 200 220 300 440 330 S600 360 650 330"/>
+          </g>
+          <g fill="none" stroke="rgba(255,255,255,.06)" stroke-width="4">
+            <path d="M190 0 V580"/><path d="M0 260 H630"/><path d="M440 0 V580"/><path d="M0 50 H640"/><path d="M0 520 H660"/>
+          </g>
+          <!-- route -->
+          <path d="M80 540 L80 395 L330 395 L330 300 L420 300" fill="none" stroke="url(#lg2)" stroke-width="3.5" stroke-dasharray="2 9" stroke-linecap="round" filter="url(#mglow)">
+            <animate attributeName="stroke-dashoffset" from="0" to="-44" dur="1.6s" repeatCount="indefinite"/>
+          </path>
+          <circle cx="80" cy="540" r="7" fill="#0b0c18" stroke="#7b5cff" stroke-width="3"/>
+          <!-- metro -->
+          <g transform="translate(205 140)"><circle r="13" fill="#0b0c18" stroke="#ff5d7a" stroke-width="2"/><text y="4.5" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="12" font-weight="600" fill="#ff5d7a">M</text></g>
+          <text x="226" y="128" font-family="Onest, sans-serif" font-size="13" fill="#8c92b3">Метро · 4 хв пішки</text>
+          <text x="690" y="300" font-family="JetBrains Mono, monospace" font-size="12" fill="rgba(140,230,255,.55)" transform="rotate(78 690 300)">р. Дніпро</text>
+          <text x="96" y="104" font-family="Onest, sans-serif" font-size="12" fill="rgba(61,220,151,.6)">Сквер</text>
+          <!-- pin -->
+          <g transform="translate(420 300)">
+            <circle r="90" fill="url(#pinGlow)"/>
+            <circle r="18" fill="none" stroke="#22e1ff" stroke-width="2" opacity=".8"><animate attributeName="r" from="18" to="70" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" from=".8" to="0" dur="2.4s" repeatCount="indefinite"/></circle>
+            <circle r="18" fill="none" stroke="#7b5cff" stroke-width="2" opacity=".8"><animate attributeName="r" from="18" to="70" dur="2.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" from=".8" to="0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+            <path d="M0 -6 C-16 -6 -26 -18 -26 -32 a26 26 0 0 1 52 0 C26 -18 16 -6 0 -6Z" fill="none"/>
+            <g transform="translate(-24 -76)"><use href="#s-logo" width="48" height="48"/></g>
+            <path d="M-7 -28 L0 -14 L7 -28Z" fill="#22e1ff"/>
+            <circle r="6" fill="#22e1ff" filter="url(#mglow)"/>
+          </g>
+        </svg>
+        <span class="map-tag">50.45° N · 30.52° E</span>
+        <div class="map-card glass">
+          <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <div><b>NODA Exchange · БЦ, 3 поверх</b><small>Київ, вул. Прикладна, 1 · паркінг для клієнтів</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-aside">
+      <span class="eyebrow">Питання та відповіді</span>
+      <h2>Відповідаємо<br>на головне</h2>
+      <p class="lead">Не знайшли свого питання? Менеджер відповість у Telegram протягом пари хвилин у будь-який час доби.</p>
+      <div class="help glass g-border">
+        <b>Потрібна консультація?</b>
+        <p>Розрахуємо індивідуальний курс для вашої суми та підкажемо оптимальну мережу для переказу.</p>
+        <a href="#contacts" class="btn btn-primary"><svg width="18" height="18"><use href="#s-tg"/></svg>Написати в Telegram</a>
+      </div>
+    </div>
+    <div class="faq">
+      <details open><summary>Яка мінімальна та максимальна сума обміну?<span class="pm"></span></summary><div class="ans">Мінімальна сума угоди — еквівалент $1 000. Верхньої межі немає: угоди від $100 000 ми готуємо заздалегідь, зазвичай достатньо попередити за кілька годин.</div></details>
+      <details><summary>Як саме фіксується курс?<span class="pm"></span></summary><div class="ans">Після підтвердження заявки менеджер надсилає вам підсумкову суму й курс. Він діє 30 хвилин — за цей час достатньо надіслати криптовалюту або приїхати в офіс. Для великих сум фіксуємо курс до кінця робочого дня.</div></details>
+      <details><summary>Навіщо потрібна AML-перевірка?<span class="pm"></span></summary><div class="ans">Вона захищає і вас, і нас від коштів, пов'язаних із шахрайством чи санкційними адресами. Перевірка автоматична, займає 1–3 хвилини і не вимагає від вас додаткових дій.</div></details>
+      <details><summary>Чи можна отримати гроші на картку?<span class="pm"></span></summary><div class="ans">Так. Зараховуємо гривню на картки будь-яких українських банків, зазвичай за 5–10 хвилин. Великі суми можемо розподілити на кілька карток.</div></details>
+      <details><summary>Які мережі для USDT ви приймаєте?<span class="pm"></span></summary><div class="ans">TRC-20, ERC-20 та BEP-20. Для швидких і дешевих переказів рекомендуємо TRC-20. Адресу для переказу генеруємо окремо під кожну угоду.</div></details>
+      <details><summary>Чи працюєте ви з юридичними особами?<span class="pm"></span></summary><div class="ans">Так, для компаній є окремий корпоративний тариф: масові виплати, регулярна конвертація, закриваючі документи по кожній операції та персональний менеджер.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FORM -->
+<section class="sec" id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta glass g-border">
+      <div class="cta-grid">
+        <div class="cta-left">
+          <span class="eyebrow">Заявка на обмін</span>
+          <h2>Отримайте персональний курс за 5 хвилин</h2>
+          <p class="lead">Залиште контакт — менеджер зв'яжеться в Telegram або телефоном, розрахує курс під вашу суму та узгодить зручний час.</p>
+          <div class="cta-points">
+            <div><svg><use href="#s-check"/></svg>Відповідаємо 24/7, навіть уночі та у вихідні</div>
+            <div><svg><use href="#s-check"/></svg>Курс фіксується одразу після підтвердження</div>
+            <div><svg><use href="#s-check"/></svg>Без передоплат і прихованих комісій</div>
+          </div>
+        </div>
+        <div class="cta-right">
+          <form class="form" id="lead" onsubmit="return false">
+            <div class="row2">
+              <label class="inp"><span>Ваше ім'я</span><input required placeholder="Олександр"></label>
+              <label class="inp"><span>Telegram або телефон</span><input required placeholder="@username або +380…"></label>
+            </div>
+            <div class="row2">
+              <label class="inp"><span>Сума</span><input inputmode="numeric" placeholder="Напр., 15 000"></label>
+              <label class="inp"><span>Напрям</span>
+                <select>
+                  <option>USDT → UAH готівкою</option><option>USDT → USD готівкою</option><option>USDT → EUR готівкою</option><option>USDT → UAH на картку</option><option>BTC / ETH → готівка</option><option>Готівка → USDT</option><option>Корпоративні виплати</option>
+                </select></label>
+            </div>
+            <button class="btn btn-primary" type="submit">Отримати курс <svg width="18" height="18"><use href="#s-arrow"/></svg></button>
+            <div class="form-ok">Дякуємо! Менеджер зв'яжеться з вами протягом 5 хвилин.</div>
+            <p class="form-note">Натискаючи кнопку, ви погоджуєтесь з обробкою персональних даних.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#top" class="logo"><svg width="40" height="40"><use href="#s-logo"/></svg><span class="logo-txt">NODA<small>EXCHANGE · KYIV</small></span></a>
+        <p>OTC-обмін криптовалюти на готівку та безготівкові кошти в Києві. Фіксований курс, суми від $1 000, підтримка 24/7.</p>
+      </div>
+      <div><h4>Сервіс</h4><ul><li><a href="#exchange">Обмін</a></li><li><a href="#rates">Курси</a></li><li><a href="#business">Для бізнесу</a></li><li><a href="#how">Як це працює</a></li></ul></div>
+      <div><h4>Інформація</h4><ul><li><a href="#security">Безпека та AML</a></li><li><a href="#faq">Питання та відповіді</a></li><li><a href="#office">Офіс</a></li><li><a href="#contacts">Залишити заявку</a></li></ul></div>
+      <div><h4>Контакти</h4><ul><li>+38 (044) 000-00-00</li><li>Telegram: @noda_exchange_demo</li><li>Київ, вул. Прикладна, 1</li><li style="color:var(--green)">● Онлайн 24/7</li></ul></div>
+    </div>
+    <div class="f-big">NODA</div>
+    <div class="f-bottom">
+      <span>© 2026 NODA Exchange. Операції з криптовалютою пов'язані з ризиками.</span>
+      <span class="concept">Концепт-проєкт студії create.site. Компанія вигадана, курси наведено для прикладу.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // burger
+  var hdr=document.getElementById('top');
+  document.getElementById('burger').addEventListener('click',function(){hdr.classList.toggle('nav-open')});
+  document.querySelectorAll('#mmenu a').forEach(function(a){a.addEventListener('click',function(){hdr.classList.remove('nav-open')})});
+
+  // example prices in USD
+  var P={USDT:1,USD:1,EUR:1.087,UAH:1/41.62,BTC:97240,ETH:3682};
+  var ICON={USDT:'<svg><use href="#s-usdt"/></svg>',BTC:'<svg><use href="#s-btc"/></svg>',ETH:'<svg><use href="#s-eth"/></svg>',UAH:'<span class="tx">₴</span>',USD:'<span class="tx">$</span>',EUR:'<span class="tx">€</span>'};
+  var DEC={USDT:2,USD:2,EUR:2,UAH:2,BTC:6,ETH:5};
+  function fmt(n,d){
+    if(!isFinite(n))return '0';
+    var s=n.toFixed(d).split('.');
+    s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    var r=s.join('.');
+    if(d>0)r=r.replace(/\.?0+$/,'');
+    return r;
+  }
+  var amt=document.getElementById('amt'),out=document.getElementById('out'),give=document.getElementById('give'),get=document.getElementById('get');
+  var mode='cash';
+  function setCur(which,v){
+    var ic=document.getElementById(which+'Ic');ic.className='ic '+v.toLowerCase();ic.innerHTML=ICON[v];
+    document.getElementById(which+'Tx').textContent=v;
+  }
+  function calc(){
+    var g=give.value,t=get.value;
+    if(g===t){t=(g==='UAH'?'USDT':'UAH');get.value=t;}
+    setCur('give',g);setCur('get',t);
+    var a=parseFloat(amt.value.replace(/\s/g,'').replace(',','.'))||0;
+    var spread=mode==='cash'?0.0055:0.0075;
+    var rate=P[g]/P[t]*(1-spread);
+    out.value=fmt(a*rate,t==='UAH'?0:DEC[t]);
+    var rd=rate>=100?2:(rate>=1?2:6);
+    document.getElementById('rateTx').textContent='1 '+g+' = '+fmt(rate,rd)+' '+t;
+    var usd=a*P[g];
+    document.getElementById('giveHint').textContent='≈ $'+fmt(usd,0);
+    document.getElementById('getHint').textContent=mode==='cash'?'готівкою в офісі':'на картку банку';
+    var note=document.getElementById('note');
+    if(a>0&&usd<1000){note.textContent='Мінімальна сума угоди — еквівалент $1 000';note.className='w-note warn';}
+    else{note.textContent=usd>=50000?'Для цієї суми доступний індивідуальний курс':'Мінімальна сума угоди — еквівалент $1 000';note.className='w-note';}
+    resetFix();
+  }
+  amt.addEventListener('input',function(){
+    var raw=amt.value.replace(/[^\d.,]/g,'');
+    var parts=raw.replace(',','.').split('.');
+    var ip=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    amt.value=parts.length>1?ip+'.'+parts[1].slice(0,6):ip;
+    calc();
+  });
+  give.addEventListener('change',calc);get.addEventListener('change',calc);
+  document.getElementById('swap').addEventListener('click',function(){var g=give.value;give.value=get.value;get.value=g;calc();});
+  document.querySelectorAll('#seg button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('#seg button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mode=b.dataset.m;calc();});});
+
+  var fixBtn=document.getElementById('fix'),timer=null;
+  function resetFix(){if(timer){clearInterval(timer);timer=null;}fixBtn.classList.remove('fixed');fixBtn.querySelector('span').textContent='Зафіксувати курс';}
+  fixBtn.addEventListener('click',function(){
+    var a=parseFloat(amt.value.replace(/\s/g,''))||0;
+    if(a*P[give.value]<1000){var n=document.getElementById('note');n.className='w-note warn';n.textContent='Збільшіть суму — мінімум еквівалент $1 000';return;}
+    if(timer)return;
+    var left=1800;fixBtn.classList.add('fixed');
+    function draw(){var m=Math.floor(left/60),s=left%60;fixBtn.querySelector('span').textContent='Курс зафіксовано · '+m+':'+(s<10?'0':'')+s;}
+    draw();timer=setInterval(function(){left--;if(left<=0){resetFix();return;}draw();},1000);
+    var n=document.getElementById('note');n.className='w-note';n.style.color='var(--green)';n.textContent='Менеджер напише вам у Telegram для підтвердження';
+    setTimeout(function(){n.style.color='';},6000);
+  });
+  calc();
+  var sec=0;setInterval(function(){sec=(sec+1)%30;document.getElementById('upd').textContent=sec<3?'оновлено щойно':'оновлено '+sec+' с тому';},1000);
+
+  // rates data
+  var R=[
+    {a:'USDT',b:'UAH',n:'Tether → Гривня',buy:'41.39',sell:'41.86',ch:0.12,seed:3},
+    {a:'USDT',b:'USD',n:'Tether → Долар США',buy:'0.994',sell:'1.006',ch:0.02,seed:7},
+    {a:'USDT',b:'EUR',n:'Tether → Євро',buy:'0.915',sell:'0.927',ch:-0.08,seed:11},
+    {a:'BTC',b:'USD',n:'Bitcoin → Долар США',buy:'96 710',sell:'97 780',ch:2.41,seed:5},
+    {a:'ETH',b:'USD',n:'Ethereum → Долар США',buy:'3 662',sell:'3 704',ch:1.87,seed:13},
+    {a:'BTC',b:'UAH',n:'Bitcoin → Гривня',buy:'4 025 300',sell:'4 076 900',ch:2.53,seed:17},
+    {a:'ETH',b:'EUR',n:'Ethereum → Євро',buy:'3 368',sell:'3 412',ch:-0.64,seed:19}
+  ];
+  function rnd(seed){var x=Math.sin(seed)*10000;return x-Math.floor(x);}
+  function spark(seed,up,w,h){
+    var pts=[],v=0.5,n=22;
+    for(var i=0;i<n;i++){v+=(rnd(seed*31+i)-0.5)*0.28+(up?0.022:-0.022);v=Math.max(0.08,Math.min(0.92,v));pts.push([i/(n-1)*w,h-v*h]);}
+    var d=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
+    var c=up?'#3ddc97':'#ff5d7a',id='sp'+seed;
+    return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><defs><linearGradient id="'+id+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".3"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L'+w+' '+h+' L0 '+h+'Z" fill="url(#'+id+')"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+  }
+  var html='';
+  R.forEach(function(r){
+    var up=r.ch>=0;
+    html+='<div class="tr"><div class="c-pair pair"><span class="icons"><span class="ic '+r.a.toLowerCase()+'">'+ICON[r.a]+'</span><span class="ic '+r.b.toLowerCase()+'">'+ICON[r.b]+'</span></span><div><b>'+r.a+' / '+r.b+'</b><small>'+r.n+'</small></div></div>'+
+      '<div class="c-buy"><span class="lbl-m">Купуємо</span><span class="num">'+r.buy+'</span></div>'+
+      '<div class="c-sell"><span class="lbl-m">Продаємо</span><span class="num">'+r.sell+'</span></div>'+
+      '<div class="c-chg"><span class="chg '+(up?'up':'down')+'">'+(up?'▲ +':'▼ ')+r.ch.toFixed(2).replace('-','−')+'%</span></div>'+
+      '<div class="c-spark">'+spark(r.seed,up,120,36)+'</div>'+
+      '<div class="act"><a href="#exchange" class="btn btn-ghost btn-sm">Обміняти</a></div></div>';
+  });
+  document.getElementById('rows').innerHTML=html;
+
+  // ticker
+  var T=[['USDT/UAH','41.39',0.12],['BTC/USD','96 710',2.41],['ETH/USD','3 662',1.87],['USDT/USD','0.994',0.02],['USDT/EUR','0.915',-0.08],['USD/UAH','41.48',0.09],['EUR/UAH','45.12',-0.15],['BTC/UAH','4 025 300',2.53],['ETH/EUR','3 368',-0.64]];
+  var t='';
+  T.forEach(function(x){var up=x[2]>=0;t+='<div class="t-item"><span class="p">'+x[0]+'</span><span class="v">'+x[1]+'</span><span class="'+(up?'up':'down')+'">'+(up?'▲ +':'▼ ')+x[2].toFixed(2).replace('-','−')+'%</span></div>';});
+  document.getElementById('track').innerHTML=t+t;
+
+  // lead form
+  document.getElementById('lead').addEventListener('submit',function(){this.classList.add('sent');});
+})();
+</script>
+</body>
+</html>
