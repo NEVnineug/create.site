@@ -294,6 +294,8 @@
       const extraPages = Math.max(0, pg - b.inc);
       let sum = b.p + extraPages * 35, days = b.d + Math.ceil(extraPages / 2);
       const lines = [[`${b.name} (до ${b.inc} стор.)`, b.p]];
+      const mode = $("[name=mode]:checked", calc);
+      if (mode && +mode.value) { sum += +mode.value; days += +mode.dataset.days || 0; lines.push([mode.dataset.name, +mode.value]); }
       if (extraPages) lines.push([`+${extraPages} стор. × $35`, extraPages * 35]);
       $$("[name=opt]:checked", calc).forEach((o) => { sum += +o.value; days += +o.dataset.days || 0; lines.push([o.dataset.name, +o.value]); });
       const urgent = $("[name=urgent]", calc).checked;
@@ -301,7 +303,7 @@
       out("total").textContent = "$" + sum;
       out("days").textContent = `≈ ${days} ${days % 10 === 1 && days % 100 !== 11 ? "робочий день" : days % 10 >= 2 && days % 10 <= 4 && (days % 100 < 10 || days % 100 >= 20) ? "робочі дні" : "робочих днів"}`;
       out("lines").innerHTML = lines.map(([n, p]) => `<li><span>${esc(n)}</span><b>$${p}</b></li>`).join("");
-      const summary = `${b.name}, ${pg} стор.; ${lines.slice(1).map((l) => l[0]).join(", ") || "без доповнень"}; ≈ $${sum}`;
+      const summary = `${mode && +mode.value ? "Редизайн" : "Новий сайт"}: ${b.name}, ${pg} стор.; ${lines.slice(1).map((l) => l[0]).join(", ") || "без доповнень"}; ≈ $${sum}`;
       out("cta").href = `contact.html?calc=${encodeURIComponent(summary)}`;
     };
     calc.addEventListener("input", run);
@@ -313,6 +315,8 @@
   $$("[data-form]").forEach((form) => {
     const msg = $("[name=message]", form);
     if (msg) {
+      if (params.get("mode") === "redesign") { $$("[name=task]", form).forEach((r) => (r.checked = r.value.startsWith("Редизайн"))); msg.value = "Мій поточний сайт: "; }
+      if ((params.get("calc") || "").startsWith("Редизайн")) $$("[name=task]", form).forEach((r) => (r.checked = r.value.startsWith("Редизайн")));
       if (params.get("calc")) msg.value = `Розрахунок з калькулятора: ${params.get("calc")}`;
       if (params.get("work")) msg.value = `Хочу сайт у стилі «${params.get("work")}». `;
       if (params.get("plan")) {
@@ -329,7 +333,7 @@
       const text = [
         "Нова заявка з сайту " + (C.brand || ""),
         `Ім'я: ${data.name}`, `Контакт: ${data.contact}`,
-        data.type && `Тип сайту: ${data.type}`, data.budget && `Бюджет: ${data.budget}`,
+        data.task && `Задача: ${data.task}`, data.type && `Тип сайту: ${data.type}`, data.budget && `Бюджет: ${data.budget}`,
         data.niche && `Ніша: ${data.niche}`, data.message && `Коментар: ${data.message}`
       ].filter(Boolean).join("\n");
       const btn = $("button[type=submit]", form);
@@ -344,6 +348,26 @@
       if (!ok) location.href = `mailto:${C.email}?subject=${encodeURIComponent("Заявка на сайт — " + data.name)}&body=${encodeURIComponent(text)}`;
       form.classList.add("is-sent");
     });
+  });
+
+  /* before / after slider */
+  $$("[data-ba]").forEach((ba) => {
+    const set = (x) => ba.style.setProperty("--x", Math.max(0, Math.min(100, x)) + "%");
+    const fromEvent = (e) => { const r = ba.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
+    let drag = false;
+    ba.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") ba.classList.remove("is-anim"); });
+    ba.addEventListener("pointermove", (e) => { if (e.pointerType !== "touch" || drag) fromEvent(e); });
+    ba.addEventListener("pointerdown", (e) => { drag = true; ba.classList.remove("is-anim"); fromEvent(e); });
+    addEventListener("pointerup", () => (drag = false));
+    ba.addEventListener("pointerleave", (e) => { if (e.pointerType !== "touch") { ba.classList.add("is-anim"); set(50); } });
+    const hio = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      hio.disconnect();
+      ba.classList.add("is-anim"); set(78);
+      setTimeout(() => set(22), 700);
+      setTimeout(() => set(50), 1400);
+    }, { threshold: 0.6 });
+    hio.observe(ba);
   });
 
   /* smooth anchors offset handled by CSS scroll-margin */
