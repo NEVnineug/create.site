@@ -147,6 +147,7 @@ section{position:relative}
 .sec-idx::after{content:"";height:1px;width:60px;background:var(--line2)}
 h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(34px,4.5vw,64px);line-height:.96;margin:0;letter-spacing:.005em}
 h2 .acc{color:var(--acc)}
+h2 .ar{font-family:var(--sans);font-weight:300;color:var(--muted)}
 h2 .out{color:transparent;-webkit-text-stroke:1.5px var(--text)}
 .sec-head p{margin:0;color:#b4b8bf;font-size:17px}
 h3{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.02em;margin:0}
@@ -413,7 +414,7 @@ details .ans p{margin:0 0 10px}
   .nav,.hdr-right .btn{display:none}
   .burger{display:block}
   .hdr-right{gap:10px}
-  .mnav{display:block;position:fixed;left:0;right:0;top:76px;bottom:0;background:rgba(10,11,13,.98);z-index:49;padding:30px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;overflow-y:auto}
+  .mnav{display:block;position:fixed;left:0;right:0;top:76px;bottom:0;background:#0a0b0d;z-index:49;padding:30px var(--pad);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;overflow-y:auto}
   .menu-open .mnav{opacity:1;visibility:visible;transform:none}
   .mnav a.l{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-size:30px;text-transform:uppercase;font-weight:600}
   .mnav a.l span{font-family:var(--mono);font-size:12px;color:var(--acc)}
@@ -1133,7 +1134,7 @@ details .ans p{margin:0 0 10px}
     <div class="sec-head">
       <div>
         <div class="sec-idx"><b>05</b> Маршрут доставки</div>
-        <h2>США → океан → <span class="acc">Україна</span></h2>
+        <h2>США <span class="ar">→</span> океан <span class="ar">→</span> <span class="acc">Україна</span></h2>
       </div>
       <p>Відправляємо з портів східного узбережжя США та Канади. Авто їде в контейнері з кріпленням і страховкою — до Одеси напряму або через Клайпеду автовозом.</p>
     </div>
@@ -1172,8 +1173,8 @@ details .ans p{margin:0 0 10px}
         <path d="M990 212 C1010 200 1040 196 1070 198 C1100 200 1130 206 1150 222 C1160 236 1150 254 1132 262 C1110 270 1090 272 1068 282 C1050 292 1040 300 1024 296 C1010 290 1004 276 994 262 C984 248 978 226 990 212 Z" fill="none" stroke="#ff4a1c" stroke-width="1.5"/>
 
         <text x="600" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="rgba(255,255,255,.28)" letter-spacing="6">АТЛАНТИЧНИЙ ОКЕАН</text>
-        <text x="230" y="200" text-anchor="middle" font-family="Oswald, sans-serif" font-size="34" font-weight="700" fill="rgba(255,255,255,.18)" letter-spacing="4">USA · CANADA</text>
-        <text x="900" y="250" text-anchor="middle" font-family="Oswald, sans-serif" font-size="26" font-weight="700" fill="rgba(255,255,255,.16)" letter-spacing="4">EUROPE</text>
+        <text x="210" y="290" text-anchor="middle" font-family="Oswald, sans-serif" font-size="34" font-weight="700" fill="rgba(255,255,255,.18)" letter-spacing="4">USA · CANADA</text>
+        <text x="880" y="300" text-anchor="middle" font-family="Oswald, sans-serif" font-size="26" font-weight="700" fill="rgba(255,255,255,.16)" letter-spacing="4">EUROPE</text>
 
         <!-- routes -->
         <use href="#routeA" fill="none" stroke="rgba(255,138,28,.25)" stroke-width="8"/>
@@ -1218,10 +1219,10 @@ details .ans p{margin:0 0 10px}
 
         <!-- route labels -->
         <g font-family="JetBrains Mono, monospace" font-size="11.5">
-          <rect x="590" y="96" width="186" height="30" rx="3" fill="#0e1013" stroke="rgba(255,138,28,.6)"/>
-          <text x="603" y="116" fill="#fff">Північний маршрут · 28 днів</text>
-          <rect x="590" y="412" width="196" height="30" rx="3" fill="#0e1013" stroke="rgba(255,74,28,.6)"/>
-          <text x="603" y="432" fill="#fff">Через Босфор до Одеси · 35 днів</text>
+          <rect x="586" y="96" width="222" height="30" rx="3" fill="#0e1013" stroke="rgba(255,138,28,.6)"/>
+          <text x="600" y="116" fill="#fff">Північний маршрут · 28 днів</text>
+          <rect x="586" y="412" width="250" height="30" rx="3" fill="#0e1013" stroke="rgba(255,74,28,.6)"/>
+          <text x="600" y="432" fill="#fff">Через Босфор до Одеси · 35 днів</text>
         </g>
         <g class="route-mob-hide" font-family="JetBrains Mono, monospace" font-size="11" fill="rgba(255,255,255,.4)">
           <text x="40" y="530">ПОРТИ ВІДПРАВКИ: NJ · GA · TX · ON</text>
@@ -1532,6 +1533,10 @@ details .ans p{margin:0 0 10px}
   [eng,year].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
   document.querySelectorAll('input[name=fuel],input[name=port]').forEach(function(el){el.addEventListener('change',calc)});
   calc();
+
+  /* center route map on narrow screens */
+  var ms=document.querySelector('.map-scroll');
+  if(ms&&ms.scrollWidth>ms.clientWidth){ms.scrollLeft=(ms.scrollWidth-ms.clientWidth)*0.55}
 
   /* lead form (demo) */
   var lf=$('leadForm');
