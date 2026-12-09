@@ -8,7 +8,8 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const img = (slug, kind) => `assets/works/${slug}-${kind}.webp`;
-  const live = (slug) => `https://nevnineug.github.io/${slug}/`;
+  const byslug = (slug) => W.find((w) => w.slug === slug) || {};
+  const live = (slug) => { const w = byslug(slug); return w.url ? new URL(w.url, location.href).href : `https://nevnineug.github.io/${slug}/`; };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   /* ---------- contacts ---------- */
@@ -68,7 +69,7 @@
         <div>
           <h3>${esc(w.name)}</h3>
           <p>${esc(w.title)}</p>
-          <div class="tags"><span class="tag tag--acc">${CATS[w.cat]}</span><span class="tag">${esc(w.type)}</span></div>
+          <div class="tags"><span class="tag tag--acc">${CATS[w.cat]}</span><span class="tag">${esc(w.type)}</span>${w.concept ? '<span class="tag tag--concept">Концепт</span>' : ""}</div>
         </div>
         <span class="work__arrow">${ARROW}</span>
       </div>
@@ -136,7 +137,8 @@
     const set = (k, v, attr) => $$(`[data-k="${k}"]`).forEach((el) => (attr ? el.setAttribute(attr, v) : (el.innerHTML = v)));
     set("name", esc(w.name)); set("title", esc(w.title)); set("cat", CATS[w.cat]); set("type", esc(w.type));
     set("city", esc(w.city)); set("stack", esc(w.stack)); set("task", esc(w.task)); set("solution", esc(w.solution));
-    set("url", live(w.slug).replace("https://", "")); set("live", live(w.slug), "href");
+    set("url", live(w.slug).replace(/^https?:\/\//, ""));
+    $$("[data-k=concept]").forEach((el) => (el.hidden = !w.concept)); set("live", live(w.slug), "href");
     set("full", img(w.slug, "full"), "src"); set("mobile", img(w.slug, "mobile"), "src");
     set("full", `Сайт ${w.name} — повна сторінка`, "alt"); set("mobile", `Мобільна версія ${w.name}`, "alt");
     set("order", `contact.html?work=${encodeURIComponent(w.name)}`, "href");
