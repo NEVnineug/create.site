@@ -1,6 +1,6 @@
 (() => {
   const C = window.CONFIG || {};
-  const W = window.WORKS || [];
+  const W = (window.WORKS || []).filter((w) => !w.hidden);
   const CATS = window.CATS || {};
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

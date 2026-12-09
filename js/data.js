@@ -85,7 +85,7 @@ window.WORKS = [
   },
   /* ---------- концепт-проєкти (компанії вигадані) ---------- */
   {
-    slug: "most-auto", name: "MOST Auto", cat: "auto", concept: true, url: "concepts/most-auto/",
+    slug: "most-auto", hidden: true, name: "MOST Auto", cat: "auto", concept: true, url: "concepts/most-auto/",
     title: "Авто зі США та Європи під ключ",
     type: "Лендінг з калькулятором", city: "Київ / Львів", stack: "HTML · CSS · JS",
     task: "Ринок пригону авто переповнений схожими сайтами. Треба за перший екран пояснити вигоду (дешевше до 35%), зняти страх «кота в мішку» і довести людину до заявки на підбір.",
@@ -109,7 +109,7 @@ window.WORKS = [
     done: ["Калькулятор щомісячного платежу", "6 продуктів з SVG-ілюстраціями", "Таблиця «лізинг vs кредит»", "Макет особистого кабінету", "Онлайн-заявка за 1 хвилину"]
   },
   {
-    slug: "orbita-estate", name: "Orbita Estate", cat: "build", concept: true, url: "concepts/orbita-estate/",
+    slug: "orbita-estate", hidden: true, name: "Orbita Estate", cat: "build", concept: true, url: "concepts/orbita-estate/",
     title: "Агентство нерухомості у Львові",
     type: "Сайт з каталогом", city: "Львів", stack: "HTML · CSS · JS",
     task: "Агенції нерухомості конкурують з OLX і DOM.RIA. Сайт агентства має давати те, чого немає на дошках оголошень: довіру, експертизу і зручний підбір.",
@@ -117,7 +117,7 @@ window.WORKS = [
     done: ["Пошук об'єктів у першому екрані", "Каталог з фільтром купівля / оренда", "Форма безкоштовної оцінки", "Райони міста з цінами за м²", "Команда агентів і етапи угоди"]
   },
   {
-    slug: "sonce-energy", name: "Sonce Energy", cat: "energy", concept: true, url: "concepts/sonce-energy/",
+    slug: "sonce-energy", hidden: true, name: "Sonce Energy", cat: "energy", concept: true, url: "concepts/sonce-energy/",
     title: "Сонячні станції та резервне живлення",
     type: "Лендінг з калькулятором", city: "Україна", stack: "HTML · CSS · JS",
     task: "Попит на автономне живлення величезний, але клієнт боїться помилитися з потужністю і ціною. Сайт має швидко порахувати станцію й окупність.",
