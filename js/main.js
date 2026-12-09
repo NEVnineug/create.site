@@ -63,7 +63,7 @@
       <div class="work__frame">
         <div class="work__bar"><i></i><i></i><i></i><span>${esc(w.name)} — ${esc(CATS[w.cat])}</span></div>
         <div class="work__view"><img src="${img(w.slug, "full")}" alt="Сайт ${esc(w.name)} — ${esc(w.title)}" loading="lazy" decoding="async"></div>
-        <div class="work__hint">Наведіть — сайт прокрутиться</div>
+        <div class="work__hint">Наведіть — що нижче курсор, то швидше</div><span class="work__speed"><i></i></span>
       </div>
       <div class="work__meta">
         <div>
@@ -92,6 +92,51 @@
   const fitAll = () => $$(".work__view img").forEach(fitShift);
   fitAll();
   addEventListener("resize", fitAll);
+
+  /* desktop: the screenshot scrolls while hovered; the lower the cursor, the faster.
+     On leave it glides back to the top. */
+  if (fine && !reduce) {
+    const st = new WeakMap();
+    let cur = null, ratio = 0, raf = 0, last = 0;
+    const view = (card) => card.querySelector(".work__view");
+    const tick = (t) => {
+      if (!cur) return;
+      const s = st.get(cur), im = view(cur).querySelector("img");
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      const max = Math.max(0, im.offsetHeight - view(cur).offsetHeight);
+      const speed = 40 + Math.pow(ratio, 2) * 2200;          /* px per second */
+      s.pos = Math.min(max, s.pos + speed * dt);
+      im.style.transform = `translateY(${-s.pos}px)`;
+      cur.querySelector(".work__speed i").style.setProperty("--p", (max ? (s.pos / max) * 100 : 0) + "%");
+      raf = requestAnimationFrame(tick);
+    };
+    const leave = (card) => {
+      const s = st.get(card), im = view(card).querySelector("img");
+      card.classList.remove("is-hover");
+      im.style.transition = `transform ${Math.min(1.4, 0.5 + s.pos / 5000).toFixed(2)}s cubic-bezier(.2,.7,.1,1)`;
+      im.style.transform = "translateY(0)";
+      s.pos = 0;
+      card.querySelector(".work__speed i").style.setProperty("--p", "0%");
+    };
+    const enter = (card) => {
+      if (!st.has(card)) st.set(card, { pos: 0 });
+      const im = view(card).querySelector("img");
+      const m = new DOMMatrixReadOnly(getComputedStyle(im).transform);
+      st.get(card).pos = -m.m42 || 0;                              /* continue from where the glide-back is */
+      im.style.transition = "none";
+      card.classList.add("is-hover");
+      last = performance.now();
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+    };
+    document.addEventListener("mousemove", (e) => {
+      const card = e.target.closest?.(".work");
+      const ok = card && view(card) && card.querySelector(".work__frame").contains(e.target);
+      const next = ok ? card : null;
+      if (next !== cur) { if (cur) leave(cur); cur = next; if (cur) enter(cur); }
+      if (cur) { const r = view(cur).getBoundingClientRect(); ratio = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)); }
+    });
+    document.addEventListener("mouseleave", () => { if (cur) { leave(cur); cur = null; } });
+  }
 
   /* on touch screens the screenshots scroll by themselves when a card is in view */
   const pio = !fine && !reduce ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-play", e.isIntersecting)), { threshold: 0.6 }) : null;
