@@ -50,7 +50,7 @@ window.WORKS = [
     featured: true
   },
   {
-    slug: "kromly", name: "Кромлі", cat: "furn",
+    slug: "kromly", before: "kromly.com.ua", name: "Кромлі", cat: "furn",
     title: "Меблі на замовлення в Києві — від проєкту до монтажу",
     type: "Багатосторінковий сайт", city: "Київ", stack: "Astro",
     task: "Виробнику меблів потрібно виділитися серед десятків схожих сайтів і отримувати заявки на розрахунок вартості.",
@@ -68,7 +68,7 @@ window.WORKS = [
     featured: true
   },
   {
-    slug: "gostinuy-dvor", name: "Гостиний двір", cat: "furn",
+    slug: "gostinuy-dvor", before: "gostinuy-dvor.com", name: "Гостиний двір", cat: "furn",
     title: "Меблевий салон в Одесі — понад 20 років",
     type: "Каталог", city: "Одеса", stack: "HTML · CSS · JS",
     task: "Салону з класичними меблями потрібен сайт, що передає статус і веде в каталог та на дзвінок менеджера.",
@@ -135,7 +135,7 @@ window.WORKS = [
     done: ["Каталог з картками товарів", "Квіз підбору меблів", "Дизайн інтер'єру під ключ", "Співпраця для партнерів", "Онлайн-консультація"]
   },
   {
-    slug: "soloha", name: "SOLOHA", cat: "furn",
+    slug: "soloha", before: "soloha.ua", name: "SOLOHA", cat: "furn",
     title: "Меблі для сну та меблеві тканини в Києві",
     type: "Інтернет-магазин", city: "Київ", stack: "HTML · CSS · JS",
     task: "Шоурум ліжок і матраців від 70+ фабрик — потрібен магазин, який допомагає обрати і не відлякує ціною.",
@@ -185,7 +185,7 @@ window.WORKS = [
     featured: true
   },
   {
-    slug: "mebletaranko", name: "Meble Taranko", cat: "furn",
+    slug: "mebletaranko", before: "mebletaranko.ua", name: "Meble Taranko", cat: "furn",
     title: "Польські меблі від офіційного представника",
     type: "Каталог", city: "Луцьк", stack: "HTML · CSS · JS",
     task: "Офіційний представник польської фабрики — треба передати «марку поколінь» і привести у салон.",
@@ -252,7 +252,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "amiciitaly", name: "Amici Italy", cat: "shop",
+    slug: "amiciitaly", before: "amiciitaly.com.ua", name: "Amici Italy", cat: "shop",
     title: "Сімейний магазин італійських продуктів з доставкою по Україні",
     type: "Інтернет-магазин", city: "Коломия", stack: "HTML · CSS · JS",
     task: "Сімейному магазину на 530+ товарів з Італії потрібен сайт, що передає смак і атмосферу бренду, а водночас дозволяє швидко знайти пасту, каву чи подарунок і оформити замовлення.",
@@ -270,7 +270,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "dr-voloshchak", name: "Dr. Voloshchak", cat: "med",
+    slug: "dr-voloshchak", before: "dr-voloshchak.com", name: "Dr. Voloshchak", cat: "med",
     title: "Стоматологія хірурга-імплантолога у Львові — від діагностики до імплантації",
     type: "Багатосторінковий сайт клініки", city: "Львів", stack: "HTML · CSS · JS",
     task: "Клініка тримається на досвіді засновника — сайт має показати його експертизу в імплантації та прозорі ціни на всі 9 напрямів.",
@@ -288,7 +288,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "avtograd", name: "Автоград", cat: "edu",
+    slug: "avtograd", before: "avtograd.lviv.ua", name: "Автоград", cat: "edu",
     title: "Автошкола «Автоград» у Львові з досвідом понад 25 років",
     type: "Лендінг автошколи", city: "Львів", stack: "HTML · CSS · JS",
     task: "Автошкола з двома офісами й 18 інструкторами — треба виділитися на ринку Львова чесними цінами та вести на запис без очікування набору групи.",
@@ -306,7 +306,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "hotcar", name: "Hot Car", cat: "auto",
+    slug: "hotcar", before: "hotcar.ua", name: "Hot Car", cat: "auto",
     title: "Пригін авто з США під ключ — з 2016 року",
     type: "Сайт-каталог авто", city: "Львів / Стрий / Тернопіль", stack: "HTML · CSS · JS",
     task: "Купувати авто в Америці вигідно, але самотужки ризиковано. Сайт мав зняти цей страх, показати фінальну ціну ще до покупки і зібрати заявки на підбір.",
@@ -360,7 +360,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "smartcentre", name: "SMART CENTRE", cat: "auto",
+    slug: "smartcentre", before: "smartcentre.ua", name: "SMART CENTRE", cat: "auto",
     title: "Авто з США та Європи з прозорою історією в Києві",
     type: "Сайт-каталог авто", city: "Київ", stack: "HTML · CSS · JS",
     task: "Компанії, яку обирають за рекомендацією, потрібен сайт, що передає ту саму довіру: реальний пробіг, перевірена історія і готові авто, на яких можна поїхати вже сьогодні.",
@@ -378,7 +378,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "medluks", name: "Медлюкс", cat: "med",
+    slug: "medluks", before: "medluks.com", name: "Медлюкс", cat: "med",
     title: "Медична практика та стоматологія для всієї родини в Коломиї",
     type: "Багатосторінковий сайт медцентру", city: "Коломия", stack: "HTML · CSS · JS",
     task: "Центр поєднує 18 медичних напрямів і стоматологію — сайт має швидко розвести пацієнтів за напрямом і не загубити жодного запису.",
@@ -387,7 +387,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "vip-ag", name: "VIP-AG", cat: "auto",
+    slug: "vip-ag", before: "vip-ag.com.ua", name: "VIP-AG", cat: "auto",
     title: "СТО в Києві з 2003 року: ТО, Mercedes і броньовані авто",
     type: "Багатосторінковий сайт СТО", city: "Київ", stack: "HTML · CSS · JS",
     task: "Автосервісу з 20-річною історією потрібно показати експертизу в складних авто — Mercedes і броньованих — і перетворити відвідувачів на записи на сервіс.",
@@ -396,7 +396,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "idrive.dn", name: "iDrive", cat: "edu",
+    slug: "idrive.dn", before: "idrive.dn.ua", name: "iDrive", cat: "edu",
     title: "Автошкола iDrive у Львові — курси водіння категорії B",
     type: "Лендінг автошколи", city: "Львів", stack: "HTML · CSS · JS",
     task: "Автошкола в Галицькому районі — потрібно пояснити формат навчання, ціну й оплату частинами та швидко отримати контакт для менеджера.",
@@ -414,7 +414,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "worldauto", name: "WorldAuto", cat: "auto",
+    slug: "worldauto", before: "worldauto.com.ua", name: "WorldAuto", cat: "auto",
     title: "Пригон авто з США та Європи під ключ — без завдатку",
     type: "Сайт-каталог авто", city: "Україна", stack: "HTML · CSS · JS",
     task: "Головний страх клієнта на ринку пригону — втратити передоплату. Сайт мав винести головну перевагу компанії «$0 завдатку» на перший план і довести людину до розрахунку вартості.",
@@ -423,7 +423,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "rega", name: "REGA", cat: "edu",
+    slug: "rega", before: "rega.lviv.ua", name: "REGA", cat: "edu",
     title: "Автошкола водійської майстерності й мотошкола у Львові",
     type: "Лендінг автошколи", city: "Львів", stack: "HTML · CSS · JS",
     task: "Школа з командою призерів авторалі навчає не лише на права, а й контраварійному водінню та мотоспорту — треба розвести різні аудиторії по програмах і зібрати записи на пробний урок.",
@@ -432,7 +432,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "skintreatmentcenter", name: "Skin Treatment Center", cat: "med",
+    slug: "skintreatmentcenter", before: "skintreatmentcenter.com.ua", name: "Skin Treatment Center", cat: "med",
     title: "Дерматологічна клініка у Львові для лікування хронічних захворювань шкіри",
     type: "Багатосторінковий сайт клініки", city: "Львів", stack: "HTML · CSS · JS",
     task: "Клініка продовжує 30-річну історію «Асклепію» — потрібно передати медичну експертизу й допомогти пацієнту знайти свою проблему серед десятків діагнозів.",
@@ -441,7 +441,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "voauk", name: "ВОАУК", cat: "edu",
+    slug: "voauk", before: "voauk.com.ua", name: "ВОАУК", cat: "edu",
     title: "Мережа автошкіл у Вінниці та області з 1944 року",
     type: "Сайт мережі автошкіл", city: "Вінниця", stack: "HTML · CSS · JS",
     task: "Мережа з 15 навчальних центрів навчає на всі категорії — від мопеда до автобуса. Сайт має показати ціни на кожну й зібрати заявку з конкретною датою старту.",
@@ -450,7 +450,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "symmetrica", name: "Symmetrica", cat: "med",
+    slug: "symmetrica", before: "symmetrica.ua", name: "Symmetrica", cat: "med",
     title: "Центр стоматологічного відновлення у Львові з повною цифровою діагностикою",
     type: "Багатосторінковий сайт клініки", city: "Львів", stack: "HTML · CSS · JS",
     task: "Великому центру з 2013 року і пацієнтами з 14 країн потрібно показати масштаб, комплексний підхід і довести до запису на діагностику.",
@@ -459,7 +459,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "english.office", name: "English Office", cat: "edu",
+    slug: "english.office", before: "englishoffice.ua", name: "English Office", cat: "edu",
     title: "Корпоративна англійська онлайн для компаній і команд",
     type: "Лендінг B2B-послуги", city: "Україна / онлайн", stack: "HTML · CSS · JS",
     task: "Продати навчання англійської не людині, а компанії: пояснити бізнес-користь, показати гнучкі програми й ціни та отримати заявку на безкоштовне тестування команди.",
@@ -468,7 +468,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "yeremchukdental", name: "Yeremchuk Dental", cat: "med",
+    slug: "yeremchukdental", before: "yeremchukdental.ua", name: "Yeremchuk Dental", cat: "med",
     title: "Стоматологія в Івано-Франківську та Чернівцях — безболісно, якісно, стерильно",
     type: "Багатосторінковий сайт клініки", city: "Івано-Франківськ / Чернівці", stack: "HTML · CSS · JS",
     task: "Клініці з двома містами треба показати відкриті ціни й стандарти лікування та переконати записатися на консультацію.",
@@ -477,7 +477,7 @@ window.WORKS = [
     featured: false
   },
   {
-    slug: "englishouse", name: "EnglisHouse", cat: "edu",
+    slug: "englishouse", before: "englishouse.ua", name: "EnglisHouse", cat: "edu",
     title: "Онлайн-школа англійської для дорослих і дітей з 2004 року",
     type: "Лендінг онлайн-школи", city: "Україна / онлайн", stack: "HTML · CSS · JS",
     task: "Школа навчає всю родину — від дітей 3 років до дорослих, тож сайт має швидко розвести аудиторії за віком і метою та привести на безкоштовний демо-урок.",

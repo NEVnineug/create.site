@@ -92,7 +92,7 @@
         <div>
           <h3>${esc(w.name)}</h3>
           <p>${esc(w.title)}</p>
-          <div class="tags"><span class="tag tag--acc">${esc(cat(w.cat))}</span><span class="tag">${esc(w.type)}</span>${w.concept ? `<span class="tag tag--concept">${t("Концепт")}</span>` : ""}</div>
+          <div class="tags"><span class="tag tag--acc">${esc(cat(w.cat))}</span><span class="tag">${esc(w.type)}</span>${w.concept ? `<span class="tag tag--concept">${t("Концепт")}</span>` : ""}${w.before ? `<span class="tag tag--ba">${t("До / після")}</span>` : ""}</div>
         </div>
         <span class="work__arrow">${ARROW}</span>
       </div>
@@ -259,6 +259,38 @@
     };
     fillCase();
     langHooks.push(() => { fillCase(); $$("[data-more] .work").forEach((el) => el.classList.add("is-in")); });
+    /* before / after the redesign: swap both screenshots in place */
+    const baBox = $("[data-k=ba]"), bBtn = $("[data-k=beforebtn]"), sc = $(".showcase");
+    if (w0.before && baBox && sc) {
+      let mode = "after";
+      const fullImg = $("[data-k=full]"), mobImg = $("[data-k=mobile]"), urlEl = $(".browser__url"), tag = $("[data-k=tag]");
+      const swap = (im, src) => {
+        if (!im || im.getAttribute("src") === src) return;
+        im.style.opacity = "0";
+        const pre = new Image(); pre.src = src;
+        const go = () => setTimeout(() => { im.src = src; im.style.opacity = "1"; }, 150);
+        (pre.decode ? pre.decode() : Promise.resolve()).then(go, go);
+      };
+      const setMode = (m) => {
+        mode = m;
+        sc.classList.toggle("is-before", m === "before");
+        $$("button[data-v]", baBox).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === m)));
+        swap(fullImg, img(w0.slug, m === "before" ? "before" : "full"));
+        swap(mobImg, img(w0.slug, m === "before" ? "before-mobile" : "mobile"));
+        urlEl.textContent = m === "before" ? w0.before : live(w0.slug).replace(/^https?:\/\//, "");
+        $(".browser__view").scrollTop = 0; $(".phone__screen").scrollTop = 0;
+        $("[data-v=after]", baBox).textContent = t("Після: новий сайт");
+        $("[data-v=before]", baBox).textContent = t("До редизайну");
+        $("small", baBox).textContent = m === "before" ? `${t("Так сайт виглядав раніше")}: ${w0.before}` : t("Перемкніть, щоб порівняти зі старою версією");
+        bBtn.textContent = m === "before" ? t("Показати новий сайт") : t("Як було до редизайну");
+        tag.textContent = m === "before" ? t("ДО") : t("ПІСЛЯ");
+      };
+      baBox.hidden = false; bBtn.hidden = false;
+      baBox.addEventListener("click", (e) => { const b = e.target.closest("button[data-v]"); if (b && b.dataset.v !== mode) setMode(b.dataset.v); });
+      bBtn.addEventListener("click", () => { setMode(mode === "before" ? "after" : "before"); baBox.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      setMode("after");
+      langHooks.push(() => setMode(mode));
+    }
   }
 
   /* ---------- reveal ---------- */
@@ -522,7 +554,7 @@
     (window.__i18nq = window.__i18nq || []).push(cb);
     if (!$('script[src*="js/i18n.js"]')) {
       const sc = document.createElement("script");
-      sc.src = "js/i18n.js?v=10";
+      sc.src = "js/i18n.js?v=11";
       sc.onerror = () => { lang = "uk"; document.documentElement.classList.remove("i18n-wait"); };
       document.head.append(sc);
     }
