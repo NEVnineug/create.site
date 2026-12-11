@@ -199,7 +199,7 @@
     const qc = new URLSearchParams(location.search).get("cat");          /* portfolio.html?cat=edu opens pre-filtered */
     if (qc && CATS[qc]) {
       curF = qc; renderF();
-      $$(".work", $("[data-works]")).forEach((el) => el.classList.toggle("is-hidden", el.dataset.cat !== qc));
+      $$(".work", $("[data-works]")).forEach((el) => { el.classList.toggle("is-hidden", el.dataset.cat !== qc); if (el.dataset.cat === qc) el.classList.add("is-in"); });
     }
     fbox.addEventListener("click", (e) => {
       const b = e.target.closest(".filter");
@@ -522,7 +522,7 @@
     (window.__i18nq = window.__i18nq || []).push(cb);
     if (!$('script[src*="js/i18n.js"]')) {
       const sc = document.createElement("script");
-      sc.src = "js/i18n.js?v=9";
+      sc.src = "js/i18n.js?v=10";
       sc.onerror = () => { lang = "uk"; document.documentElement.classList.remove("i18n-wait"); };
       document.head.append(sc);
     }
