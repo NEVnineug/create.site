@@ -194,8 +194,13 @@
   if (fbox) {
     const counts = W.reduce((a, w) => ((a[w.cat] = (a[w.cat] || 0) + 1), a), {});
     const renderF = () => (fbox.innerHTML = `<button class="filter${curF === "all" ? " is-active" : ""}" data-f="all">${t("Усі роботи")} <sup>${W.length}</sup></button>` +
-      Object.keys(CATS).map((k) => `<button class="filter${curF === k ? " is-active" : ""}" data-f="${k}">${esc(cat(k))} <sup>${counts[k] || 0}</sup></button>`).join(""));
+      Object.keys(CATS).filter((k) => counts[k]).map((k) => `<button class="filter${curF === k ? " is-active" : ""}" data-f="${k}">${esc(cat(k))} <sup>${counts[k] || 0}</sup></button>`).join(""));
     renderF(); langHooks.push(renderF);
+    const qc = new URLSearchParams(location.search).get("cat");          /* portfolio.html?cat=edu opens pre-filtered */
+    if (qc && CATS[qc]) {
+      curF = qc; renderF();
+      $$(".work", $("[data-works]")).forEach((el) => el.classList.toggle("is-hidden", el.dataset.cat !== qc));
+    }
     fbox.addEventListener("click", (e) => {
       const b = e.target.closest(".filter");
       if (!b) return;
@@ -213,7 +218,8 @@
   /* marquee & hero stack */
   $$("[data-marquee]").forEach((m) => {
     const offset = +m.dataset.marquee || 0;
-    const list = [...W.slice(offset), ...W.slice(0, offset)];
+    const n = Math.min(16, W.length);                     /* a light track: 16 sites per row, rows don't repeat each other */
+    const list = Array.from({ length: n }, (_, i) => W[(offset + i * (W.length > 32 ? 2 : 1)) % W.length]);
     const html = list.map(L).map((w) => `<a class="marquee__item" href="case.html?p=${encodeURIComponent(w.slug)}" data-cursor="${t("Кейс")}" aria-label="${esc(w.name)}"><img src="${img(w.slug, "thumb")}" width="720" height="468" alt="${esc(w.name)}" loading="lazy" decoding="async"></a>`).join("");
     m.innerHTML = `<div class="marquee__track">${html}${html}</div>`;
   });
